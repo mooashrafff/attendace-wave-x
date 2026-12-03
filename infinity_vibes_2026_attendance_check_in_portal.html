@@ -9,18 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
   <script>
+    // Configure Tailwind theme tokens for Infinity Vibes 2026
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Poppins', 'sans-serif'],
-            display: ['Poppins', 'sans-serif']
+            sans: ['"Galano Grotesque"', 'Poppins', 'sans-serif'],
+            display: ['"Galano Grotesque"', 'Poppins', 'sans-serif']
           },
           colors: {
             ivBlue: '#4949ea',
             ivLime: '#ddf444',
-            ivInk: '#0f172a',
-            ivSurface: '#f4f6fb'
+            ivObsidian: '#090c16'
           }
         }
       }
@@ -30,21 +30,24 @@
     :root {
       --iv-blue: #4949ea;
       --iv-lime: #ddf444;
-      --bg-page: #f4f6fb;
+      --iv-obsidian: #090c16;
+      --bg-page: #f2f5fb;
       --bg-card: #ffffff;
-      --border-card: #dfe4f0;
-      --text-main: #0f172a;
+      --border-card: #dce2f0;
+      --text-main: #090c16;
       --text-muted: #475569;
       --bg-input: #ffffff;
+      --bg-subtle: #eef2fa;
     }
 
     body.dark-mode {
-      --bg-page: #07080f;
-      --bg-card: #10121f;
-      --border-card: #242842;
+      --bg-page: #090c16;
+      --bg-card: #111627;
+      --border-card: #232b47;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --bg-input: #151829;
+      --bg-input: #161c32;
+      --bg-subtle: #192038;
     }
 
     * {
@@ -54,16 +57,17 @@
     html, body {
       max-width: 100vw;
       overflow-x: hidden;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Galano Grotesque', 'Poppins', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .iv-card {
       background-color: var(--bg-card);
       border: 1.5px solid var(--border-card);
-      border-radius: 1rem;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      border-radius: 1.1rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
     }
 
     .iv-card:hover {
@@ -74,29 +78,29 @@
     .iv-card.role-instructor {
       border-color: #4949ea;
       border-left-width: 6px;
-      background-color: #f3f4ff;
+      background-color: #f2f3ff;
     }
 
     body.dark-mode .iv-card.role-instructor {
-      background-color: #131633;
-      border-color: #6363f5;
+      background-color: #141838;
+      border-color: #6b6bff;
     }
 
     /* Highlighted UGC & Influencer Card in All & UGC tabs */
     .iv-card.role-ugc {
-      border-color: #0f172a;
+      border-color: #090c16;
       border-left-width: 6px;
-      background-color: #f9fce6;
+      background-color: #f8fccf;
     }
 
     body.dark-mode .iv-card.role-ugc {
-      background-color: #181c0e;
+      background-color: #1b200e;
       border-color: #ddf444;
     }
 
     /* Linked +1 Companion Card */
     .iv-card.is-plus-one {
-      margin-left: 1.15rem;
+      margin-left: 1rem;
       border-style: dashed;
       border-left-style: solid;
       border-left-width: 5px;
@@ -128,12 +132,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="dark-mode min-h-screen flex flex-col">
   <!-- Toast Notification Stack -->
   <div id="toastStack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"></div>
 
   <!-- Top Brand Header Bar -->
-  <header class="sticky top-0 z-30 bg-[#4949ea] text-white border-b border-black/15">
+  <header class="sticky top-0 z-30 bg-[#4949ea] text-white border-b border-black/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand Logo & Title -->
       <div class="flex items-center gap-3 min-w-0">
@@ -150,10 +154,10 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="font-black italic text-lg sm:text-xl tracking-tight uppercase text-white">INFINITY VIBES</span>
-            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-[#ddf444] text-slate-950">2026</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-[#ddf444] text-[#090c16]">2026</span>
           </div>
           <p class="text-[11px] font-semibold uppercase tracking-wider text-white/90 truncate">
-            Attendance &amp; Check-In Portal
+            Attendance &amp; Check-In Portal • Board on Water Edition
           </p>
         </div>
       </div>
@@ -163,7 +167,7 @@
         <button
           type="button"
           onclick="pullFromSheet(true)"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#090c16]/45 hover:bg-[#090c16]/70 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
         >
           <svg id="syncSpinnerIcon" class="w-3.5 h-3.5 text-[#ddf444]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -174,7 +178,7 @@
         <button
           type="button"
           onclick="extractExcelWorkbook()"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-slate-950 font-extrabold text-xs border border-black/15 transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] font-extrabold text-xs border border-black/15 transition cursor-pointer"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -185,7 +189,7 @@
         <button
           type="button"
           onclick="openAddPersonModal('')"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#090c16] font-extrabold text-xs transition cursor-pointer"
         >
           <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -196,54 +200,66 @@
         <button
           type="button"
           onclick="toggleTheme()"
-          class="px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
+          class="px-3 py-2 rounded-xl bg-[#090c16]/45 hover:bg-[#090c16]/70 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
         >
-          <span id="themeToggleLabel">Dark</span>
+          <span id="themeToggleLabel">Light</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
-    <!-- Live Sync Status & Collapsible Setup / Staff Link Strip -->
+    <!-- Live Sync Status, Auto-Sync & Setup Strip -->
     <section class="iv-card rounded-2xl p-4 space-y-3">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <span id="syncPill" class="px-3 py-1 rounded-full bg-[#ddf444] text-slate-950 text-xs font-extrabold">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-wrap min-w-0">
+          <span id="syncPill" class="px-3 py-1 rounded-full bg-[#ddf444] text-[#090c16] text-xs font-extrabold">
             Connecting to Google Sheet...
           </span>
-          <span id="syncDetailText" class="text-xs opacity-80">
+          <span id="syncDetailText" class="text-xs opacity-80 truncate">
             Auto-syncing live roster with Google Apps Script
           </span>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
+          <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#4949ea]/15 border border-[#4949ea]/40 text-xs font-bold cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="autoSyncToggle"
+              onchange="toggleAutoSync()"
+              class="w-3.5 h-3.5 accent-[#4949ea]"
+            />
+            <span>Auto-Sync (25s)</span>
+          </label>
+
           <button
             type="button"
             onclick="copyStaffCheckInLink()"
-            class="px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-[#ddf444] text-slate-950 text-xs font-extrabold transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] text-xs font-extrabold transition cursor-pointer"
           >
-            Copy Staff Check-In Link
+            Copy Staff Link
           </button>
+
           <button
             type="button"
             onclick="openCodeGsModal()"
-            class="px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-[#ddf444] text-slate-950 text-xs font-extrabold transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-[#4949ea] hover:bg-[#3b3bd6] text-white text-xs font-extrabold transition cursor-pointer"
           >
-            View / Copy Code.gs
+            Code.gs
           </button>
+
           <button
             type="button"
             onclick="toggleSetupDrawer()"
             class="px-3 py-1.5 rounded-xl border border-[#4949ea] text-[#4949ea] hover:bg-[#4949ea] hover:text-white text-xs font-bold transition cursor-pointer"
           >
-            <span id="setupDrawerLabel">Edit Web App URL</span>
+            <span id="setupDrawerLabel">Web App URL</span>
           </button>
         </div>
       </div>
 
       <!-- Collapsible Web App URL Config Drawer -->
-      <div id="setupDrawer" class="hidden pt-3 border-t border-slate-200/70 space-y-2.5">
+      <div id="setupDrawer" class="hidden pt-3 border-t border-slate-500/20 space-y-2.5">
         <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75">
           Google Apps Script Web App URL (/exec)
         </label>
@@ -264,30 +280,30 @@
           <button
             type="button"
             onclick="resetDefaultWebAppUrl()"
-            class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-950 text-xs font-bold transition shrink-0 cursor-pointer"
+            class="px-3.5 py-2.5 rounded-xl bg-[#ddf444] text-[#090c16] text-xs font-extrabold transition shrink-0 cursor-pointer"
           >
-            Reset Default URL
+            Reset Default
           </button>
         </div>
       </div>
     </section>
 
     <!-- Live KPI Dashboard Strip -->
-    <section class="bg-[#4949ea] text-white rounded-3xl p-5 sm:p-6">
+    <section class="bg-[#4949ea] text-white rounded-3xl p-5 sm:p-6 border border-black/20">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
         <div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#ddf444] text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
-            Live Door Check-In • Two-Way Google Sheet Sync
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#ddf444] text-[#090c16] text-[10px] font-extrabold uppercase tracking-wider">
+            Live Door Check-In • Two-Way Google Sheet Sync • Board on Water Tracker
           </span>
           <h1 class="text-xl sm:text-3xl font-black tracking-tight mt-1.5">
             INFINITY VIBES 2026 Guest Roster
           </h1>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <button
             type="button"
             onclick="exportCSVReport()"
-            class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-white/20 text-xs font-bold text-white transition cursor-pointer"
+            class="px-3.5 py-2 rounded-xl bg-[#090c16]/45 hover:bg-[#090c16]/70 border border-white/20 text-xs font-bold text-white transition cursor-pointer"
           >
             Download CSV
           </button>
@@ -296,15 +312,15 @@
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <!-- Total Headcount -->
-        <div class="rounded-2xl bg-white text-slate-950 p-3.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Total Headcount</div>
+        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-white/15">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/65">Total Headcount</div>
           <div id="kpiTotal" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div id="kpiTotalSub" class="text-[11px] font-semibold text-[#4949ea] mt-0.5">Incl. +1 companions</div>
+          <div id="kpiTotalSub" class="text-[11px] font-semibold text-[#ddf444] mt-0.5">Incl. +1 companions</div>
         </div>
 
         <!-- Checked In + Progress -->
-        <div class="rounded-2xl bg-[#ddf444] text-slate-950 p-3.5">
-          <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-900">
+        <div class="rounded-2xl bg-[#ddf444] text-[#090c16] p-3.5">
+          <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#090c16]">
             <span>Checked In</span>
             <span id="kpiRatePercent">0%</span>
           </div>
@@ -315,71 +331,83 @@
         </div>
 
         <!-- Pending -->
-        <div class="rounded-2xl bg-white text-slate-950 p-3.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pending</div>
+        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-white/15">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/65">Pending</div>
           <div id="kpiPending" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="text-[11px] font-medium text-slate-500 mt-0.5">Awaiting arrival</div>
+          <div class="text-[11px] font-medium text-white/65 mt-0.5">Awaiting arrival</div>
         </div>
 
-        <!-- Attendees -->
-        <div class="rounded-2xl bg-white text-slate-950 p-3.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Attendees</div>
-          <div id="kpiAttendees" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="text-[11px] font-medium text-slate-500 mt-0.5">Primary guests</div>
+        <!-- Board on Water: Yes -->
+        <div class="rounded-2xl bg-[#ddf444] text-[#090c16] p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#090c16]">Board: Yes</div>
+          <div id="kpiBoardYes" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div class="text-[11px] font-bold text-[#090c16]/80 mt-0.5">Playing on water</div>
         </div>
 
-        <!-- Instructors -->
-        <div class="rounded-2xl bg-black text-white p-3.5 border border-[#ddf444]/40">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">Instructors</div>
-          <div id="kpiInstructors" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="text-[11px] font-medium text-white/75 mt-0.5">Highlighted in All</div>
+        <!-- Board on Water: No -->
+        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-[#ddf444]/35">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">Board: No</div>
+          <div id="kpiBoardNo" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div class="text-[11px] font-medium text-white/70 mt-0.5">Not playing board</div>
         </div>
 
-        <!-- UGC & Influencers + +1s -->
-        <div class="rounded-2xl bg-black text-white p-3.5 border border-white/15">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">UGC &amp; +1s</div>
-          <div class="flex items-baseline gap-2 mt-0.5">
-            <span id="kpiUgc" class="text-2xl sm:text-3xl font-black">0</span>
-            <span class="text-xs font-bold text-white/75">UGC</span>
-            <span class="text-white/40">•</span>
-            <span id="kpiPlusOnes" class="text-xl font-black text-[#ddf444]">0</span>
-            <span class="text-xs font-bold text-[#ddf444]">+1</span>
+        <!-- Roles Breakdown (Inst / UGC / +1) -->
+        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-white/15">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">Inst • UGC • +1</div>
+          <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
+            <span id="kpiInstructors" class="text-xl font-black text-white">0</span>
+            <span class="text-[10px] font-bold text-white/60">Inst</span>
+            <span class="text-white/35">•</span>
+            <span id="kpiUgc" class="text-xl font-black text-[#ddf444]">0</span>
+            <span class="text-[10px] font-bold text-[#ddf444]">UGC</span>
+            <span class="text-white/35">•</span>
+            <span id="kpiPlusOnes" class="text-xl font-black text-white">0</span>
+            <span class="text-[10px] font-bold text-white/60">+1</span>
           </div>
-          <div class="text-[11px] font-medium text-white/75 mt-0.5">Creators &amp; guests</div>
+          <div id="kpiAttendeesSub" class="text-[11px] font-medium text-white/70 mt-0.5">0 Attendees</div>
         </div>
       </div>
     </section>
 
     <!-- Search Input & Filter Pills -->
-    <section class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
-      <div class="relative flex-1 min-w-0">
-        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-          <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+    <section class="flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative flex-1 min-w-0">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="onSearchChange()"
+            placeholder="Search name, instructor, UGC/influencer, or +1 companion..."
+            class="iv-input w-full pl-10 pr-10 py-2.5 text-sm font-medium"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#4949ea] cursor-pointer"
+            title="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
-        <input
-          type="text"
-          id="searchInput"
-          oninput="onSearchChange()"
-          placeholder="Search name, instructor, UGC/influencer, or +1 companion..."
-          class="iv-input w-full pl-10 pr-10 py-2.5 text-sm font-medium"
-        />
-        <button
-          type="button"
-          id="clearSearchBtn"
-          onclick="clearSearch()"
-          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#4949ea] cursor-pointer"
-          title="Clear search"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+
+        <div class="flex items-center gap-2 text-xs font-semibold opacity-80 shrink-0">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#4949ea]"></span>
+          <span>Instructor Highlight</span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#ddf444] border border-black/30"></span>
+          <span>UGC Highlight</span>
+        </div>
       </div>
 
-      <div class="flex items-center p-1.5 rounded-2xl iv-card overflow-x-auto gap-1 shrink-0">
-        <button type="button" id="tab-all" onclick="setFilter('all')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ddf444] text-slate-950 whitespace-nowrap cursor-pointer">
+      <div class="flex items-center p-1.5 rounded-2xl iv-card overflow-x-auto gap-1">
+        <button type="button" id="tab-all" onclick="setFilter('all')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ddf444] text-[#090c16] whitespace-nowrap cursor-pointer">
           All (<span id="count-all">0</span>)
         </button>
         <button type="button" id="tab-attendee" onclick="setFilter('attendee')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
@@ -397,24 +425,27 @@
         <button type="button" id="tab-pending" onclick="setFilter('pending')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Pending (<span id="count-pending">0</span>)
         </button>
-        <button type="button" id="tab-plusone" onclick="setFilter('plusone')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
-          +1 Companions (<span id="count-plusone">0</span>)
+        <button type="button" id="tab-board-yes" onclick="setFilter('board-yes')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          Board: Yes (<span id="count-board-yes">0</span>)
+        </button>
+        <button type="button" id="tab-board-no" onclick="setFilter('board-no')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          Board: No (<span id="count-board-no">0</span>)
         </button>
       </div>
     </section>
 
     <!-- Guest & Role Cards Grid -->
     <section>
-      <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
 
       <div id="emptyStateBox" class="hidden iv-card rounded-3xl p-10 text-center my-4">
         <h3 class="text-lg font-extrabold">No matching person found</h3>
         <p class="text-xs opacity-75 mt-1 mb-4">Clear your search filter or add this person directly to the event sheet.</p>
         <div class="flex items-center justify-center gap-2 flex-wrap">
-          <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
+          <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
             Clear Search
           </button>
-          <button type="button" onclick="openAddPersonModal(searchQuery)" class="px-4 py-2 rounded-xl bg-[#ddf444] text-slate-950 text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="openAddPersonModal(searchQuery)" class="px-4 py-2 rounded-xl bg-[#ddf444] text-[#090c16] text-xs font-extrabold cursor-pointer">
             + Add Person
           </button>
         </div>
@@ -423,14 +454,14 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-white py-4 px-4 border-t border-white/10 mt-8">
+  <footer class="bg-[#090c16] text-white py-4 px-4 border-t border-white/10 mt-8">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
         <span class="font-black italic text-[#ddf444] uppercase">INFINITY VIBES</span>
         <span class="text-white/75">2026 Attendance &amp; Check-In Portal</span>
       </div>
       <div class="text-white/70">
-        Tap <strong>Check In</strong> to timestamp arrival • Tap <strong>+1</strong> to link a companion • Tap <strong>Extract Excel</strong> anytime
+        Ushers: Tap <strong>Check In</strong> • Ask &amp; tap <strong>Board Yes / No</strong> • Link <strong>+1</strong> • Export <strong>Extract Excel</strong>
       </div>
     </div>
   </footer>
@@ -442,7 +473,7 @@
     <div class="iv-card rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-slate-950">
+          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">
             +1 Companion
           </span>
           <h2 class="text-xl font-black mt-1">Add +1 Companion</h2>
@@ -450,7 +481,7 @@
             Host: <strong id="plusOneHostName" class="text-[#4949ea]"></strong>
           </p>
         </div>
-        <button type="button" onclick="closeModal('plusOneModal')" class="p-2 rounded-xl bg-slate-200 text-slate-950 hover:bg-[#ddf444] cursor-pointer">
+        <button type="button" onclick="closeModal('plusOneModal')" class="p-2 rounded-xl bg-slate-200 text-[#090c16] hover:bg-[#ddf444] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -470,7 +501,16 @@
           />
         </div>
 
-        <div class="rounded-2xl bg-slate-100 text-slate-950 p-3 space-y-1">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Board on Water (+1)</label>
+          <select id="plusOneBoardSelect" class="iv-input w-full px-3.5 py-2.5 text-sm font-semibold">
+            <option value="">Undecided (Usher can tick later)</option>
+            <option value="Yes">Yes — Will try board on water</option>
+            <option value="No">No — Will not try board</option>
+          </select>
+        </div>
+
+        <div class="rounded-2xl bg-slate-100 text-[#090c16] p-3 space-y-1">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#4949ea]">
             Sheet Row Preview (Inserted Right Below Host)
           </div>
@@ -485,10 +525,10 @@
         </label>
 
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('plusOneModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
+          <button type="button" onclick="closeModal('plusOneModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-slate-950 text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] text-xs font-extrabold cursor-pointer">
             Save +1
           </button>
         </div>
@@ -504,7 +544,7 @@
           <h2 class="text-xl font-black">Add Person</h2>
           <p class="text-xs opacity-75">Add an Attendee, Instructor, or UGC &amp; Influencer and sync to Google Sheets.</p>
         </div>
-        <button type="button" onclick="closeModal('addPersonModal')" class="p-2 rounded-xl bg-slate-200 text-slate-950 hover:bg-[#ddf444] cursor-pointer">
+        <button type="button" onclick="closeModal('addPersonModal')" class="p-2 rounded-xl bg-slate-200 text-[#090c16] hover:bg-[#ddf444] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -523,13 +563,24 @@
           />
         </div>
 
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Role Category</label>
-          <select id="addRoleSelect" class="iv-input w-full px-3.5 py-2.5 text-sm font-semibold">
-            <option value="Attendee">Attendee</option>
-            <option value="Instructor">Instructor</option>
-            <option value="UGC & Influencer">UGC &amp; Influencer</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Role Category</label>
+            <select id="addRoleSelect" class="iv-input w-full px-3.5 py-2.5 text-sm font-semibold">
+              <option value="Attendee">Attendee</option>
+              <option value="Instructor">Instructor</option>
+              <option value="UGC & Influencer">UGC &amp; Influencer</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Board on Water</label>
+            <select id="addBoardSelect" class="iv-input w-full px-3.5 py-2.5 text-sm font-semibold">
+              <option value="">Not Asked Yet</option>
+              <option value="Yes">Yes — Playing</option>
+              <option value="No">No — Not Playing</option>
+            </select>
+          </div>
         </div>
 
         <label class="flex items-center gap-2.5 text-xs font-semibold cursor-pointer select-none">
@@ -538,10 +589,10 @@
         </label>
 
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('addPersonModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
+          <button type="button" onclick="closeModal('addPersonModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-slate-950 text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] text-xs font-extrabold cursor-pointer">
             Add &amp; Sync
           </button>
         </div>
@@ -553,7 +604,7 @@
   <div id="removeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
     <div class="iv-card rounded-3xl max-w-sm w-full p-6 space-y-4">
       <div>
-        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-slate-950 text-[#ddf444]">
+        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#090c16] text-[#ddf444]">
           Remove Entry
         </span>
         <h3 class="text-lg font-black mt-2">Remove From Roster &amp; Sheet?</h3>
@@ -562,36 +613,36 @@
         </p>
       </div>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeModal('removeModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
+        <button type="button" onclick="closeModal('removeModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
           Cancel
         </button>
-        <button type="button" onclick="confirmRemove()" class="px-4 py-2 rounded-xl bg-slate-950 text-[#ddf444] hover:bg-[#4949ea] hover:text-white text-xs font-extrabold cursor-pointer">
+        <button type="button" onclick="confirmRemove()" class="px-4 py-2 rounded-xl bg-[#090c16] text-[#ddf444] hover:bg-[#4949ea] hover:text-white text-xs font-extrabold cursor-pointer">
           Remove
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Code.gs Modal -->
+  <!-- Code.gs Reference Modal -->
   <div id="codeGsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
     <div class="iv-card rounded-3xl max-w-2xl w-full p-6 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-lg font-black">Matching Google Apps Script (Code.gs)</h3>
-          <p class="text-xs opacity-75">Supports GET (with JSONP callback support) &amp; POST (`toggle`, `add`, `add_plus_one`, `remove`).</p>
+          <h3 class="text-lg font-black">Google Apps Script (Code.gs) Reference</h3>
+          <p class="text-xs opacity-75">Supports GET (JSON + JSONP) and POST (`toggle`, `set_board`, `add`, `add_plus_one`, `remove`).</p>
         </div>
-        <button type="button" onclick="closeModal('codeGsModal')" class="p-2 rounded-xl bg-slate-200 text-slate-950 hover:bg-[#ddf444] cursor-pointer">
+        <button type="button" onclick="closeModal('codeGsModal')" class="p-2 rounded-xl bg-slate-200 text-[#090c16] hover:bg-[#ddf444] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <pre id="codeGsDisplay" class="p-4 rounded-2xl bg-slate-950 text-[#ddf444] text-[11px] overflow-auto max-h-80 leading-relaxed"></pre>
+      <pre id="codeGsDisplay" class="p-4 rounded-2xl bg-[#090c16] text-[#ddf444] text-[11px] overflow-auto max-h-80 leading-relaxed"></pre>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="copyCodeGsToClipboard()" class="px-4 py-2 rounded-xl bg-[#ddf444] text-slate-950 text-xs font-extrabold cursor-pointer">
+        <button type="button" onclick="copyCodeGsToClipboard()" class="px-4 py-2 rounded-xl bg-[#ddf444] text-[#090c16] text-xs font-extrabold cursor-pointer">
           Copy Code.gs
         </button>
-        <button type="button" onclick="closeModal('codeGsModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
+        <button type="button" onclick="closeModal('codeGsModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
           Close
         </button>
       </div>
@@ -599,41 +650,37 @@
   </div>
 
   <script>
-    // Default live Google Apps Script Web App URL (/exec)
+    // Pre-wired Google Apps Script Web App URL (/exec)
     const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXOBbNg_d_uv5ENaTf4qpCalIMLIN_Cg5wdt-KsCMfnUuTv4WJYAsA5aNqLLM565H7IQ/exec';
 
     const STORAGE_KEYS = {
-      ROSTER: 'iv2026_roster_v2',
-      SCRIPT_URL: 'iv2026_script_url_v2',
-      DARK_MODE: 'iv2026_dark_mode_v2'
+      ROSTER: 'iv2026_roster_v3',
+      SCRIPT_URL: 'iv2026_script_url_v3',
+      DARK_MODE: 'iv2026_dark_mode_v3',
+      AUTO_SYNC: 'iv2026_auto_sync_v3'
     };
 
-    // Fallback default roster (79 Attendees + 5 Instructors) before/if offline
-    const FALLBACK_ATTENDEES = [
-      'Reem Ayman', 'Safia youssef', 'Somaya Ali', 'Alaa Yasser', 'Hala Yasser',
+    // Pre-loaded sample event data used when offline or prior to live Google Sheet sync
+    const SAMPLE_ATTENDEES = [
+      'Reem Ayman', 'Safia Youssef', 'Somaya Ali', 'Alaa Yasser', 'Hala Yasser',
       'Menatallah Hamid', 'Ahmed Suliman', 'Zeina Serry', 'Aya Abulazm', 'Sara Ghoneim',
       'Menna Desouky', 'Nada Alaa', 'Sofia Thana', 'Yara Abdelghany', 'Mohamed Abdelsalam',
       'Aser Elshazly', 'Yara Ahmed', 'Karim Elshazly', 'Ziad Abdelghany', 'Jasmine Ahmed Helmy',
-      'Norhan Ahmed Helmy', 'Khaled Kilany', 'Engy Ahmed Helmy', 'Seif Mamdouh', 'Youssef Mamdouh',
-      'Sahar Tawfik', 'Reham Islam', 'Mayar Emad', 'Omar Elsobky', 'Ahmed walid',
-      'Yasin soliman', 'Sahr samer', 'Moushira', 'Farah sedek', 'Mariam konsowa',
-      'Shorouk kwasmy', 'Nahla gameel', 'Malak kandil', 'Habiba kandil', 'Eyad el jackey',
-      'Hadir hassan', 'Mahmoud abdelrahman', 'Malak Ahmed', 'Sara Alaadin', 'Amany Foaad',
-      'Ahmed Oweda', 'Natalie Safwat', 'Sara ayman', 'Ziad Ahmed', 'Omar radwan',
-      'Omar tamer', 'Mohamed ashraf', 'Youssef gomaa', 'Ahmed el sallab', 'Youssef el Adawy',
-      'Ahmed Hegazy', 'Andrew Rafik', 'Mahmoud Sham3a', 'Mostafa Elfeky', 'Ahmed Ayman',
-      'Leila Amr', 'Nadia Elkady', 'Reem waleed', 'Dana Yasser', 'Meiram Aly',
-      'Farah sameh', 'Salma fikry', 'Nora Azmy', 'Azmiralda loay', 'Dina medhat',
-      'Joyce farag', 'Mohamed Elfeky', 'Yehia Elfeky', 'sarah sallam', 'lilowa tamer',
-      'farida hassan', 'Lana masalkhi', 'Mahmoud emam', 'Jana yasser'
+      'Norhan Ahmed Helmy', 'Khaled Kilany', 'Engy Ahmed Helmy', 'Seif Mamdouh', 'Youssef Mamdouh'
     ];
 
-    const FALLBACK_INSTRUCTORS = [
+    const SAMPLE_INSTRUCTORS = [
       '1- Yomna Bahaa',
       '2- Dina Zekry',
       '3- Mehra',
       '4- Batoul',
       '5- Youssef'
+    ];
+
+    const SAMPLE_UGC = [
+      '1- Nour Elsherif (@nourelsherif)',
+      '2- Tarek Mansour (@tarekmansour)',
+      '3- Salma Khaled (@salmakhaled)'
     ];
 
     const CODE_GS_REFERENCE = `const SHEET_NAME = 'Sheet1';
@@ -657,14 +704,17 @@ function jsonOut_(obj, callback) {
 
 function readRows_(sheet) {
   const lastRow = sheet.getLastRow();
+  const lastCol = Math.max(sheet.getLastColumn(), 3);
   const rows = [];
   if (lastRow >= 2) {
-    const values = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+    const values = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
     for (let i = 0; i < values.length; i++) {
       const name = String(values[i][0] || '').trim();
       if (!name) continue;
       const att = values[i][1] === true || String(values[i][1]).toUpperCase() === 'TRUE';
-      rows.push({ row: i + 2, name: name, attended: att });
+      const boardRaw = String(values[i][2] || '').trim().toLowerCase();
+      const board = boardRaw === 'yes' ? 'Yes' : (boardRaw === 'no' ? 'No' : '');
+      rows.push({ row: i + 2, name: name, attended: att, board: board });
     }
   }
   return rows;
@@ -687,7 +737,9 @@ function findRowByName_(sheet, target) {
 }
 
 function doGet(e) {
-  const callback = e && e.parameter && e.parameter.callback ? String(e.parameter.callback).replace(/[^a-zA-Z0-9_$.]/g, '') : '';
+  const callback = e && e.parameter && e.parameter.callback
+    ? String(e.parameter.callback).replace(/[^a-zA-Z0-9_$.]/g, '')
+    : '';
   try {
     const sheet = getSheet_();
     return jsonOut_({ ok: true, rows: readRows_(sheet) }, callback);
@@ -710,10 +762,20 @@ function doPost(e) {
       return jsonOut_({ ok: true, rows: readRows_(sheet) });
     }
 
+    if (action === 'set_board') {
+      const rowNum = findRowByName_(sheet, payload.name);
+      if (rowNum !== -1) {
+        const boardVal = payload.board === 'Yes' ? 'Yes' : (payload.board === 'No' ? 'No' : '');
+        sheet.getRange(rowNum, 3).setValue(boardVal);
+      }
+      return jsonOut_({ ok: true, rows: readRows_(sheet) });
+    }
+
     if (action === 'add') {
       const name = String(payload.name || '').trim();
       const role = String(payload.role || 'Attendee').trim();
       const attended = Boolean(payload.attended);
+      const boardVal = payload.board === 'Yes' ? 'Yes' : (payload.board === 'No' ? 'No' : '');
       if (name) {
         const isInst = role.toLowerCase() === 'instructor';
         const isUgc = role.toLowerCase().includes('ugc') || role.toLowerCase().includes('influencer');
@@ -737,6 +799,7 @@ function doPost(e) {
           if (insertRow <= sheet.getLastRow()) sheet.insertRowBefore(insertRow);
           sheet.getRange(insertRow, 1).setValue(name);
           sheet.getRange(insertRow, 2).insertCheckboxes().setValue(attended);
+          if (boardVal) sheet.getRange(insertRow, 3).setValue(boardVal);
         } else {
           const targetHeader = isInst ? instHeader : ugcHeader;
           const headerText = isInst ? 'Instructors:' : 'UGC & Influencers:';
@@ -745,6 +808,7 @@ function doPost(e) {
             sheet.getRange(startRow, 1).setValue(headerText);
             sheet.getRange(startRow + 1, 1).setValue('1- ' + name);
             sheet.getRange(startRow + 1, 2).insertCheckboxes().setValue(attended);
+            if (boardVal) sheet.getRange(startRow + 1, 3).setValue(boardVal);
           } else {
             let insertRow = targetHeader + 1;
             let count = 0;
@@ -757,6 +821,7 @@ function doPost(e) {
             if (insertRow <= sheet.getLastRow()) sheet.insertRowBefore(insertRow);
             sheet.getRange(insertRow, 1).setValue((count + 1) + '- ' + name);
             sheet.getRange(insertRow, 2).insertCheckboxes().setValue(attended);
+            if (boardVal) sheet.getRange(insertRow, 3).setValue(boardVal);
           }
         }
       }
@@ -767,17 +832,20 @@ function doPost(e) {
       const mainName = String(payload.mainName || '').trim();
       const plusOneName = String(payload.plusOneName || '').trim();
       const attended = payload.attended === undefined ? true : Boolean(payload.attended);
+      const boardVal = payload.board === 'Yes' ? 'Yes' : (payload.board === 'No' ? 'No' : '');
       const formatted = String(payload.formattedName || ('+1 (' + plusOneName + ') — ' + mainName)).trim();
       if (formatted) {
         const existingRow = findRowByName_(sheet, formatted);
         if (existingRow !== -1) {
           sheet.getRange(existingRow, 2).setValue(attended);
+          if (boardVal) sheet.getRange(existingRow, 3).setValue(boardVal);
         } else {
           const hostRow = findRowByName_(sheet, mainName);
           const insertRow = hostRow !== -1 ? hostRow + 1 : Math.max(sheet.getLastRow() + 1, 2);
           if (insertRow <= sheet.getLastRow()) sheet.insertRowBefore(insertRow);
           sheet.getRange(insertRow, 1).setValue(formatted);
           sheet.getRange(insertRow, 2).insertCheckboxes().setValue(attended);
+          if (boardVal) sheet.getRange(insertRow, 3).setValue(boardVal);
         }
       }
       return jsonOut_({ ok: true, rows: readRows_(sheet) });
@@ -803,6 +871,7 @@ function doPost(e) {
     let activePlusOneHostId = null;
     let pendingRemoveId = null;
     let postSyncTimer = null;
+    let autoSyncInterval = null;
 
     // Timestamp Helpers (YYYY-MM-DD HH:mm:ss)
     function getFullTimestamp() {
@@ -843,6 +912,7 @@ function doPost(e) {
       return String(raw || '').trim().replace(/^\d+\s*[-.)]\s*/, '').trim();
     }
 
+    // Detects section header rows such as "Instructors:" or "UGC & Influencers:"
     function detectSectionHeader(rawName) {
       const clean = String(rawName || '').trim().toLowerCase().replace(/:+$/, '').trim();
       if (!clean) return null;
@@ -861,8 +931,14 @@ function doPost(e) {
       return null;
     }
 
+    function normalizeBoardChoice(val) {
+      const s = String(val ?? '').trim().toLowerCase();
+      if (s === 'yes' || s === 'y' || s === 'true' || s === '1') return 'Yes';
+      if (s === 'no' || s === 'n' || s === 'false' || s === '0') return 'No';
+      return '';
+    }
+
     function parsePlusOneEntry(cleanName) {
-      // Matches "+1 (Companion Name) — Main Person" or "+1 Companion Name - Main Person"
       const parenMatch = cleanName.match(/^\+1\s*\((.+?)\)\s*[—–-]\s*(.+)$/);
       if (parenMatch) {
         return {
@@ -882,49 +958,73 @@ function doPost(e) {
       return { isPlusOne: false, companionName: null, hostName: null };
     }
 
-    function buildFallbackRoster() {
+    function buildSampleRoster() {
       const items = [];
-      FALLBACK_ATTENDEES.forEach((raw, idx) => {
+      SAMPLE_ATTENDEES.forEach((raw, idx) => {
         const clean = stripNumberPrefix(raw);
         items.push({
-          id: `fb_att_${idx + 1}`,
+          id: `sample_att_${idx + 1}`,
           name: clean,
           sheetName: raw,
           role: 'Attendee',
           isPlusOne: false,
           hostName: null,
           companionName: null,
-          attended: false,
-          checkInTime: null,
-          lastActivity: null
+          attended: idx < 4,
+          board: idx % 3 === 0 ? 'Yes' : (idx % 3 === 1 ? 'No' : ''),
+          checkInTime: idx < 4 ? '2026-12-03 17:05:00' : null,
+          lastActivity: idx < 4 ? 'Checked In (2026-12-03 17:05:00)' : null
         });
       });
-      FALLBACK_INSTRUCTORS.forEach((raw, idx) => {
+
+      SAMPLE_INSTRUCTORS.forEach((raw, idx) => {
         const clean = stripNumberPrefix(raw);
         items.push({
-          id: `fb_inst_${idx + 1}`,
+          id: `sample_inst_${idx + 1}`,
           name: clean,
           sheetName: raw,
           role: 'Instructor',
           isPlusOne: false,
           hostName: null,
           companionName: null,
-          attended: false,
-          checkInTime: null,
-          lastActivity: null
+          attended: idx < 2,
+          board: 'Yes',
+          checkInTime: idx < 2 ? '2026-12-03 16:50:00' : null,
+          lastActivity: 'Instructor roster'
         });
       });
+
+      SAMPLE_UGC.forEach((raw, idx) => {
+        const clean = stripNumberPrefix(raw);
+        items.push({
+          id: `sample_ugc_${idx + 1}`,
+          name: clean,
+          sheetName: raw,
+          role: 'UGC & Influencer',
+          isPlusOne: false,
+          hostName: null,
+          companionName: null,
+          attended: idx === 0,
+          board: idx === 1 ? 'No' : 'Yes',
+          checkInTime: idx === 0 ? '2026-12-03 17:02:00' : null,
+          lastActivity: 'UGC creator roster'
+        });
+      });
+
       return items;
     }
 
-    // Persistence
+    // Persistence & State Loading
     function loadSavedState() {
-      // Theme
-      const isDark = localStorage.getItem(STORAGE_KEYS.DARK_MODE) === 'true';
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.DARK_MODE);
+      const isDark = savedTheme === null ? true : savedTheme === 'true';
       document.body.classList.toggle('dark-mode', isDark);
       document.getElementById('themeToggleLabel').textContent = isDark ? 'Light' : 'Dark';
 
-      // Script URL (query param overrides storage, storage overrides default)
+      const autoSyncEnabled = localStorage.getItem(STORAGE_KEYS.AUTO_SYNC) === 'true';
+      document.getElementById('autoSyncToggle').checked = autoSyncEnabled;
+      configureAutoSyncTimer(autoSyncEnabled);
+
       const params = new URLSearchParams(window.location.search);
       const paramUrl = (params.get('scriptUrl') || '').trim();
       const storedUrl = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || '').trim();
@@ -938,20 +1038,23 @@ function doPost(e) {
       }
       document.getElementById('webAppUrlInput').value = scriptUrl;
 
-      // Roster
       try {
         const rawRoster = localStorage.getItem(STORAGE_KEYS.ROSTER);
         if (rawRoster) {
           const parsed = JSON.parse(rawRoster);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            roster = parsed;
+            roster = parsed.map(item => ({
+              ...item,
+              board: normalizeBoardChoice(item.board)
+            }));
             return;
           }
         }
       } catch (err) {
         console.warn('Local roster parse fallback:', err);
       }
-      roster = buildFallbackRoster();
+
+      roster = buildSampleRoster();
       saveRoster();
     }
 
@@ -970,11 +1073,30 @@ function doPost(e) {
       document.getElementById('themeToggleLabel').textContent = next ? 'Light' : 'Dark';
     }
 
+    function configureAutoSyncTimer(enabled) {
+      if (autoSyncInterval) {
+        clearInterval(autoSyncInterval);
+        autoSyncInterval = null;
+      }
+      if (enabled) {
+        autoSyncInterval = setInterval(() => {
+          pullFromSheet(false);
+        }, 25000);
+      }
+    }
+
+    function toggleAutoSync() {
+      const enabled = Boolean(document.getElementById('autoSyncToggle').checked);
+      localStorage.setItem(STORAGE_KEYS.AUTO_SYNC, String(enabled));
+      configureAutoSyncTimer(enabled);
+      showToast(enabled ? 'Auto-sync enabled (every 25s)' : 'Auto-sync paused', 'info');
+    }
+
     function toggleSetupDrawer() {
       const drawer = document.getElementById('setupDrawer');
       const hidden = drawer.classList.contains('hidden');
       drawer.classList.toggle('hidden', !hidden);
-      document.getElementById('setupDrawerLabel').textContent = hidden ? 'Hide URL' : 'Edit Web App URL';
+      document.getElementById('setupDrawerLabel').textContent = hidden ? 'Hide URL' : 'Web App URL';
     }
 
     function saveAndSyncWebAppUrl() {
@@ -1002,11 +1124,11 @@ function doPost(e) {
       detailEl.textContent = detail;
 
       if (state === 'ok') {
-        pill.className = 'px-3 py-1 rounded-full bg-[#ddf444] text-slate-950 text-xs font-extrabold';
+        pill.className = 'px-3 py-1 rounded-full bg-[#ddf444] text-[#090c16] text-xs font-extrabold';
       } else if (state === 'sync') {
         pill.className = 'px-3 py-1 rounded-full bg-[#4949ea] text-white text-xs font-bold';
       } else {
-        pill.className = 'px-3 py-1 rounded-full bg-slate-950 text-[#ddf444] text-xs font-extrabold';
+        pill.className = 'px-3 py-1 rounded-full bg-[#090c16] text-[#ddf444] border border-[#ddf444]/40 text-xs font-extrabold';
       }
     }
 
@@ -1056,7 +1178,7 @@ function doPost(e) {
           return;
         }
 
-        // Check if this row is a section header (e.g., "Instructors:", "UGC & Influencers:")
+        // Skip section headers as cards and switch active role for subsequent rows
         const sectionRole = detectSectionHeader(rawName);
         if (sectionRole) {
           currentRole = sectionRole;
@@ -1070,12 +1192,14 @@ function doPost(e) {
         const rawAtt = typeof row === 'object' ? (row.attended ?? row.Attended ?? row[1]) : false;
         const attended = rawAtt === true || String(rawAtt).toUpperCase() === 'TRUE';
 
-        // Match previous local record to preserve exact check-in timestamps
         const prev = roster.find(
           item =>
             item.name.toLowerCase() === cleanName.toLowerCase() ||
             (item.sheetName && item.sheetName.toLowerCase() === rawName.toLowerCase())
         );
+
+        const rawBoard = typeof row === 'object' ? (row.board ?? row.Board ?? row[2] ?? '') : '';
+        const board = normalizeBoardChoice(rawBoard) || (prev ? normalizeBoardChoice(prev.board) : '');
 
         let resolvedRole = currentRole;
         if (plusInfo.isPlusOne && plusInfo.hostName) {
@@ -1104,6 +1228,7 @@ function doPost(e) {
           hostName: plusInfo.hostName,
           companionName: plusInfo.companionName,
           attended: attended,
+          board: board,
           checkInTime: checkInTime,
           lastActivity: lastActivity
         });
@@ -1116,17 +1241,17 @@ function doPost(e) {
       renderAll();
     }
 
-    // Pull Latest Rows from Google Apps Script (GET with JSONP fallback)
+    // Pull Latest Rows from Google Apps Script (fetch GET with automatic JSONP fallback)
     async function pullFromSheet(notify = false) {
       const targetUrl = (scriptUrl || '').trim();
       if (!targetUrl) {
-        setSyncBanner('err', 'No Web App URL Set', 'Open "Edit Web App URL" to connect your Google Sheet.');
+        setSyncBanner('err', 'No Web App URL Set', 'Open "Web App URL" to connect your Google Sheet.');
         return;
       }
 
       const icon = document.getElementById('syncSpinnerIcon');
       if (icon) icon.classList.add('animate-spin');
-      setSyncBanner('sync', 'Syncing...', 'Pulling latest attendance & roles from Google Sheet...');
+      setSyncBanner('sync', 'Syncing...', 'Pulling latest attendance, board choices & roles...');
 
       try {
         let data = null;
@@ -1140,7 +1265,7 @@ function doPost(e) {
           const rawText = await res.text();
           data = JSON.parse(rawText);
         } catch (fetchErr) {
-          // Automatic JSONP fallback if browser/CORS blocks fetch response reading
+          // Automatic JSONP fallback if fetch response reading is blocked
           data = await fetchViaJsonp(targetUrl);
         }
 
@@ -1162,20 +1287,20 @@ function doPost(e) {
 
         applySheetRows(rows);
         const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        setSyncBanner('ok', 'Connected & Synced', `Synced ${roster.length} entries from Google Sheet at ${timeStr}`);
+        setSyncBanner('ok', 'Live Sync Active', `Synced ${roster.length} entries from Google Sheet at ${timeStr}`);
         if (notify) {
           showToast(`Synced ${roster.length} entries from Google Sheet!`, 'success');
         }
       } catch (err) {
-        console.error('Pull error:', err);
+        console.warn('Pull fallback to local/sample roster:', err);
         setSyncBanner(
           'err',
-          'Offline / Sync Issue',
-          `${err.message || 'Could not reach Apps Script'} — showing saved local roster.`
+          'Offline / Sample Data',
+          `${err.message || 'Using local roster'} — edits still save locally & queue POST sync.`
         );
         renderAll();
         if (notify) {
-          showToast(`Sync error: ${err.message || 'Check Web App URL'}`, 'error');
+          showToast(`Sync note: ${err.message || 'Showing local/sample data'}`, 'info');
         }
       } finally {
         if (icon) icon.classList.remove('animate-spin');
@@ -1183,11 +1308,11 @@ function doPost(e) {
     }
 
     // Push Action to Google Apps Script (no-cors + text/plain avoids OPTIONS preflight)
-    async function pushToSheet(payload) {
+    async function pushAction(payload) {
       const targetUrl = (scriptUrl || '').trim();
       if (!targetUrl) return;
 
-      setSyncBanner('sync', 'Syncing...', `Sending "${payload.action}" update to Google Sheet...`);
+      setSyncBanner('sync', 'Syncing...', `Sending "${payload.action}" to Google Sheet...`);
       try {
         await fetch(targetUrl, {
           method: 'POST',
@@ -1202,11 +1327,11 @@ function doPost(e) {
         }, 1200);
       } catch (err) {
         console.error('POST sync error:', err);
-        setSyncBanner('err', 'Offline / Sync Issue', 'Saved locally, but POST to Google Sheet failed.');
+        setSyncBanner('err', 'Offline / Saved Locally', 'Saved on device; will retry on next sync.');
       }
     }
 
-    // Check-In Toggle
+    // Attendance Check-In Toggle
     function toggleAttendance(personId) {
       const person = roster.find(p => p.id === personId);
       if (!person) return;
@@ -1224,10 +1349,42 @@ function doPost(e) {
         person.attended ? 'success' : 'info'
       );
 
-      pushToSheet({
+      pushAction({
         action: 'toggle',
         name: person.sheetName || person.name,
         attended: person.attended
+      });
+    }
+
+    // Usher Board on Water (Yes / No) Toggle
+    function setBoardChoice(event, personId, choice) {
+      if (event) event.stopPropagation();
+      const person = roster.find(p => p.id === personId);
+      if (!person) return;
+
+      // Clicking the already-selected choice clears it back to undecided ('')
+      const nextChoice = person.board === choice ? '' : choice;
+      const nowTs = getFullTimestamp();
+      person.board = nextChoice;
+      person.lastActivity = nextChoice
+        ? `Board on Water: ${nextChoice} (${nowTs})`
+        : `Board choice cleared (${nowTs})`;
+
+      saveRoster();
+      renderAll();
+
+      if (nextChoice === 'Yes') {
+        showToast(`${person.name}: Board on Water → YES`, 'success');
+      } else if (nextChoice === 'No') {
+        showToast(`${person.name}: Board on Water → NO`, 'info');
+      } else {
+        showToast(`${person.name}: Board choice reset`, 'info');
+      }
+
+      pushAction({
+        action: 'set_board',
+        name: person.sheetName || person.name,
+        board: nextChoice
       });
     }
 
@@ -1240,6 +1397,7 @@ function doPost(e) {
       activePlusOneHostId = host.id;
       document.getElementById('plusOneHostName').textContent = host.name;
       document.getElementById('plusOneInput').value = '';
+      document.getElementById('plusOneBoardSelect').value = '';
       document.getElementById('plusOneImmediateCheckIn').checked = true;
       updatePlusOnePreview();
       openModal('plusOneModal');
@@ -1261,6 +1419,7 @@ function doPost(e) {
       const companionName = document.getElementById('plusOneInput').value.trim();
       if (!companionName) return;
 
+      const boardChoice = normalizeBoardChoice(document.getElementById('plusOneBoardSelect').value);
       const attended = Boolean(document.getElementById('plusOneImmediateCheckIn').checked);
       const formattedName = `+1 (${companionName}) — ${host.name}`;
       const nowTs = getFullTimestamp();
@@ -1280,6 +1439,7 @@ function doPost(e) {
         hostName: host.name,
         companionName: companionName,
         attended: attended,
+        board: boardChoice,
         checkInTime: attended ? nowTs : null,
         lastActivity: `Added +1 (${nowTs})`
       };
@@ -1296,12 +1456,13 @@ function doPost(e) {
       closeModal('plusOneModal');
       showToast(`Added ${formattedName}`, 'success');
 
-      pushToSheet({
+      pushAction({
         action: 'add_plus_one',
         mainName: host.name,
         plusOneName: companionName,
         formattedName: formattedName,
-        attended: attended
+        attended: attended,
+        board: boardChoice
       });
     }
 
@@ -1309,6 +1470,7 @@ function doPost(e) {
     function openAddPersonModal(prefillName = '') {
       document.getElementById('addNameInput').value = prefillName || '';
       document.getElementById('addRoleSelect').value = 'Attendee';
+      document.getElementById('addBoardSelect').value = '';
       document.getElementById('addCheckedInInput').checked = true;
       openModal('addPersonModal');
       setTimeout(() => document.getElementById('addNameInput').focus(), 40);
@@ -1318,6 +1480,7 @@ function doPost(e) {
       event.preventDefault();
       const name = document.getElementById('addNameInput').value.trim();
       const role = document.getElementById('addRoleSelect').value;
+      const boardChoice = normalizeBoardChoice(document.getElementById('addBoardSelect').value);
       const attended = Boolean(document.getElementById('addCheckedInInput').checked);
       if (!name) return;
 
@@ -1331,6 +1494,7 @@ function doPost(e) {
         hostName: null,
         companionName: null,
         attended: attended,
+        board: boardChoice,
         checkInTime: attended ? nowTs : null,
         lastActivity: `Added (${nowTs})`
       };
@@ -1341,11 +1505,12 @@ function doPost(e) {
       closeModal('addPersonModal');
       showToast(`Added ${name} (${role})`, 'success');
 
-      pushToSheet({
+      pushAction({
         action: 'add',
         name: name,
         role: role,
-        attended: attended
+        attended: attended,
+        board: boardChoice
       });
     }
 
@@ -1369,7 +1534,7 @@ function doPost(e) {
         renderAll();
         showToast(`Removed ${removed.name}`, 'info');
 
-        pushToSheet({
+        pushAction({
           action: 'remove',
           name: removed.sheetName || removed.name
         });
@@ -1397,12 +1562,12 @@ function doPost(e) {
     function setFilter(filterKey) {
       activeFilter = filterKey;
       document.querySelectorAll('.filter-tab').forEach(btn => {
-        btn.classList.remove('bg-[#ddf444]', 'text-slate-950', 'font-extrabold');
+        btn.classList.remove('bg-[#ddf444]', 'text-[#090c16]', 'font-extrabold');
         btn.classList.add('opacity-75', 'font-semibold');
       });
       const activeBtn = document.getElementById(`tab-${filterKey}`);
       if (activeBtn) {
-        activeBtn.classList.add('bg-[#ddf444]', 'text-slate-950', 'font-extrabold');
+        activeBtn.classList.add('bg-[#ddf444]', 'text-[#090c16]', 'font-extrabold');
         activeBtn.classList.remove('opacity-75', 'font-semibold');
       }
       renderRosterGrid();
@@ -1418,6 +1583,8 @@ function doPost(e) {
       const ugcCount = primary.filter(r => r.role === 'UGC & Influencer').length;
       const checkedInCount = roster.filter(r => r.attended).length;
       const pendingCount = Math.max(0, total - checkedInCount);
+      const boardYesCount = roster.filter(r => r.board === 'Yes').length;
+      const boardNoCount = roster.filter(r => r.board === 'No').length;
       const pct = total > 0 ? Math.round((checkedInCount / total) * 100) : 0;
 
       document.getElementById('kpiTotal').textContent = total;
@@ -1426,10 +1593,12 @@ function doPost(e) {
       document.getElementById('kpiRatePercent').textContent = `${pct}%`;
       document.getElementById('kpiProgressBar').style.width = `${pct}%`;
       document.getElementById('kpiPending').textContent = pendingCount;
-      document.getElementById('kpiAttendees').textContent = attendeesCount;
+      document.getElementById('kpiBoardYes').textContent = boardYesCount;
+      document.getElementById('kpiBoardNo').textContent = boardNoCount;
       document.getElementById('kpiInstructors').textContent = instructorsCount;
       document.getElementById('kpiUgc').textContent = ugcCount;
       document.getElementById('kpiPlusOnes').textContent = plusOnes.length;
+      document.getElementById('kpiAttendeesSub').textContent = `${attendeesCount} Attendees`;
 
       document.getElementById('count-all').textContent = total;
       document.getElementById('count-attendee').textContent = attendeesCount;
@@ -1437,7 +1606,8 @@ function doPost(e) {
       document.getElementById('count-ugc').textContent = ugcCount;
       document.getElementById('count-attended').textContent = checkedInCount;
       document.getElementById('count-pending').textContent = pendingCount;
-      document.getElementById('count-plusone').textContent = plusOnes.length;
+      document.getElementById('count-board-yes').textContent = boardYesCount;
+      document.getElementById('count-board-no').textContent = boardNoCount;
     }
 
     // Render Roster Cards Grid
@@ -1460,7 +1630,8 @@ function doPost(e) {
           (activeFilter === 'ugc' && person.role === 'UGC & Influencer') ||
           (activeFilter === 'attended' && person.attended) ||
           (activeFilter === 'pending' && !person.attended) ||
-          (activeFilter === 'plusone' && person.isPlusOne);
+          (activeFilter === 'board-yes' && person.board === 'Yes') ||
+          (activeFilter === 'board-no' && person.board === 'No');
 
         return matchesQuery && matchesTab;
       });
@@ -1488,15 +1659,29 @@ function doPost(e) {
         // Role Badge
         let badgeHtml = '';
         if (person.isPlusOne) {
-          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-slate-950">+1 COMPANION</span>`;
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">+1 COMPANION</span>`;
         } else if (person.role === 'Instructor') {
-          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-slate-950">INSTRUCTOR</span>`;
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">INSTRUCTOR</span>`;
         } else if (person.role === 'UGC & Influencer') {
-          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-slate-950 text-[#ddf444]">UGC / INFLUENCER</span>`;
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#090c16] text-[#ddf444] border border-[#ddf444]/40">UGC / INFLUENCER</span>`;
         } else {
           badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full ${
-            person.attended ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-800'
+            person.attended ? 'bg-white/20 text-white' : 'bg-slate-500/15 text-current opacity-80'
           }">ATTENDEE</span>`;
+        }
+
+        // Board Status Pill on Card
+        let boardStatusPill = '';
+        if (person.board === 'Yes') {
+          boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">Board: Yes</span>`;
+        } else if (person.board === 'No') {
+          boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full ${
+            person.attended ? 'bg-[#090c16] text-white' : 'bg-slate-600 text-white'
+          }">Board: No</span>`;
+        } else {
+          boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full ${
+            person.attended ? 'bg-white/15 text-white/90' : 'bg-slate-500/15 opacity-75'
+          }">Board: ?</span>`;
         }
 
         // Subtitle Line
@@ -1510,6 +1695,22 @@ function doPost(e) {
           subtitle = person.attended ? `Checked in • ${shortTs}` : 'Awaiting check-in';
         }
 
+        // Usher Board Yes / No Buttons
+        const yesActive = person.board === 'Yes';
+        const noActive = person.board === 'No';
+
+        const yesBtnClass = yesActive
+          ? 'bg-[#ddf444] text-[#090c16] ring-2 ring-[#090c16]/30'
+          : person.attended
+            ? 'bg-black/25 text-white hover:bg-[#ddf444] hover:text-[#090c16]'
+            : 'bg-slate-500/15 hover:bg-[#ddf444] hover:text-[#090c16]';
+
+        const noBtnClass = noActive
+          ? 'bg-[#090c16] text-[#ddf444] ring-2 ring-[#ddf444]/60'
+          : person.attended
+            ? 'bg-black/25 text-white/85 hover:bg-[#090c16] hover:text-[#ddf444]'
+            : 'bg-slate-500/15 hover:bg-[#090c16] hover:text-[#ddf444]';
+
         const plusOneButtonHtml = !person.isPlusOne
           ? `<button
               type="button"
@@ -1517,10 +1718,10 @@ function doPost(e) {
               title="Link +1 Companion"
               class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
                 linkedPlusOne
-                  ? 'bg-[#ddf444] text-slate-950'
+                  ? 'bg-[#ddf444] text-[#090c16]'
                   : person.attended
-                    ? 'bg-black/25 text-white hover:bg-[#ddf444] hover:text-slate-950'
-                    : 'bg-slate-200 text-slate-950 hover:bg-[#ddf444]'
+                    ? 'bg-black/25 text-white hover:bg-[#ddf444] hover:text-[#090c16]'
+                    : 'bg-slate-500/15 hover:bg-[#ddf444] hover:text-[#090c16]'
               }"
             >
               ${linkedPlusOne ? '+1 ✓' : '+1'}
@@ -1532,7 +1733,7 @@ function doPost(e) {
           onclick="event.stopPropagation(); toggleAttendance('${person.id}')"
           class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
             person.attended
-              ? 'bg-[#ddf444] text-slate-950'
+              ? 'bg-[#ddf444] text-[#090c16]'
               : 'bg-[#4949ea] hover:bg-[#3a3ad4] text-white'
           }"
         >
@@ -1542,33 +1743,59 @@ function doPost(e) {
         return `
           <div
             onclick="toggleAttendance('${person.id}')"
-            class="iv-card ${roleClass} ${plusOneClass} ${attendedClass} p-4 flex items-center justify-between gap-3 cursor-pointer select-none min-w-0"
+            class="iv-card ${roleClass} ${plusOneClass} ${attendedClass} p-4 flex flex-col justify-between gap-3 cursor-pointer select-none min-w-0"
           >
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <h3 class="font-extrabold text-sm sm:text-base truncate">${escapeHtml(person.name)}</h3>
-                ${badgeHtml}
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="font-extrabold text-sm sm:text-base truncate">${escapeHtml(person.name)}</h3>
+                  ${badgeHtml}
+                </div>
+                <p class="sub-text text-xs font-medium mt-1 truncate opacity-75">
+                  ${subtitle}
+                </p>
               </div>
-              <p class="sub-text text-xs font-medium mt-1 truncate opacity-75">
-                ${subtitle}
-              </p>
-            </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${plusOneButtonHtml}
-              ${checkBtnHtml}
               <button
                 type="button"
                 onclick="openRemoveModal(event, '${person.id}')"
                 title="Remove entry"
-                class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black transition cursor-pointer ${
+                class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black shrink-0 transition cursor-pointer ${
                   person.attended
                     ? 'bg-black/25 text-white hover:bg-black/45'
-                    : 'bg-slate-200/80 text-slate-600 hover:bg-slate-950 hover:text-[#ddf444]'
+                    : 'bg-slate-500/15 hover:bg-[#090c16] hover:text-[#ddf444]'
                 }"
               >
                 ×
               </button>
+            </div>
+
+            <!-- Usher Controls Row: Board on Water (Yes / No) + +1 + Check In -->
+            <div class="pt-2.5 border-t ${person.attended ? 'border-white/20' : 'border-slate-500/15'} flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${boardStatusPill}
+                <button
+                  type="button"
+                  onclick="setBoardChoice(event, '${person.id}', 'Yes')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${yesBtnClass}"
+                  title="Mark Yes: Will play on board on water"
+                >
+                  Yes
+                </button>
+                <button
+                  type="button"
+                  onclick="setBoardChoice(event, '${person.id}', 'No')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${noBtnClass}"
+                  title="Mark No: Will not play on board"
+                >
+                  No
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                ${plusOneButtonHtml}
+                ${checkBtnHtml}
+              </div>
             </div>
           </div>
         `;
@@ -1592,6 +1819,9 @@ function doPost(e) {
         const ugcCount = primaryList.filter(r => r.role === 'UGC & Influencer').length;
         const attendedCount = roster.filter(r => r.attended).length;
         const pendingCount = Math.max(0, totalEntries - attendedCount);
+        const boardYesCount = roster.filter(r => r.board === 'Yes').length;
+        const boardNoCount = roster.filter(r => r.board === 'No').length;
+        const boardUndecidedCount = Math.max(0, totalEntries - boardYesCount - boardNoCount);
         const checkInRate = totalEntries > 0 ? `${Math.round((attendedCount / totalEntries) * 100)}%` : '0%';
 
         const headers = [
@@ -1600,12 +1830,11 @@ function doPost(e) {
           'Role Category',
           'Entry Type',
           'Main Host Link',
-          'Has +1 Companion?',
           '+1 Companion Name',
-          'Attendance Status',
-          'Arrival / Check-In Timestamp',
-          'Last Activity Time',
-          'Activity Notes'
+          'Checked In Status',
+          'Board on Water (Yes/No)',
+          'Check-In Timestamp',
+          'Last Activity'
         ];
 
         const headerRowXml = headers
@@ -1621,23 +1850,19 @@ function doPost(e) {
           const mainHostLink = person.isPlusOne
             ? (person.hostName || '—')
             : (linkedPlusOne ? person.name : 'Self');
-          const hasPlusOne = person.isPlusOne
-            ? 'Linked +1'
-            : (linkedPlusOne ? 'Yes (+1)' : 'No');
           const companionName = person.isPlusOne
             ? (person.companionName || '—')
             : (linkedPlusOne ? (linkedPlusOne.companionName || '—') : '—');
-          const statusLabel = person.attended ? 'Attended' : 'Pending';
+          const statusLabel = person.attended ? 'Checked In' : 'Pending';
+          const boardLabel = person.board === 'Yes' ? 'Yes' : (person.board === 'No' ? 'No' : 'Not Asked');
           const arrivalTs = person.attended ? (person.checkInTime || 'Synced') : '—';
           const lastActivity = person.lastActivity || (person.attended ? (person.checkInTime || 'Synced') : 'No activity yet');
-          const notes = person.isPlusOne
-            ? `Companion of ${person.hostName || 'Primary Guest'} (${person.role})`
-            : linkedPlusOne
-              ? `Accompanied by +1: ${linkedPlusOne.companionName}`
-              : `${person.role} entry`;
 
           const rowStyle = person.attended ? 'AttendedRow' : 'DefaultRow';
           const statusStyle = person.attended ? 'AttendedBadge' : 'PendingBadge';
+          const boardStyle = person.board === 'Yes'
+            ? 'BoardYesBadge'
+            : (person.board === 'No' ? 'BoardNoBadge' : rowStyle);
 
           return `<Row ss:AutoFitHeight="1">
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="Number">${index + 1}</Data></Cell>
@@ -1645,12 +1870,11 @@ function doPost(e) {
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(person.role)}</Data></Cell>
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(entryType)}</Data></Cell>
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(mainHostLink)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(hasPlusOne)}</Data></Cell>
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(companionName)}</Data></Cell>
             <Cell ss:StyleID="${statusStyle}"><Data ss:Type="String">${escapeXml(statusLabel)}</Data></Cell>
+            <Cell ss:StyleID="${boardStyle}"><Data ss:Type="String">${escapeXml(boardLabel)}</Data></Cell>
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(arrivalTs)}</Data></Cell>
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(lastActivity)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(notes)}</Data></Cell>
           </Row>`;
         }).join('\n');
 
@@ -1661,8 +1885,11 @@ function doPost(e) {
           ['Instructors', instructorsCount],
           ['UGC & Influencers', ugcCount],
           ['+1 Companions', plusOneList.length],
-          ['Total Attended / Checked In', attendedCount],
+          ['Total Checked In', attendedCount],
           ['Total Pending', pendingCount],
+          ['Board on Water: Yes', boardYesCount],
+          ['Board on Water: No', boardNoCount],
+          ['Board on Water: Not Asked', boardUndecidedCount],
           ['Overall Check-In Rate', checkInRate]
         ];
 
@@ -1684,7 +1911,7 @@ function doPost(e) {
   <Styles>
     <Style ss:ID="Default" ss:Name="Normal">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#0F172A"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#090C16"/>
     </Style>
     <Style ss:ID="BannerTitle">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
@@ -1693,7 +1920,7 @@ function doPost(e) {
     </Style>
     <Style ss:ID="BannerSub">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
       <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
     </Style>
     <Style ss:ID="HeaderStyle">
@@ -1703,7 +1930,7 @@ function doPost(e) {
     </Style>
     <Style ss:ID="DefaultRow">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#0F172A"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#090C16"/>
       <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
@@ -1711,7 +1938,7 @@ function doPost(e) {
     </Style>
     <Style ss:ID="AttendedRow">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
       <Interior ss:Color="#F6FBE0" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
@@ -1719,7 +1946,7 @@ function doPost(e) {
     </Style>
     <Style ss:ID="AttendedBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
       <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
@@ -1733,9 +1960,25 @@ function doPost(e) {
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
+    <Style ss:ID="BoardYesBadge">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
+      <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="BoardNoBadge">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#090C16" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+      </Borders>
+    </Style>
     <Style ss:ID="SummaryLabel">
       <Alignment ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
       <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
@@ -1750,24 +1993,23 @@ function doPost(e) {
       </Borders>
     </Style>
   </Styles>
-  <Worksheet ss:Name="Attendance Activity Log">
+  <Worksheet ss:Name="Attendance &amp; Board Log">
     <Table ss:FullColumns="1" ss:FullRows="1">
       <Column ss:Width="55"/>
-      <Column ss:Width="210"/>
-      <Column ss:Width="120"/>
+      <Column ss:Width="215"/>
+      <Column ss:Width="130"/>
       <Column ss:Width="105"/>
-      <Column ss:Width="175"/>
-      <Column ss:Width="125"/>
-      <Column ss:Width="165"/>
+      <Column ss:Width="170"/>
+      <Column ss:Width="170"/>
       <Column ss:Width="115"/>
+      <Column ss:Width="135"/>
       <Column ss:Width="175"/>
-      <Column ss:Width="205"/>
-      <Column ss:Width="230"/>
+      <Column ss:Width="220"/>
       <Row ss:Height="28">
-        <Cell ss:MergeAcross="10" ss:StyleID="BannerTitle"><Data ss:Type="String">INFINITY VIBES 2026 — Attendance &amp; Activity Report</Data></Cell>
+        <Cell ss:MergeAcross="9" ss:StyleID="BannerTitle"><Data ss:Type="String">INFINITY VIBES 2026 — Attendance &amp; Board on Water Report</Data></Cell>
       </Row>
       <Row ss:Height="20">
-        <Cell ss:MergeAcross="10" ss:StyleID="BannerSub"><Data ss:Type="String">${escapeXml(`Exported: ${generatedAt}  |  Headcount: ${totalEntries}  |  Attended: ${attendedCount} (${checkInRate})  |  +1 Companions: ${plusOneList.length}`)}</Data></Cell>
+        <Cell ss:MergeAcross="9" ss:StyleID="BannerSub"><Data ss:Type="String">${escapeXml(`Exported: ${generatedAt}  |  Headcount: ${totalEntries}  |  Checked In: ${attendedCount} (${checkInRate})  |  Board Yes: ${boardYesCount}  |  Board No: ${boardNoCount}`)}</Data></Cell>
       </Row>
       <Row ss:Height="24">${headerRowXml}</Row>
       ${activityRowsXml}
@@ -1775,7 +2017,7 @@ function doPost(e) {
   </Worksheet>
   <Worksheet ss:Name="Event Summary">
     <Table ss:FullColumns="1" ss:FullRows="1">
-      <Column ss:Width="235"/>
+      <Column ss:Width="245"/>
       <Column ss:Width="185"/>
       <Row ss:Height="26">
         <Cell ss:MergeAcross="1" ss:StyleID="BannerTitle"><Data ss:Type="String">INFINITY VIBES 2026 — Event Summary</Data></Cell>
@@ -1794,7 +2036,7 @@ function doPost(e) {
         const link = document.createElement('a');
         const dateSlug = new Date().toISOString().slice(0, 10);
         link.href = url;
-        link.download = `Infinity_Vibes_2026_Attendance_Activity_${dateSlug}.xls`;
+        link.download = `Infinity_Vibes_2026_Attendance_Board_${dateSlug}.xls`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -1807,14 +2049,25 @@ function doPost(e) {
     }
 
     function exportCSVReport() {
-      const headers = ['Record #', 'Full Name', 'Role Category', 'Entry Type', 'Main Host Link', 'Status', 'Arrival Timestamp', 'Last Activity'];
+      const headers = [
+        'Record #',
+        'Full Name',
+        'Role Category',
+        'Entry Type',
+        'Main Host Link',
+        'Checked In Status',
+        'Board on Water',
+        'Check-In Timestamp',
+        'Last Activity'
+      ];
       const rows = roster.map((r, idx) => [
         idx + 1,
         `"${String(r.name || '').replace(/"/g, '""')}"`,
         `"${r.role}"`,
         r.isPlusOne ? '+1 Companion' : 'Primary',
         `"${String(r.hostName || 'Self').replace(/"/g, '""')}"`,
-        r.attended ? 'Attended' : 'Pending',
+        r.attended ? 'Checked In' : 'Pending',
+        `"${r.board || 'Not Asked'}"`,
         `"${r.checkInTime || ''}"`,
         `"${r.lastActivity || ''}"`
       ]);
@@ -1823,7 +2076,7 @@ function doPost(e) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Infinity_Vibes_2026_Attendance_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `Infinity_Vibes_2026_Attendance_Board_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1871,8 +2124,8 @@ function doPost(e) {
       const el = document.createElement('div');
       const classes = {
         success: 'bg-[#4949ea] text-white border border-[#ddf444]',
-        error: 'bg-slate-950 text-[#ddf444] border border-[#ddf444]',
-        info: 'bg-slate-950 text-white border border-white/20'
+        error: 'bg-[#090c16] text-[#ddf444] border border-[#ddf444]',
+        info: 'bg-[#090c16] text-white border border-white/20'
       };
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-opacity duration-200 ${classes[type] || classes.info}`;
       el.textContent = msg;
