@@ -5,23 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INFINITY VIBES — 2026 Attendance &amp; Check-In Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Poppins', 'sans-serif'],
-            display: ['"Galano Grotesque"', 'Poppins', 'sans-serif'],
+            display: ['Poppins', 'sans-serif']
           },
           colors: {
             ivBlue: '#4949ea',
             ivLime: '#ddf444',
-            ivWhite: '#ffffff',
-            ivGrey: '#e6e7e8',
-            ivBlack: '#000000',
+            ivInk: '#0f172a',
+            ivSurface: '#f4f6fb'
           }
         }
       }
@@ -31,26 +30,21 @@
     :root {
       --iv-blue: #4949ea;
       --iv-lime: #ddf444;
-      --iv-white: #ffffff;
-      --iv-grey: #e6e7e8;
-      --iv-black: #000000;
-      --bg-page: #f5f6fa;
+      --bg-page: #f4f6fb;
       --bg-card: #ffffff;
-      --bg-subtle: #e6e7e8;
-      --border-card: #dde0ea;
-      --text-main: #000000;
-      --text-muted: #4b5563;
+      --border-card: #dfe4f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
       --bg-input: #ffffff;
     }
 
-    body.black-mode {
-      --bg-page: #000000;
-      --bg-card: #0c0c14;
-      --bg-subtle: #181826;
-      --border-card: #27273b;
-      --text-main: #ffffff;
-      --text-muted: #cbd5e1;
-      --bg-input: #11111d;
+    body.dark-mode {
+      --bg-page: #07080f;
+      --bg-card: #10121f;
+      --border-card: #242842;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --bg-input: #151829;
     }
 
     * {
@@ -60,58 +54,65 @@
     html, body {
       max-width: 100vw;
       overflow-x: hidden;
-    }
-
-    body {
+      font-family: 'Poppins', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
-      font-family: 'Poppins', sans-serif;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    /* Strictly zero drop-shadows, blurs, glows, stretching, or letter-spacing distortion on the logo mark */
-    .iv-logo-mark {
-      box-shadow: none !important;
-      filter: none !important;
-      transform: none !important;
-      flex-shrink: 0;
-      aspect-ratio: 1 / 1;
     }
 
     .iv-card {
       background-color: var(--bg-card);
       border: 1.5px solid var(--border-card);
       border-radius: 1rem;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .iv-card:hover {
       border-color: #4949ea;
     }
 
-    .iv-card.is-attended {
-      background-color: #4949ea;
+    /* Highlighted Instructor Card in All & Instructors tabs */
+    .iv-card.role-instructor {
       border-color: #4949ea;
-      color: #ffffff;
+      border-left-width: 6px;
+      background-color: #f3f4ff;
     }
 
-    .iv-card.is-attended .iv-card-sub {
-      color: #ddf444;
+    body.dark-mode .iv-card.role-instructor {
+      background-color: #131633;
+      border-color: #6363f5;
     }
 
-    .iv-card.is-attended .iv-role-pill {
-      background-color: #ddf444;
-      color: #000000;
+    /* Highlighted UGC & Influencer Card in All & UGC tabs */
+    .iv-card.role-ugc {
+      border-color: #0f172a;
+      border-left-width: 6px;
+      background-color: #f9fce6;
     }
 
-    .iv-card.is-attended .iv-action-btn {
-      background-color: rgba(0, 0, 0, 0.25);
-      color: #ffffff;
+    body.dark-mode .iv-card.role-ugc {
+      background-color: #181c0e;
+      border-color: #ddf444;
     }
 
-    .iv-card.is-attended .iv-action-btn:hover {
-      background-color: #ddf444;
-      color: #000000;
+    /* Linked +1 Companion Card */
+    .iv-card.is-plus-one {
+      margin-left: 1.15rem;
+      border-style: dashed;
+      border-left-style: solid;
+      border-left-width: 5px;
+      border-left-color: #4949ea;
+    }
+
+    /* Checked-In Card State */
+    .iv-card.is-attended {
+      background-color: #4949ea !important;
+      border-color: #4949ea !important;
+      color: #ffffff !important;
+    }
+
+    .iv-card.is-attended .sub-text {
+      color: #ddf444 !important;
+      opacity: 1 !important;
     }
 
     .iv-input {
@@ -128,290 +129,292 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- Live Toast Feedback -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"></div>
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"></div>
 
-  <!-- Top Brand Header -->
+  <!-- Top Brand Header Bar -->
   <header class="sticky top-0 z-30 bg-[#4949ea] text-white border-b border-black/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Circular INFINITY VIBES Emblem with Safe Clear Space -->
-      <div class="flex items-center gap-3.5 p-1 min-w-0">
-        <svg class="iv-logo-mark w-14 h-14" viewBox="0 0 120 120" width="56" height="56" xmlns="http://www.w3.org/2000/svg" aria-label="INFINITY VIBES 2026 Logo">
-          <circle cx="60" cy="60" r="56" fill="#4949ea" stroke="#ffffff" stroke-width="2" />
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 120" width="48" height="48" xmlns="http://www.w3.org/2000/svg" aria-label="INFINITY VIBES 2026 Logo">
+          <circle cx="60" cy="60" r="56" fill="#4949ea" stroke="#ffffff" stroke-width="2.5" />
           <g transform="translate(60 60) rotate(-11)">
-            <path d="M 10 -24 Q 34 -28 38 -15 Q 40 -9 29 -5" fill="none" stroke="#ddf444" stroke-width="2.4" stroke-linecap="round" />
-            <path d="M -28 19 Q -42 29 -32 34 Q -22 37 -4 31" fill="none" stroke="#ddf444" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 10 -24 Q 34 -28 38 -15 Q 40 -9 29 -5" fill="none" stroke="#ddf444" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M -28 19 Q -42 29 -32 34 Q -22 37 -4 31" fill="none" stroke="#ddf444" stroke-width="2.5" stroke-linecap="round" />
             <text x="-38" y="-4" fill="#ddf444" font-family="Poppins, sans-serif" font-weight="900" font-style="italic" font-size="16.5">INFINITY</text>
             <text x="-35" y="16.5" fill="#ffffff" font-family="Poppins, sans-serif" font-weight="900" font-style="italic" font-size="21.5">VIBES</text>
             <path d="M 27 -31 C 27.6 -25.8 28.2 -25.2 33.4 -24.6 C 28.2 -24 27.6 -23.4 27 -18.2 C 26.4 -23.4 25.8 -24 20.6 -24.6 C 25.8 -25.2 26.4 -25.8 27 -31 Z" fill="#ddf444" />
           </g>
         </svg>
-
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-display font-black italic text-lg sm:text-xl tracking-tight text-white uppercase">INFINITY VIBES</span>
-            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-[#ddf444] text-black">2026</span>
+            <span class="font-black italic text-lg sm:text-xl tracking-tight uppercase text-white">INFINITY VIBES</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-[#ddf444] text-slate-950">2026</span>
           </div>
-          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white/90 truncate">
-            2026 ATTENDANCE &amp; CHECK-IN PORTAL
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-white/90 truncate">
+            Attendance &amp; Check-In Portal
           </p>
         </div>
       </div>
 
-      <!-- Header Actions -->
+      <!-- Top Action Buttons -->
       <div class="flex items-center gap-2 flex-wrap">
         <button
           type="button"
-          onclick="toggleBlackMode()"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/20 text-xs font-semibold text-white transition cursor-pointer"
+          onclick="pullFromSheet(true)"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
         >
-          <span class="w-2 h-2 rounded-full bg-[#ddf444]"></span>
-          <span id="blackModeBtnText">Black Mode</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="syncSheetNow(true)"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/20 text-xs font-semibold text-white transition cursor-pointer"
-        >
-          <svg id="headerSyncIcon" class="w-3.5 h-3.5 text-[#ddf444]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          <svg id="syncSpinnerIcon" class="w-3.5 h-3.5 text-[#ddf444]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span>Sync Sheet Now</span>
+          <span>Sync Sheet</span>
         </button>
 
         <button
           type="button"
-          onclick="openAddPersonModal('')"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea32] text-black font-extrabold text-xs transition cursor-pointer"
+          onclick="extractExcelWorkbook()"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-slate-950 font-extrabold text-xs border border-black/15 transition cursor-pointer"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-          </svg>
-          <span>+ Add Person</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="extractExcelReport()"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea32] text-black font-extrabold text-xs border border-black/15 transition cursor-pointer"
-        >
-          <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
           <span>Extract Excel</span>
         </button>
 
         <button
           type="button"
-          onclick="exportCSV()"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#e6e7e8] text-black font-bold text-xs transition cursor-pointer"
+          onclick="openAddPersonModal('')"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs transition cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
-          <span>Export CSV</span>
+          <span>+ Add Person</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          class="px-3 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
+        >
+          <span id="themeToggleLabel">Dark</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <!-- 1-Minute Auto-Sync Setup Strip & Live Status -->
-    <section class="iv-card rounded-3xl p-4 sm:p-5 space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+    <!-- Live Sync Status & Collapsible Setup / Staff Link Strip -->
+    <section class="iv-card rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="px-2.5 py-1 rounded-full bg-[#ddf444] text-black text-[11px] font-extrabold uppercase tracking-wider">
-            1-Minute Auto-Sync
+          <span id="syncPill" class="px-3 py-1 rounded-full bg-[#ddf444] text-slate-950 text-xs font-extrabold">
+            Connecting to Google Sheet...
           </span>
-          <span id="syncStatusBadge" class="px-3 py-1 rounded-full bg-[#4949ea] text-white text-xs font-bold">
-            Live Preview Mode • Connect Web App URL for Sheet Sync
-          </span>
-          <span id="lastSyncDetail" class="text-xs opacity-75">
-            All check-ins, +1s, adds, and removals update live in preview &amp; local storage
+          <span id="syncDetailText" class="text-xs opacity-80">
+            Auto-syncing live roster with Google Apps Script
           </span>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
           <button
             type="button"
-            onclick="copyAppsScriptCode()"
-            class="px-3 py-1.5 rounded-xl bg-[#e6e7e8] hover:bg-[#ddf444] text-black text-xs font-extrabold transition cursor-pointer"
-          >
-            Copy Apps Script
-          </button>
-          <button
-            type="button"
             onclick="copyStaffCheckInLink()"
-            class="px-3 py-1.5 rounded-xl bg-[#e6e7e8] hover:bg-[#ddf444] text-black text-xs font-extrabold transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-[#ddf444] text-slate-950 text-xs font-extrabold transition cursor-pointer"
           >
-            Copy Staff Link
+            Copy Staff Check-In Link
           </button>
           <button
             type="button"
-            onclick="toggleScriptDrawer()"
+            onclick="openCodeGsModal()"
+            class="px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-[#ddf444] text-slate-950 text-xs font-extrabold transition cursor-pointer"
+          >
+            View / Copy Code.gs
+          </button>
+          <button
+            type="button"
+            onclick="toggleSetupDrawer()"
             class="px-3 py-1.5 rounded-xl border border-[#4949ea] text-[#4949ea] hover:bg-[#4949ea] hover:text-white text-xs font-bold transition cursor-pointer"
           >
-            <span id="scriptDrawerBtnLabel">View Script</span>
+            <span id="setupDrawerLabel">Edit Web App URL</span>
           </button>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <input
-          type="url"
-          id="webAppUrlInput"
-          placeholder="Paste Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)..."
-          class="iv-input flex-1 px-4 py-2.5 text-xs sm:text-sm font-medium min-w-0"
-        />
-        <button
-          type="button"
-          onclick="testAndConnectWebApp()"
-          class="px-5 py-2.5 rounded-xl bg-[#4949ea] hover:bg-[#3838d4] text-white text-xs sm:text-sm font-extrabold transition shrink-0 cursor-pointer"
-        >
-          Test &amp; Connect
-        </button>
-        <button
-          type="button"
-          onclick="clearWebAppUrl()"
-          class="px-3.5 py-2.5 rounded-xl bg-[#e6e7e8] hover:bg-[#d5d7dc] text-black text-xs font-bold transition shrink-0 cursor-pointer"
-        >
-          Disconnect
-        </button>
-      </div>
-
-      <!-- Collapsible Google Apps Script Reference -->
-      <div id="scriptDrawer" class="hidden pt-2 border-t border-black/10 space-y-2">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <p class="text-xs font-bold">
-            Deploy in Google Apps Script as <strong>Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>) with actions: <code class="text-[#4949ea]">doGet</code>, <code class="text-[#4949ea]">toggle</code>, <code class="text-[#4949ea]">add</code>, <code class="text-[#4949ea]">add_plus_one</code>, <code class="text-[#4949ea]">remove</code>.
-          </p>
+      <!-- Collapsible Web App URL Config Drawer -->
+      <div id="setupDrawer" class="hidden pt-3 border-t border-slate-200/70 space-y-2.5">
+        <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75">
+          Google Apps Script Web App URL (/exec)
+        </label>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input
+            type="url"
+            id="webAppUrlInput"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="iv-input flex-1 px-3.5 py-2.5 text-xs sm:text-sm font-medium min-w-0"
+          />
           <button
             type="button"
-            onclick="copyAppsScriptCode()"
-            class="px-3 py-1 rounded-lg bg-[#ddf444] text-black text-xs font-extrabold cursor-pointer"
+            onclick="saveAndSyncWebAppUrl()"
+            class="px-4 py-2.5 rounded-xl bg-[#4949ea] hover:bg-[#3a3ad4] text-white text-xs font-extrabold transition shrink-0 cursor-pointer"
           >
-            Copy Code
+            Save &amp; Sync
+          </button>
+          <button
+            type="button"
+            onclick="resetDefaultWebAppUrl()"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-950 text-xs font-bold transition shrink-0 cursor-pointer"
+          >
+            Reset Default URL
           </button>
         </div>
-        <pre id="appsScriptPreview" class="p-3.5 rounded-2xl bg-black text-[#ddf444] text-[11px] overflow-x-auto max-h-60 leading-relaxed"></pre>
       </div>
     </section>
 
-    <!-- Hero & Live KPI Summary Cards -->
-    <section class="bg-[#4949ea] text-white rounded-3xl p-5 sm:p-7 border border-white/15">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div class="space-y-1.5 min-w-0">
-          <span class="inline-block px-3 py-1 rounded-full bg-[#ddf444] text-black text-[11px] font-extrabold uppercase tracking-wider">
-            Live Door Check-In • 79 Attendees &amp; 5 Instructors
+    <!-- Live KPI Dashboard Strip -->
+    <section class="bg-[#4949ea] text-white rounded-3xl p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#ddf444] text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
+            Live Door Check-In • Two-Way Google Sheet Sync
           </span>
-          <h1 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-white">
-            INFINITY VIBES Guest &amp; Instructor Attendance
+          <h1 class="text-xl sm:text-3xl font-black tracking-tight mt-1.5">
+            INFINITY VIBES 2026 Guest Roster
           </h1>
-          <p class="text-xs sm:text-sm text-white/85 max-w-2xl">
-            Click any card to check in or out with a live timestamp. Click <strong class="text-[#ddf444]">+1</strong> on any card to log a companion as <code class="text-[#ddf444]">+1 (Companion Name) — Main Attendee</code> right below them.
-          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="exportCSVReport()"
+            class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-white/20 text-xs font-bold text-white transition cursor-pointer"
+          >
+            Download CSV
+          </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <!-- Total Headcount -->
-        <div class="rounded-2xl bg-white text-black p-4 border border-[#e6e7e8]">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Total Headcount</div>
-          <div id="kpiTotalHeadcount" class="font-display text-2xl sm:text-3xl font-black mt-1">84</div>
-          <div id="kpiHeadcountSub" class="text-[11px] font-semibold text-[#4949ea] mt-0.5">84 Main • 0 +1</div>
+        <div class="rounded-2xl bg-white text-slate-950 p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Total Headcount</div>
+          <div id="kpiTotal" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div id="kpiTotalSub" class="text-[11px] font-semibold text-[#4949ea] mt-0.5">Incl. +1 companions</div>
         </div>
 
-        <!-- Checked In -->
-        <div class="rounded-2xl bg-[#ddf444] text-black p-4">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-black/75">Checked In</div>
-          <div id="kpiCheckedIn" class="font-display text-2xl sm:text-3xl font-black mt-1">0</div>
-          <div id="kpiCheckedInBreakdown" class="text-[11px] font-bold text-black/80 mt-0.5">0 Main • 0 +1</div>
+        <!-- Checked In + Progress -->
+        <div class="rounded-2xl bg-[#ddf444] text-slate-950 p-3.5">
+          <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-900">
+            <span>Checked In</span>
+            <span id="kpiRatePercent">0%</span>
+          </div>
+          <div id="kpiCheckedIn" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div class="w-full bg-black/15 rounded-full h-1.5 mt-1.5 overflow-hidden">
+            <div id="kpiProgressBar" class="bg-[#4949ea] h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
         </div>
 
         <!-- Pending -->
-        <div class="rounded-2xl bg-white text-black p-4 border border-[#e6e7e8]">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Pending</div>
-          <div id="kpiPending" class="font-display text-2xl sm:text-3xl font-black mt-1">84</div>
-          <div class="text-[11px] font-medium text-gray-500 mt-0.5">Awaiting check-in</div>
+        <div class="rounded-2xl bg-white text-slate-950 p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pending</div>
+          <div id="kpiPending" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div class="text-[11px] font-medium text-slate-500 mt-0.5">Awaiting arrival</div>
         </div>
 
-        <!-- Attendance Rate + Progress Bar -->
-        <div class="rounded-2xl bg-black text-white p-4 border border-white/15 flex flex-col justify-between">
-          <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider">
-            <span class="text-white/80">Attendance %</span>
-            <span id="kpiRateText" class="text-[#ddf444]">0%</span>
+        <!-- Attendees -->
+        <div class="rounded-2xl bg-white text-slate-950 p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Attendees</div>
+          <div id="kpiAttendees" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div class="text-[11px] font-medium text-slate-500 mt-0.5">Primary guests</div>
+        </div>
+
+        <!-- Instructors -->
+        <div class="rounded-2xl bg-black text-white p-3.5 border border-[#ddf444]/40">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">Instructors</div>
+          <div id="kpiInstructors" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
+          <div class="text-[11px] font-medium text-white/75 mt-0.5">Highlighted in All</div>
+        </div>
+
+        <!-- UGC & Influencers + +1s -->
+        <div class="rounded-2xl bg-black text-white p-3.5 border border-white/15">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">UGC &amp; +1s</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="kpiUgc" class="text-2xl sm:text-3xl font-black">0</span>
+            <span class="text-xs font-bold text-white/75">UGC</span>
+            <span class="text-white/40">•</span>
+            <span id="kpiPlusOnes" class="text-xl font-black text-[#ddf444]">0</span>
+            <span class="text-xs font-bold text-[#ddf444]">+1</span>
           </div>
-          <div class="w-full bg-white/15 rounded-full h-2.5 mt-2.5 overflow-hidden">
-            <div id="kpiProgressBar" class="bg-[#ddf444] h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div id="kpiPlusOneCount" class="text-[11px] font-semibold text-[#ddf444] mt-2">+1 Companions: 0</div>
+          <div class="text-[11px] font-medium text-white/75 mt-0.5">Creators &amp; guests</div>
         </div>
       </div>
     </section>
 
-    <!-- Search Bar & Filter Pills -->
+    <!-- Search Input & Filter Pills -->
     <section class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
       <div class="relative flex-1 min-w-0">
-        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <svg class="w-5 h-5 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+          <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
         <input
           type="text"
           id="searchInput"
-          oninput="handleSearchInput()"
-          placeholder="Search attendee, instructor, or +1 companion..."
-          class="iv-input w-full pl-11 pr-10 py-3 text-sm font-medium"
+          oninput="onSearchChange()"
+          placeholder="Search name, instructor, UGC/influencer, or +1 companion..."
+          class="iv-input w-full pl-10 pr-10 py-2.5 text-sm font-medium"
         />
         <button
           type="button"
           id="clearSearchBtn"
-          onclick="clearSearchInput()"
+          onclick="clearSearch()"
+          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#4949ea] cursor-pointer"
           title="Clear search"
-          class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-[#4949ea] cursor-pointer"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <div class="flex items-center p-1.5 rounded-2xl iv-card overflow-x-auto gap-1 shrink-0">
-        <button type="button" id="pill-all" onclick="setActiveFilter('all')" class="filter-pill px-3 py-2 rounded-xl text-xs font-extrabold bg-[#ddf444] text-black whitespace-nowrap cursor-pointer">
-          All (<span id="pillCount-all">84</span>)
+        <button type="button" id="tab-all" onclick="setFilter('all')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ddf444] text-slate-950 whitespace-nowrap cursor-pointer">
+          All (<span id="count-all">0</span>)
         </button>
-        <button type="button" id="pill-attendee" onclick="setActiveFilter('attendee')" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
-          Attendees (<span id="pillCount-attendee">79</span>)
+        <button type="button" id="tab-attendee" onclick="setFilter('attendee')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          Attendees (<span id="count-attendee">0</span>)
         </button>
-        <button type="button" id="pill-instructor" onclick="setActiveFilter('instructor')" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
-          Instructors (<span id="pillCount-instructor">5</span>)
+        <button type="button" id="tab-instructor" onclick="setFilter('instructor')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          Instructors (<span id="count-instructor">0</span>)
         </button>
-        <button type="button" id="pill-attended" onclick="setActiveFilter('attended')" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
-          Checked In (<span id="pillCount-attended">0</span>)
+        <button type="button" id="tab-ugc" onclick="setFilter('ugc')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          UGC &amp; Influencers (<span id="count-ugc">0</span>)
         </button>
-        <button type="button" id="pill-pending" onclick="setActiveFilter('pending')" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
-          Pending (<span id="pillCount-pending">84</span>)
+        <button type="button" id="tab-attended" onclick="setFilter('attended')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          Checked In (<span id="count-attended">0</span>)
         </button>
-        <button type="button" id="pill-plusone" onclick="setActiveFilter('plusone')" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
-          +1 Companions (<span id="pillCount-plusone">0</span>)
+        <button type="button" id="tab-pending" onclick="setFilter('pending')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          Pending (<span id="count-pending">0</span>)
+        </button>
+        <button type="button" id="tab-plusone" onclick="setFilter('plusone')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+          +1 Companions (<span id="count-plusone">0</span>)
         </button>
       </div>
     </section>
 
-    <!-- Roster Cards Grid -->
+    <!-- Guest & Role Cards Grid -->
     <section>
-      <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
 
-      <div id="emptyResultsBox" class="hidden iv-card rounded-3xl p-10 text-center my-4">
-        <h3 class="text-lg font-extrabold mb-1">No matching person found</h3>
-        <p class="text-sm opacity-75 mb-4">Clear your search filter or add this person straight to the attendance list.</p>
-        <div class="flex items-center justify-center gap-2.5 flex-wrap">
-          <button type="button" onclick="clearSearchInput()" class="px-4 py-2 rounded-xl bg-[#e6e7e8] text-black text-xs font-bold cursor-pointer">
+      <div id="emptyStateBox" class="hidden iv-card rounded-3xl p-10 text-center my-4">
+        <h3 class="text-lg font-extrabold">No matching person found</h3>
+        <p class="text-xs opacity-75 mt-1 mb-4">Clear your search filter or add this person directly to the event sheet.</p>
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
             Clear Search
           </button>
-          <button type="button" onclick="openAddPersonModal(currentSearch)" class="px-4 py-2 rounded-xl bg-[#ddf444] text-black text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="openAddPersonModal(searchQuery)" class="px-4 py-2 rounded-xl bg-[#ddf444] text-slate-950 text-xs font-extrabold cursor-pointer">
             + Add Person
           </button>
         </div>
@@ -419,73 +422,73 @@
     </section>
   </main>
 
-  <!-- Brand Footer -->
-  <footer class="bg-[#000000] text-white py-5 px-4 border-t border-white/10">
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-white py-4 px-4 border-t border-white/10 mt-8">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
-        <span class="font-display font-black italic text-[#ddf444] uppercase">INFINITY VIBES</span>
-        <span class="text-white/80">2026 Brand Identity • Attendance &amp; Check-In Portal</span>
+        <span class="font-black italic text-[#ddf444] uppercase">INFINITY VIBES</span>
+        <span class="text-white/75">2026 Attendance &amp; Check-In Portal</span>
       </div>
-      <div class="text-white/75">
-        Click any card to check in • Click <span class="text-[#ddf444] font-bold">+1</span> for companions
+      <div class="text-white/70">
+        Tap <strong>Check In</strong> to timestamp arrival • Tap <strong>+1</strong> to link a companion • Tap <strong>Extract Excel</strong> anytime
       </div>
     </div>
   </footer>
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- +1 Companion Modal -->
+  <!-- Add +1 Companion Modal -->
   <div id="plusOneModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
     <div class="iv-card rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-black">
+          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-slate-950">
             +1 Companion
           </span>
-          <h2 class="font-display text-xl font-black mt-1.5">Add +1 Companion</h2>
+          <h2 class="text-xl font-black mt-1">Add +1 Companion</h2>
           <p class="text-xs opacity-75 mt-0.5">
-            Main person: <strong id="plusOneHostLabel" class="text-[#4949ea]"></strong>
+            Host: <strong id="plusOneHostName" class="text-[#4949ea]"></strong>
           </p>
         </div>
-        <button type="button" onclick="closeModal('plusOneModal')" class="p-2 rounded-xl bg-[#e6e7e8] text-black hover:bg-[#ddf444] cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        <button type="button" onclick="closeModal('plusOneModal')" class="p-2 rounded-xl bg-slate-200 text-slate-950 hover:bg-[#ddf444] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <form onsubmit="submitPlusOneForm(event)" class="space-y-4">
+      <form onsubmit="submitPlusOne(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">+1 Companion Name</label>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Companion Name</label>
           <input
             type="text"
-            id="plusOneCompanionInput"
+            id="plusOneInput"
             required
-            oninput="refreshPlusOnePreview()"
+            oninput="updatePlusOnePreview()"
             placeholder="e.g., Layla Hassan"
-            class="iv-input w-full px-4 py-3 text-sm font-medium"
+            class="iv-input w-full px-3.5 py-2.5 text-sm font-medium"
           />
         </div>
 
-        <div class="rounded-2xl bg-[#e6e7e8] text-black p-3.5 space-y-1">
+        <div class="rounded-2xl bg-slate-100 text-slate-950 p-3 space-y-1">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#4949ea]">
-            Formatted Attendance Entry (Inserted Right Below Main Person)
+            Sheet Row Preview (Inserted Right Below Host)
           </div>
-          <div id="plusOneFormattedPreview" class="text-xs sm:text-sm font-extrabold break-words">
-            +1 (Companion Name) — Main Attendee
+          <div id="plusOnePreview" class="text-xs font-extrabold break-words">
+            +1 (Companion Name) — Main Host
           </div>
         </div>
 
         <label class="flex items-center gap-2.5 text-xs font-semibold cursor-pointer select-none">
-          <input type="checkbox" id="plusOneCheckedInInput" checked class="w-4 h-4 accent-[#4949ea]" />
-          <span>Mark +1 as <strong>Checked In</strong> immediately</span>
+          <input type="checkbox" id="plusOneImmediateCheckIn" checked class="w-4 h-4 accent-[#4949ea]" />
+          <span>Mark +1 as <strong>Checked In</strong> right now</span>
         </label>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeModal('plusOneModal')" class="px-4 py-2.5 rounded-xl bg-[#e6e7e8] text-black text-xs font-bold cursor-pointer">
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('plusOneModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#ddf444] hover:bg-[#d2ea32] text-black text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-slate-950 text-xs font-extrabold cursor-pointer">
             Save +1
           </button>
         </div>
@@ -493,51 +496,52 @@
     </div>
   </div>
 
-  <!-- + Add Person Modal -->
+  <!-- Add Person Modal -->
   <div id="addPersonModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
     <div class="iv-card rounded-3xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 class="font-display text-xl font-black">Add Person</h2>
-          <p class="text-xs opacity-75">Add an attendee or instructor and auto-sync to your sheet.</p>
+          <h2 class="text-xl font-black">Add Person</h2>
+          <p class="text-xs opacity-75">Add an Attendee, Instructor, or UGC &amp; Influencer and sync to Google Sheets.</p>
         </div>
-        <button type="button" onclick="closeModal('addPersonModal')" class="p-2 rounded-xl bg-[#e6e7e8] text-black hover:bg-[#ddf444] cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        <button type="button" onclick="closeModal('addPersonModal')" class="p-2 rounded-xl bg-slate-200 text-slate-950 hover:bg-[#ddf444] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <form onsubmit="submitAddPersonForm(event)" class="space-y-4">
+      <form onsubmit="submitAddPerson(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Full Name</label>
           <input
             type="text"
-            id="addPersonNameInput"
+            id="addNameInput"
             required
             placeholder="e.g., Karim Mansour"
-            class="iv-input w-full px-4 py-3 text-sm font-medium"
+            class="iv-input w-full px-3.5 py-2.5 text-sm font-medium"
           />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Category</label>
-          <select id="addPersonRoleSelect" class="iv-input w-full px-4 py-3 text-sm font-semibold">
-            <option value="attendee">Attendee</option>
-            <option value="instructor">Instructor</option>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Role Category</label>
+          <select id="addRoleSelect" class="iv-input w-full px-3.5 py-2.5 text-sm font-semibold">
+            <option value="Attendee">Attendee</option>
+            <option value="Instructor">Instructor</option>
+            <option value="UGC & Influencer">UGC &amp; Influencer</option>
           </select>
         </div>
 
         <label class="flex items-center gap-2.5 text-xs font-semibold cursor-pointer select-none">
-          <input type="checkbox" id="addPersonAttendedInput" checked class="w-4 h-4 accent-[#4949ea]" />
+          <input type="checkbox" id="addCheckedInInput" checked class="w-4 h-4 accent-[#4949ea]" />
           <span>Mark as <strong>Checked In</strong> on arrival</span>
         </label>
 
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeModal('addPersonModal')" class="px-4 py-2.5 rounded-xl bg-[#e6e7e8] text-black text-xs font-bold cursor-pointer">
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('addPersonModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#ddf444] hover:bg-[#d2ea32] text-black text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-slate-950 text-xs font-extrabold cursor-pointer">
             Add &amp; Sync
           </button>
         </div>
@@ -546,73 +550,108 @@
   </div>
 
   <!-- Remove Confirmation Modal -->
-  <div id="removePersonModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+  <div id="removeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
     <div class="iv-card rounded-3xl max-w-sm w-full p-6 space-y-4">
       <div>
-        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-black text-[#ddf444]">
+        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-slate-950 text-[#ddf444]">
           Remove Entry
         </span>
-        <h3 class="font-display text-lg font-black mt-2">Remove From Roster?</h3>
+        <h3 class="text-lg font-black mt-2">Remove From Roster &amp; Sheet?</h3>
         <p class="text-xs opacity-75 mt-1">
-          Remove <strong id="removeTargetName" class="underline"></strong> and send a <code class="font-bold">remove</code> sync if connected?
+          This will remove <strong id="removeNameLabel" class="underline"></strong> from the portal and your Google Sheet.
         </p>
       </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeModal('removePersonModal')" class="px-4 py-2 rounded-xl bg-[#e6e7e8] text-black text-xs font-bold cursor-pointer">
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal('removeModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
           Cancel
         </button>
-        <button type="button" onclick="confirmRemovePerson()" class="px-4 py-2 rounded-xl bg-black text-[#ddf444] hover:bg-[#4949ea] hover:text-white text-xs font-extrabold cursor-pointer">
+        <button type="button" onclick="confirmRemove()" class="px-4 py-2 rounded-xl bg-slate-950 text-[#ddf444] hover:bg-[#4949ea] hover:text-white text-xs font-extrabold cursor-pointer">
           Remove
         </button>
       </div>
     </div>
   </div>
 
-  <script>
-    // Pre-loaded 79 Attendees & 5 Instructors for INFINITY VIBES 2026
-    const DEFAULT_ATTENDEES = [
-      "Reem Ayman", "Safia youssef", "Somaya Ali", "Alaa Yasser", "Hala Yasser",
-      "Menatallah Hamid", "Ahmed Suliman", "Zeina Serry", "Aya Abulazm", "Sara Ghoneim",
-      "Menna Desouky", "Nada Alaa", "Sofia Thana", "Yara Abdelghany", "Mohamed Abdelsalam",
-      "Aser Elshazly", "Yara Ahmed", "Karim Elshazly", "Ziad Abdelghany", "Jasmine Ahmed Helmy",
-      "Norhan Ahmed Helmy", "Khaled Kilany", "Engy Ahmed Helmy", "Seif Mamdouh", "Youssef Mamdouh",
-      "Sahar Tawfik", "Reham Islam", "Mayar Emad", "Omar Elsobky", "Ahmed walid",
-      "Yasin soliman", "Sahr samer", "Moushira", "Farah sedek", "Mariam konsowa",
-      "Shorouk kwasmy", "Nahla gameel", "Malak kandil", "Habiba kandil", "Eyad el jackey",
-      "Hadir hassan", "Mahmoud abdelrahman", "Malak Ahmed", "Sara Alaadin", "Amany Foaad",
-      "Ahmed Oweda", "Natalie Safwat", "Sara ayman", "Ziad Ahmed", "Omar radwan",
-      "Omar tamer", "Mohamed ashraf", "Youssef gomaa", "Ahmed el sallab", "Youssef el Adawy",
-      "Ahmed Hegazy", "Andrew Rafik", "Mahmoud Sham3a", "Mostafa Elfeky", "Ahmed Ayman",
-      "Leila Amr", "Nadia Elkady", "Reem waleed", "Dana Yasser", "Meiram Aly",
-      "Farah sameh", "Salma fikry", "Nora Azmy", "Azmiralda loay", "Dina medhat",
-      "Joyce farag", "Mohamed Elfeky", "Yehia Elfeky", "sarah sallam", "lilowa tamer",
-      "farida hassan", "Lana masalkhi", "Mahmoud emam", "Jana yasser"
-    ];
+  <!-- Code.gs Modal -->
+  <div id="codeGsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+    <div class="iv-card rounded-3xl max-w-2xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-black">Matching Google Apps Script (Code.gs)</h3>
+          <p class="text-xs opacity-75">Supports GET (with JSONP callback support) &amp; POST (`toggle`, `add`, `add_plus_one`, `remove`).</p>
+        </div>
+        <button type="button" onclick="closeModal('codeGsModal')" class="p-2 rounded-xl bg-slate-200 text-slate-950 hover:bg-[#ddf444] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <pre id="codeGsDisplay" class="p-4 rounded-2xl bg-slate-950 text-[#ddf444] text-[11px] overflow-auto max-h-80 leading-relaxed"></pre>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="copyCodeGsToClipboard()" class="px-4 py-2 rounded-xl bg-[#ddf444] text-slate-950 text-xs font-extrabold cursor-pointer">
+          Copy Code.gs
+        </button>
+        <button type="button" onclick="closeModal('codeGsModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-950 text-xs font-bold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
 
-    const DEFAULT_INSTRUCTORS = [
-      "Yomna Bahaa",
-      "Dina Zekry",
-      "Mehra",
-      "Batoul",
-      "Youssef"
-    ];
+  <script>
+    // Default live Google Apps Script Web App URL (/exec)
+    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXOBbNg_d_uv5ENaTf4qpCalIMLIN_Cg5wdt-KsCMfnUuTv4WJYAsA5aNqLLM565H7IQ/exec';
 
     const STORAGE_KEYS = {
-      ROSTER: 'iv2026_portal_roster_v1',
-      WEB_APP_URL: 'iv2026_portal_webapp_url_v1',
-      BLACK_MODE: 'iv2026_portal_black_mode_v1'
+      ROSTER: 'iv2026_roster_v2',
+      SCRIPT_URL: 'iv2026_script_url_v2',
+      DARK_MODE: 'iv2026_dark_mode_v2'
     };
 
-    const APPS_SCRIPT_TEMPLATE = `const SHEET_NAME = 'Sheet1';
+    // Fallback default roster (79 Attendees + 5 Instructors) before/if offline
+    const FALLBACK_ATTENDEES = [
+      'Reem Ayman', 'Safia youssef', 'Somaya Ali', 'Alaa Yasser', 'Hala Yasser',
+      'Menatallah Hamid', 'Ahmed Suliman', 'Zeina Serry', 'Aya Abulazm', 'Sara Ghoneim',
+      'Menna Desouky', 'Nada Alaa', 'Sofia Thana', 'Yara Abdelghany', 'Mohamed Abdelsalam',
+      'Aser Elshazly', 'Yara Ahmed', 'Karim Elshazly', 'Ziad Abdelghany', 'Jasmine Ahmed Helmy',
+      'Norhan Ahmed Helmy', 'Khaled Kilany', 'Engy Ahmed Helmy', 'Seif Mamdouh', 'Youssef Mamdouh',
+      'Sahar Tawfik', 'Reham Islam', 'Mayar Emad', 'Omar Elsobky', 'Ahmed walid',
+      'Yasin soliman', 'Sahr samer', 'Moushira', 'Farah sedek', 'Mariam konsowa',
+      'Shorouk kwasmy', 'Nahla gameel', 'Malak kandil', 'Habiba kandil', 'Eyad el jackey',
+      'Hadir hassan', 'Mahmoud abdelrahman', 'Malak Ahmed', 'Sara Alaadin', 'Amany Foaad',
+      'Ahmed Oweda', 'Natalie Safwat', 'Sara ayman', 'Ziad Ahmed', 'Omar radwan',
+      'Omar tamer', 'Mohamed ashraf', 'Youssef gomaa', 'Ahmed el sallab', 'Youssef el Adawy',
+      'Ahmed Hegazy', 'Andrew Rafik', 'Mahmoud Sham3a', 'Mostafa Elfeky', 'Ahmed Ayman',
+      'Leila Amr', 'Nadia Elkady', 'Reem waleed', 'Dana Yasser', 'Meiram Aly',
+      'Farah sameh', 'Salma fikry', 'Nora Azmy', 'Azmiralda loay', 'Dina medhat',
+      'Joyce farag', 'Mohamed Elfeky', 'Yehia Elfeky', 'sarah sallam', 'lilowa tamer',
+      'farida hassan', 'Lana masalkhi', 'Mahmoud emam', 'Jana yasser'
+    ];
 
-function getTargetSheet_() {
+    const FALLBACK_INSTRUCTORS = [
+      '1- Yomna Bahaa',
+      '2- Dina Zekry',
+      '3- Mehra',
+      '4- Batoul',
+      '5- Youssef'
+    ];
+
+    const CODE_GS_REFERENCE = `const SHEET_NAME = 'Sheet1';
+
+function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   return ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
 }
 
-function jsonResponse_(obj) {
+function jsonOut_(obj, callback) {
+  const json = JSON.stringify(obj);
+  if (callback) {
+    return ContentService
+      .createTextOutput(callback + '(' + json + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
   return ContentService
-    .createTextOutput(JSON.stringify(obj))
+    .createTextOutput(json)
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -620,11 +659,11 @@ function readRows_(sheet) {
   const lastRow = sheet.getLastRow();
   const rows = [];
   if (lastRow >= 2) {
-    const vals = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
-    for (let i = 0; i < vals.length; i++) {
-      const name = String(vals[i][0] || '').trim();
+    const values = sheet.getRange(2, 1, lastRow - 1, 2).getValues();
+    for (let i = 0; i < values.length; i++) {
+      const name = String(values[i][0] || '').trim();
       if (!name) continue;
-      const att = vals[i][1] === true || String(vals[i][1]).toUpperCase() === 'TRUE';
+      const att = values[i][1] === true || String(values[i][1]).toUpperCase() === 'TRUE';
       rows.push({ row: i + 2, name: name, attended: att });
     }
   }
@@ -639,7 +678,7 @@ function findRowByName_(sheet, target) {
   const names = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
   for (let i = 0; i < names.length; i++) {
     const raw = String(names[i][0] || '').trim();
-    const cleaned = raw.replace(/^\\d+\\s*-\\s*/, '').trim().toLowerCase();
+    const cleaned = raw.replace(/^\\d+\\s*[-.)]\\s*/, '').trim().toLowerCase();
     if (raw.toLowerCase() === needle || cleaned === needle) {
       return i + 2;
     }
@@ -648,11 +687,12 @@ function findRowByName_(sheet, target) {
 }
 
 function doGet(e) {
+  const callback = e && e.parameter && e.parameter.callback ? String(e.parameter.callback).replace(/[^a-zA-Z0-9_$.]/g, '') : '';
   try {
-    const sheet = getTargetSheet_();
-    return jsonResponse_({ ok: true, rows: readRows_(sheet) });
+    const sheet = getSheet_();
+    return jsonOut_({ ok: true, rows: readRows_(sheet) }, callback);
   } catch (err) {
-    return jsonResponse_({ ok: false, error: err.message });
+    return jsonOut_({ ok: false, error: err.message }, callback);
   }
 }
 
@@ -660,25 +700,67 @@ function doPost(e) {
   try {
     const payload = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : '{}');
     const action = payload.action;
-    const sheet = getTargetSheet_();
+    const sheet = getSheet_();
 
     if (action === 'toggle') {
       const rowNum = findRowByName_(sheet, payload.name);
       if (rowNum !== -1) {
         sheet.getRange(rowNum, 2).setValue(Boolean(payload.attended));
       }
-      return jsonResponse_({ ok: true, rows: readRows_(sheet) });
+      return jsonOut_({ ok: true, rows: readRows_(sheet) });
     }
 
     if (action === 'add') {
       const name = String(payload.name || '').trim();
+      const role = String(payload.role || 'Attendee').trim();
       const attended = Boolean(payload.attended);
       if (name) {
-        const nextRow = Math.max(sheet.getLastRow() + 1, 2);
-        sheet.getRange(nextRow, 1).setValue(name);
-        sheet.getRange(nextRow, 2).insertCheckboxes().setValue(attended);
+        const isInst = role.toLowerCase() === 'instructor';
+        const isUgc = role.toLowerCase().includes('ugc') || role.toLowerCase().includes('influencer');
+        const lastRow = Math.max(sheet.getLastRow(), 1);
+        const colA = sheet.getRange(1, 1, lastRow, 1).getValues();
+
+        let instHeader = -1;
+        let ugcHeader = -1;
+        for (let i = 1; i < colA.length; i++) {
+          const v = String(colA[i][0] || '').trim().toLowerCase();
+          if (v.startsWith('instructor')) instHeader = i + 1;
+          if (v.startsWith('ugc') || v.startsWith('influencer')) ugcHeader = i + 1;
+        }
+
+        if (!isInst && !isUgc) {
+          const specialRows = [instHeader, ugcHeader].filter(r => r !== -1).sort((a, b) => a - b);
+          let insertRow = specialRows.length ? specialRows[0] : lastRow + 1;
+          while (insertRow > 2 && !String(sheet.getRange(insertRow - 1, 1).getValue() || '').trim()) {
+            insertRow--;
+          }
+          if (insertRow <= sheet.getLastRow()) sheet.insertRowBefore(insertRow);
+          sheet.getRange(insertRow, 1).setValue(name);
+          sheet.getRange(insertRow, 2).insertCheckboxes().setValue(attended);
+        } else {
+          const targetHeader = isInst ? instHeader : ugcHeader;
+          const headerText = isInst ? 'Instructors:' : 'UGC & Influencers:';
+          if (targetHeader === -1) {
+            const startRow = Math.max(sheet.getLastRow() + 2, 3);
+            sheet.getRange(startRow, 1).setValue(headerText);
+            sheet.getRange(startRow + 1, 1).setValue('1- ' + name);
+            sheet.getRange(startRow + 1, 2).insertCheckboxes().setValue(attended);
+          } else {
+            let insertRow = targetHeader + 1;
+            let count = 0;
+            while (insertRow <= sheet.getLastRow()) {
+              const txt = String(sheet.getRange(insertRow, 1).getValue() || '').trim();
+              if (!txt || /^(instructors|ugc|influencers)\\b/i.test(txt)) break;
+              if (!txt.startsWith('+1')) count++;
+              insertRow++;
+            }
+            if (insertRow <= sheet.getLastRow()) sheet.insertRowBefore(insertRow);
+            sheet.getRange(insertRow, 1).setValue((count + 1) + '- ' + name);
+            sheet.getRange(insertRow, 2).insertCheckboxes().setValue(attended);
+          }
+        }
       }
-      return jsonResponse_({ ok: true, rows: readRows_(sheet) });
+      return jsonOut_({ ok: true, rows: readRows_(sheet) });
     }
 
     if (action === 'add_plus_one') {
@@ -686,650 +768,69 @@ function doPost(e) {
       const plusOneName = String(payload.plusOneName || '').trim();
       const attended = payload.attended === undefined ? true : Boolean(payload.attended);
       const formatted = String(payload.formattedName || ('+1 (' + plusOneName + ') — ' + mainName)).trim();
-
       if (formatted) {
         const existingRow = findRowByName_(sheet, formatted);
         if (existingRow !== -1) {
-          sheet.getRange(existingRow, 1).setValue(formatted);
           sheet.getRange(existingRow, 2).setValue(attended);
         } else {
           const hostRow = findRowByName_(sheet, mainName);
           const insertRow = hostRow !== -1 ? hostRow + 1 : Math.max(sheet.getLastRow() + 1, 2);
-          if (insertRow <= sheet.getLastRow()) {
-            sheet.insertRowBefore(insertRow);
-          }
+          if (insertRow <= sheet.getLastRow()) sheet.insertRowBefore(insertRow);
           sheet.getRange(insertRow, 1).setValue(formatted);
           sheet.getRange(insertRow, 2).insertCheckboxes().setValue(attended);
         }
       }
-      return jsonResponse_({ ok: true, rows: readRows_(sheet) });
+      return jsonOut_({ ok: true, rows: readRows_(sheet) });
     }
 
     if (action === 'remove') {
       const rowNum = findRowByName_(sheet, payload.name);
-      if (rowNum !== -1) {
-        sheet.deleteRow(rowNum);
-      }
-      return jsonResponse_({ ok: true, rows: readRows_(sheet) });
+      if (rowNum !== -1) sheet.deleteRow(rowNum);
+      return jsonOut_({ ok: true, rows: readRows_(sheet) });
     }
 
-    return jsonResponse_({ ok: false, error: 'Unsupported action' });
+    return jsonOut_({ ok: false, error: 'Unsupported action' });
   } catch (err) {
-    return jsonResponse_({ ok: false, error: err.message });
+    return jsonOut_({ ok: false, error: err.message });
   }
 }`;
 
+    // Application State
     let roster = [];
     let activeFilter = 'all';
-    let currentSearch = '';
-    let webAppUrl = '';
-    let plusOneHostId = null;
-    let removeTargetId = null;
+    let searchQuery = '';
+    let scriptUrl = DEFAULT_WEB_APP_URL;
+    let activePlusOneHostId = null;
+    let pendingRemoveId = null;
+    let postSyncTimer = null;
 
-    function buildInitialRoster() {
-      const items = [];
-      DEFAULT_ATTENDEES.forEach((name, idx) => {
-        items.push({
-          id: `att_${idx + 1}`,
-          name: name.trim(),
-          role: 'attendee',
-          isPlusOne: false,
-          hostName: null,
-          companionName: null,
-          attended: false,
-          timestamp: null
-        });
-      });
-      DEFAULT_INSTRUCTORS.forEach((name, idx) => {
-        items.push({
-          id: `inst_${idx + 1}`,
-          name: name.trim(),
-          role: 'instructor',
-          isPlusOne: false,
-          hostName: null,
-          companionName: null,
-          attended: false,
-          timestamp: null
-        });
-      });
-      return items;
+    // Timestamp Helpers (YYYY-MM-DD HH:mm:ss)
+    function getFullTimestamp() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
     }
 
-    function escapeHtml(value) {
-      return String(value || '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    function getShortTime(fullTs) {
+      if (!fullTs) return '';
+      if (fullTs === 'Synced') return 'Synced';
+      const parts = String(fullTs).split(' ');
+      return parts.length > 1 ? parts[1].slice(0, 5) : fullTs;
+    }
+
+    // String & Role Helpers
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
       }[ch]));
     }
 
-    function formatPlusOneLabel(companionName, mainName) {
-      return `+1 (${String(companionName || '').trim()}) — ${String(mainName || '').trim()}`;
-    }
-
-    function getInitials(name) {
-      const clean = String(name || '').replace(/^\+1\s*\(|\)\s*—.*$/g, '').trim();
-      const parts = clean.split(/\s+/).filter(Boolean);
-      if (parts.length === 0) return 'IV';
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-
-    function loadBlackMode() {
-      const isBlack = localStorage.getItem(STORAGE_KEYS.BLACK_MODE) === 'true';
-      document.body.classList.toggle('black-mode', isBlack);
-      document.getElementById('blackModeBtnText').textContent = isBlack ? 'Light Mode' : 'Black Mode';
-    }
-
-    function toggleBlackMode() {
-      const next = !document.body.classList.contains('black-mode');
-      localStorage.setItem(STORAGE_KEYS.BLACK_MODE, String(next));
-      loadBlackMode();
-    }
-
-    function loadRoster() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ROSTER);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            roster = parsed;
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn('Roster storage fallback:', err);
-      }
-      roster = buildInitialRoster();
-      saveRoster();
-    }
-
-    function saveRoster() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(roster));
-      } catch (err) {
-        console.warn('Could not persist roster locally:', err);
-      }
-    }
-
-    function loadWebAppUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const fromParam = (params.get('scriptUrl') || '').trim();
-      if (fromParam.startsWith('https://script.google.com/')) {
-        webAppUrl = fromParam;
-        localStorage.setItem(STORAGE_KEYS.WEB_APP_URL, fromParam);
-      } else {
-        webAppUrl = localStorage.getItem(STORAGE_KEYS.WEB_APP_URL) || '';
-      }
-      document.getElementById('webAppUrlInput').value = webAppUrl;
-      updateSyncStatusUI(webAppUrl ? 'Live Sheet Sync Active' : 'Live Preview Mode • Connect Web App URL for Sheet Sync');
-    }
-
-    function updateSyncStatusUI(statusText, detailText = null) {
-      const badge = document.getElementById('syncStatusBadge');
-      badge.textContent = statusText;
-      if (webAppUrl) {
-        badge.className = 'px-3 py-1 rounded-full bg-[#ddf444] text-black text-xs font-extrabold';
-      } else {
-        badge.className = 'px-3 py-1 rounded-full bg-[#4949ea] text-white text-xs font-bold';
-      }
-      if (detailText) {
-        document.getElementById('lastSyncDetail').textContent = detailText;
-      }
-    }
-
-    function toggleScriptDrawer() {
-      const drawer = document.getElementById('scriptDrawer');
-      const isHidden = drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !isHidden);
-      document.getElementById('scriptDrawerBtnLabel').textContent = isHidden ? 'Hide Script' : 'View Script';
-    }
-
-    function copyAppsScriptCode() {
-      const ta = document.createElement('textarea');
-      ta.value = APPS_SCRIPT_TEMPLATE;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('Google Apps Script copied to clipboard!', 'success');
-    }
-
-    function copyStaffCheckInLink() {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      const shareUrl = webAppUrl ? `${base}?scriptUrl=${encodeURIComponent(webAppUrl)}` : base;
-      const ta = document.createElement('textarea');
-      ta.value = shareUrl;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(webAppUrl ? 'Staff check-in link with Web App URL copied!' : 'Portal link copied!', 'success');
-    }
-
-    async function testAndConnectWebApp() {
-      const inputVal = document.getElementById('webAppUrlInput').value.trim();
-      if (!inputVal.startsWith('https://script.google.com/')) {
-        showToast('Enter a valid https://script.google.com/... Web App URL first.', 'error');
-        return;
-      }
-      webAppUrl = inputVal;
-      localStorage.setItem(STORAGE_KEYS.WEB_APP_URL, webAppUrl);
-      updateSyncStatusUI('Live Sheet Sync Active', 'Testing connection to Google Apps Script...');
-      await syncSheetNow(true);
-    }
-
-    function clearWebAppUrl() {
-      webAppUrl = '';
-      localStorage.removeItem(STORAGE_KEYS.WEB_APP_URL);
-      document.getElementById('webAppUrlInput').value = '';
-      updateSyncStatusUI(
-        'Live Preview Mode • Connect Web App URL for Sheet Sync',
-        'Disconnected from Google Sheet. Changes still update live in preview.'
-      );
-      showToast('Disconnected Web App URL. Preview mode active.', 'info');
-    }
-
-    async function sendSheetPost(payload) {
-      if (!webAppUrl) {
-        updateSyncStatusUI(
-          'Live Preview Mode • Connect Web App URL for Sheet Sync',
-          `Preview action "${payload.action}" applied locally (no Web App URL set).`
-        );
-        return;
-      }
-
-      updateSyncStatusUI('Pending Sync', `Syncing "${payload.action}" to Google Sheet...`);
-      try {
-        await fetch(webAppUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        updateSyncStatusUI('Auto-Synced to Sheet', `Last synced "${payload.action}" at ${nowTime}`);
-      } catch (err) {
-        console.warn('Sheet POST error:', err);
-        updateSyncStatusUI('Pending Sync', 'Could not reach Web App URL — check deployment permissions.');
-      }
-    }
-
-    async function syncSheetNow(notify = false) {
-      const icon = document.getElementById('headerSyncIcon');
-      if (icon) icon.classList.add('animate-spin');
-
-      try {
-        if (!webAppUrl) {
-          renderAll();
-          if (notify) showToast('Preview refreshed! Add a Web App URL to sync with Google Sheets.', 'info');
-          return;
-        }
-
-        const res = await fetch(`${webAppUrl}?t=${Date.now()}`);
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.rows) && data.rows.length > 0) {
-          const merged = [];
-          data.rows.forEach((row, idx) => {
-            const rawName = String(row.name || '').trim();
-            if (!rawName || (idx === 0 && rawName.toLowerCase() === 'name')) return;
-            const plusMatch = rawName.match(/^\+1\s*\((.+?)\)\s*[—–-]\s*(.+)$/);
-            const prev = roster.find(r => r.name.toLowerCase() === rawName.toLowerCase());
-            const attended = Boolean(row.attended);
-
-            merged.push({
-              id: prev ? prev.id : `sheet_${idx}_${Date.now()}`,
-              name: rawName,
-              role: prev && !plusMatch ? prev.role : 'attendee',
-              isPlusOne: Boolean(plusMatch),
-              hostName: plusMatch ? plusMatch[2].trim() : null,
-              companionName: plusMatch ? plusMatch[1].trim() : null,
-              attended: attended,
-              timestamp: attended ? (prev && prev.timestamp ? prev.timestamp : 'Synced') : null
-            });
-          });
-
-          if (merged.length > 0) {
-            roster = merged;
-            saveRoster();
-            renderAll();
-            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            updateSyncStatusUI('Live Sheet Sync Active', `Pulled ${merged.length} rows at ${nowTime}`);
-            if (notify) showToast(`Synced ${merged.length} rows from Google Sheet!`, 'success');
-          }
-        } else if (notify) {
-          showToast('Connected! Sheet returned no new rows yet.', 'info');
-        }
-      } catch (err) {
-        console.warn('Sheet GET error:', err);
-        updateSyncStatusUI('Pending Sync', 'Unable to pull sheet rows — verify Web App URL & access.');
-        if (notify) showToast('Could not pull from sheet. Check Web App URL.', 'error');
-      } finally {
-        if (icon) icon.classList.remove('animate-spin');
-      }
-    }
-
-    function toggleCardAttendance(personId) {
-      const person = roster.find(r => r.id === personId);
-      if (!person) return;
-
-      person.attended = !person.attended;
-      person.timestamp = person.attended
-        ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        : null;
-
-      saveRoster();
-      renderAll();
-
-      showToast(
-        person.attended ? `${person.name} checked in` : `${person.name} marked pending`,
-        person.attended ? 'success' : 'info'
-      );
-
-      sendSheetPost({
-        action: 'toggle',
-        name: person.name,
-        attended: person.attended
-      });
-    }
-
-    function openPlusOneForPerson(event, personId) {
-      if (event) event.stopPropagation();
-      const host = roster.find(r => r.id === personId);
-      if (!host) return;
-
-      plusOneHostId = host.id;
-      document.getElementById('plusOneHostLabel').textContent = host.name;
-      document.getElementById('plusOneCompanionInput').value = '';
-      document.getElementById('plusOneCheckedInInput').checked = true;
-      refreshPlusOnePreview();
-      openModal('plusOneModal');
-      setTimeout(() => document.getElementById('plusOneCompanionInput').focus(), 40);
-    }
-
-    function refreshPlusOnePreview() {
-      const host = roster.find(r => r.id === plusOneHostId);
-      const comp = document.getElementById('plusOneCompanionInput').value.trim() || 'Companion Name';
-      const main = host ? host.name : 'Main Attendee';
-      document.getElementById('plusOneFormattedPreview').textContent = formatPlusOneLabel(comp, main);
-    }
-
-    function submitPlusOneForm(e) {
-      e.preventDefault();
-      const host = roster.find(r => r.id === plusOneHostId);
-      if (!host) return;
-
-      const companionName = document.getElementById('plusOneCompanionInput').value.trim();
-      if (!companionName) return;
-
-      const attended = Boolean(document.getElementById('plusOneCheckedInInput').checked);
-      const formattedName = formatPlusOneLabel(companionName, host.name);
-      const nowStamp = attended ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : null;
-
-      if (attended && !host.attended) {
-        host.attended = true;
-        host.timestamp = host.timestamp || nowStamp;
-      }
-
-      const plusOneItem = {
-        id: `plus1_${Date.now()}`,
-        name: formattedName,
-        role: host.role,
-        isPlusOne: true,
-        hostName: host.name,
-        companionName: companionName,
-        attended: attended,
-        timestamp: nowStamp
-      };
-
-      const hostIndex = roster.findIndex(r => r.id === host.id);
-      if (hostIndex !== -1) {
-        roster.splice(hostIndex + 1, 0, plusOneItem);
-      } else {
-        roster.push(plusOneItem);
-      }
-
-      saveRoster();
-      renderAll();
-      closeModal('plusOneModal');
-      showToast(`Added ${formattedName}`, 'success');
-
-      sendSheetPost({
-        action: 'add_plus_one',
-        mainName: host.name,
-        plusOneName: companionName,
-        formattedName: formattedName,
-        attended: attended
-      });
-    }
-
-    function openAddPersonModal(prefillName = '') {
-      document.getElementById('addPersonNameInput').value = prefillName || '';
-      document.getElementById('addPersonRoleSelect').value = 'attendee';
-      document.getElementById('addPersonAttendedInput').checked = true;
-      openModal('addPersonModal');
-      setTimeout(() => document.getElementById('addPersonNameInput').focus(), 40);
-    }
-
-    function submitAddPersonForm(e) {
-      e.preventDefault();
-      const nameInput = document.getElementById('addPersonNameInput');
-      const roleSelect = document.getElementById('addPersonRoleSelect');
-      const attendedInput = document.getElementById('addPersonAttendedInput');
-
-      const name = nameInput.value.trim();
-      if (!name) return;
-
-      const role = roleSelect.value === 'instructor' ? 'instructor' : 'attendee';
-      const attended = Boolean(attendedInput.checked);
-
-      const newPerson = {
-        id: `person_${Date.now()}`,
-        name: name,
-        role: role,
-        isPlusOne: false,
-        hostName: null,
-        companionName: null,
-        attended: attended,
-        timestamp: attended ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : null
-      };
-
-      roster.unshift(newPerson);
-      saveRoster();
-      renderAll();
-      closeModal('addPersonModal');
-      showToast(`Added ${newPerson.name}`, 'success');
-
-      sendSheetPost({
-        action: 'add',
-        name: newPerson.name,
-        role: newPerson.role,
-        attended: newPerson.attended
-      });
-    }
-
-    function openRemoveModal(event, personId) {
-      if (event) event.stopPropagation();
-      const person = roster.find(r => r.id === personId);
-      if (!person) return;
-      removeTargetId = personId;
-      document.getElementById('removeTargetName').textContent = person.name;
-      openModal('removePersonModal');
-    }
-
-    function confirmRemovePerson() {
-      if (!removeTargetId) return;
-      const idx = roster.findIndex(r => r.id === removeTargetId);
-      if (idx !== -1) {
-        const removed = roster[idx];
-        roster.splice(idx, 1);
-        saveRoster();
-        renderAll();
-        showToast(`Removed ${removed.name}`, 'info');
-
-        sendSheetPost({
-          action: 'remove',
-          name: removed.name
-        });
-      }
-      removeTargetId = null;
-      closeModal('removePersonModal');
-    }
-
-    function handleSearchInput() {
-      const input = document.getElementById('searchInput');
-      currentSearch = input.value;
-      document.getElementById('clearSearchBtn').classList.toggle('hidden', currentSearch.length === 0);
-      renderCardsGrid();
-    }
-
-    function clearSearchInput() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
-      currentSearch = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      renderCardsGrid();
-      input.focus();
-    }
-
-    function setActiveFilter(filterKey) {
-      activeFilter = filterKey;
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        btn.classList.remove('bg-[#ddf444]', 'text-black', 'font-extrabold');
-        btn.classList.add('opacity-75', 'font-semibold');
-      });
-      const targetBtn = document.getElementById(`pill-${filterKey}`);
-      if (targetBtn) {
-        targetBtn.classList.add('bg-[#ddf444]', 'text-black', 'font-extrabold');
-        targetBtn.classList.remove('opacity-75', 'font-semibold');
-      }
-      renderCardsGrid();
-    }
-
-    function updateKPIsAndCounts() {
-      const totalHeadcount = roster.length;
-      const plusOneItems = roster.filter(r => r.isPlusOne);
-      const mainItems = roster.filter(r => !r.isPlusOne);
-      const attendeesCount = mainItems.filter(r => r.role === 'attendee').length;
-      const instructorsCount = mainItems.filter(r => r.role === 'instructor').length;
-
-      const checkedInItems = roster.filter(r => r.attended);
-      const checkedInCount = checkedInItems.length;
-      const checkedInPlusOnes = checkedInItems.filter(r => r.isPlusOne).length;
-      const checkedInMain = checkedInCount - checkedInPlusOnes;
-      const pendingCount = Math.max(0, totalHeadcount - checkedInCount);
-      const rate = totalHeadcount > 0 ? Math.round((checkedInCount / totalHeadcount) * 100) : 0;
-
-      document.getElementById('kpiTotalHeadcount').textContent = totalHeadcount;
-      document.getElementById('kpiHeadcountSub').textContent = `${mainItems.length} Main • ${plusOneItems.length} +1`;
-      document.getElementById('kpiCheckedIn').textContent = checkedInCount;
-      document.getElementById('kpiCheckedInBreakdown').textContent = `${checkedInMain} Main • ${checkedInPlusOnes} +1`;
-      document.getElementById('kpiPending').textContent = pendingCount;
-      document.getElementById('kpiRateText').textContent = `${rate}%`;
-      document.getElementById('kpiProgressBar').style.width = `${rate}%`;
-      document.getElementById('kpiPlusOneCount').textContent = `+1 Companions: ${plusOneItems.length}`;
-
-      document.getElementById('pillCount-all').textContent = totalHeadcount;
-      document.getElementById('pillCount-attendee').textContent = attendeesCount;
-      document.getElementById('pillCount-instructor').textContent = instructorsCount;
-      document.getElementById('pillCount-attended').textContent = checkedInCount;
-      document.getElementById('pillCount-pending').textContent = pendingCount;
-      document.getElementById('pillCount-plusone').textContent = plusOneItems.length;
-    }
-
-    function renderCardsGrid() {
-      const grid = document.getElementById('cardsGrid');
-      const emptyBox = document.getElementById('emptyResultsBox');
-      const q = currentSearch.trim().toLowerCase();
-
-      const filtered = roster.filter(person => {
-        const matchesSearch =
-          !q ||
-          person.name.toLowerCase().includes(q) ||
-          (person.hostName && person.hostName.toLowerCase().includes(q)) ||
-          (person.companionName && person.companionName.toLowerCase().includes(q));
-
-        const matchesFilter =
-          activeFilter === 'all' ||
-          (activeFilter === 'attendee' && person.role === 'attendee' && !person.isPlusOne) ||
-          (activeFilter === 'instructor' && person.role === 'instructor' && !person.isPlusOne) ||
-          (activeFilter === 'attended' && person.attended) ||
-          (activeFilter === 'pending' && !person.attended) ||
-          (activeFilter === 'plusone' && person.isPlusOne);
-
-        return matchesSearch && matchesFilter;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyBox.classList.remove('hidden');
-        return;
-      }
-
-      emptyBox.classList.add('hidden');
-
-      grid.innerHTML = filtered.map(person => {
-        const linkedPlusOne = !person.isPlusOne
-          ? roster.find(r => r.isPlusOne && r.hostName && r.hostName.toLowerCase() === person.name.toLowerCase())
-          : null;
-
-        const attendedClass = person.attended ? 'is-attended' : '';
-        const initials = escapeHtml(getInitials(person.name));
-        const safeName = escapeHtml(person.name);
-
-        let badgeHtml = '';
-        if (person.isPlusOne) {
-          badgeHtml = `<span class="iv-role-pill px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-black">+1 Guest</span>`;
-        } else if (person.role === 'instructor') {
-          badgeHtml = `<span class="iv-role-pill px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#4949ea]/12 text-[#4949ea]">Instructor</span>`;
-        } else {
-          badgeHtml = `<span class="iv-role-pill px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-[#e6e7e8] text-black">Attendee</span>`;
-        }
-
-        const statusLine = person.isPlusOne
-          ? `Companion of ${escapeHtml(person.hostName)} • ${person.attended ? `Checked in (${person.timestamp || 'Present'})` : 'Pending'}`
-          : linkedPlusOne
-            ? `+1: ${escapeHtml(linkedPlusOne.companionName)} • ${person.attended ? `Checked in (${person.timestamp || 'Present'})` : 'Tap to check in'}`
-            : person.attended
-              ? `Checked in • ${person.timestamp || 'Present'}`
-              : 'Tap card to check in';
-
-        const plusOneBtn = !person.isPlusOne
-          ? `<button
-              type="button"
-              onclick="openPlusOneForPerson(event, '${person.id}')"
-              title="Add +1 companion"
-              class="iv-action-btn px-2 h-8 rounded-lg text-[11px] font-extrabold flex items-center justify-center transition cursor-pointer ${
-                linkedPlusOne ? 'bg-[#ddf444] text-black' : 'bg-[#e6e7e8] text-black hover:bg-[#ddf444]'
-              }"
-            >
-              ${linkedPlusOne ? '+1 ✓' : '+1'}
-            </button>`
-          : '';
-
-        return `
-          <div
-            onclick="toggleCardAttendance('${person.id}')"
-            role="button"
-            tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCardAttendance('${person.id}');}"
-            class="iv-card ${attendedClass} p-4 flex items-center justify-between gap-3 cursor-pointer select-none min-w-0"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-xl flex items-center justify-center font-display font-black text-sm shrink-0 ${
-                person.attended
-                  ? 'bg-[#ddf444] text-black'
-                  : person.isPlusOne
-                    ? 'bg-[#ddf444] text-black'
-                    : person.role === 'instructor'
-                      ? 'bg-[#4949ea] text-white'
-                      : 'bg-[#e6e7e8] text-black'
-              }">
-                ${initials}
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <h3 class="font-bold text-sm sm:text-base truncate">${safeName}</h3>
-                  ${badgeHtml}
-                </div>
-                <p class="iv-card-sub text-xs mt-0.5 font-medium truncate ${person.attended ? '' : 'opacity-70'}">
-                  ${statusLine}
-                </p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${plusOneBtn}
-              <button
-                type="button"
-                onclick="openRemoveModal(event, '${person.id}')"
-                title="Remove entry"
-                class="iv-action-btn w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 bg-[#e6e7e8] hover:bg-[#ddf444] hover:text-black transition cursor-pointer"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                </svg>
-              </button>
-              <div class="w-9 h-9 rounded-xl flex items-center justify-center transition ${
-                person.attended
-                  ? 'bg-[#ddf444] text-black font-black'
-                  : 'bg-[#e6e7e8] text-transparent border border-black/10'
-              }">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderAll() {
-      updateKPIsAndCounts();
-      renderCardsGrid();
-    }
-
-    function escapeXml(value) {
-      return String(value ?? '').replace(/[<>&'"]/g, ch => ({
+    function escapeXml(val) {
+      return String(val ?? '').replace(/[<>&'"]/g, ch => ({
         '<': '&lt;',
         '>': '&gt;',
         '&': '&amp;',
@@ -1338,104 +839,842 @@ function doPost(e) {
       }[ch]));
     }
 
-    function formatFullActivityTimestamp(timeStr) {
-      if (!timeStr) return 'Not Checked In Yet';
-      if (timeStr === 'Synced') return 'Synced From Google Sheet';
-      const dateStamp = new Date().toLocaleDateString([], { year: 'numeric', month: 'short', day: '2-digit' });
-      return `${dateStamp} • ${timeStr}`;
+    function stripNumberPrefix(raw) {
+      return String(raw || '').trim().replace(/^\d+\s*[-.)]\s*/, '').trim();
     }
 
-    function extractExcelReport() {
+    function detectSectionHeader(rawName) {
+      const clean = String(rawName || '').trim().toLowerCase().replace(/:+$/, '').trim();
+      if (!clean) return null;
+      if (clean === 'instructors' || clean === 'instructor') return 'Instructor';
+      if (
+        clean === 'ugc & influencers' ||
+        clean === 'ugc and influencers' ||
+        clean === 'ugc & influencer' ||
+        clean === 'ugc' ||
+        clean === 'influencers' ||
+        clean === 'influencer'
+      ) {
+        return 'UGC & Influencer';
+      }
+      if (clean === 'attendees' || clean === 'attendee') return 'Attendee';
+      return null;
+    }
+
+    function parsePlusOneEntry(cleanName) {
+      // Matches "+1 (Companion Name) — Main Person" or "+1 Companion Name - Main Person"
+      const parenMatch = cleanName.match(/^\+1\s*\((.+?)\)\s*[—–-]\s*(.+)$/);
+      if (parenMatch) {
+        return {
+          isPlusOne: true,
+          companionName: parenMatch[1].trim(),
+          hostName: parenMatch[2].trim()
+        };
+      }
+      const dashMatch = cleanName.match(/^\+1\s+(.+?)\s*[—–-]\s*(.+)$/);
+      if (dashMatch) {
+        return {
+          isPlusOne: true,
+          companionName: dashMatch[1].trim(),
+          hostName: dashMatch[2].trim()
+        };
+      }
+      return { isPlusOne: false, companionName: null, hostName: null };
+    }
+
+    function buildFallbackRoster() {
+      const items = [];
+      FALLBACK_ATTENDEES.forEach((raw, idx) => {
+        const clean = stripNumberPrefix(raw);
+        items.push({
+          id: `fb_att_${idx + 1}`,
+          name: clean,
+          sheetName: raw,
+          role: 'Attendee',
+          isPlusOne: false,
+          hostName: null,
+          companionName: null,
+          attended: false,
+          checkInTime: null,
+          lastActivity: null
+        });
+      });
+      FALLBACK_INSTRUCTORS.forEach((raw, idx) => {
+        const clean = stripNumberPrefix(raw);
+        items.push({
+          id: `fb_inst_${idx + 1}`,
+          name: clean,
+          sheetName: raw,
+          role: 'Instructor',
+          isPlusOne: false,
+          hostName: null,
+          companionName: null,
+          attended: false,
+          checkInTime: null,
+          lastActivity: null
+        });
+      });
+      return items;
+    }
+
+    // Persistence
+    function loadSavedState() {
+      // Theme
+      const isDark = localStorage.getItem(STORAGE_KEYS.DARK_MODE) === 'true';
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('themeToggleLabel').textContent = isDark ? 'Light' : 'Dark';
+
+      // Script URL (query param overrides storage, storage overrides default)
+      const params = new URLSearchParams(window.location.search);
+      const paramUrl = (params.get('scriptUrl') || '').trim();
+      const storedUrl = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || '').trim();
+      if (paramUrl.startsWith('https://script.google.com/')) {
+        scriptUrl = paramUrl;
+        localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, paramUrl);
+      } else if (storedUrl.startsWith('https://script.google.com/')) {
+        scriptUrl = storedUrl;
+      } else {
+        scriptUrl = DEFAULT_WEB_APP_URL;
+      }
+      document.getElementById('webAppUrlInput').value = scriptUrl;
+
+      // Roster
       try {
-        const exportedAt = new Date().toLocaleString();
+        const rawRoster = localStorage.getItem(STORAGE_KEYS.ROSTER);
+        if (rawRoster) {
+          const parsed = JSON.parse(rawRoster);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            roster = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Local roster parse fallback:', err);
+      }
+      roster = buildFallbackRoster();
+      saveRoster();
+    }
+
+    function saveRoster() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(roster));
+      } catch (err) {
+        console.warn('Could not save roster to localStorage:', err);
+      }
+    }
+
+    function toggleTheme() {
+      const next = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(STORAGE_KEYS.DARK_MODE, String(next));
+      document.body.classList.toggle('dark-mode', next);
+      document.getElementById('themeToggleLabel').textContent = next ? 'Light' : 'Dark';
+    }
+
+    function toggleSetupDrawer() {
+      const drawer = document.getElementById('setupDrawer');
+      const hidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !hidden);
+      document.getElementById('setupDrawerLabel').textContent = hidden ? 'Hide URL' : 'Edit Web App URL';
+    }
+
+    function saveAndSyncWebAppUrl() {
+      const val = document.getElementById('webAppUrlInput').value.trim();
+      if (!val.startsWith('https://script.google.com/')) {
+        showToast('Enter a valid https://script.google.com/.../exec URL', 'error');
+        return;
+      }
+      scriptUrl = val;
+      localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, scriptUrl);
+      pullFromSheet(true);
+    }
+
+    function resetDefaultWebAppUrl() {
+      scriptUrl = DEFAULT_WEB_APP_URL;
+      localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, scriptUrl);
+      document.getElementById('webAppUrlInput').value = scriptUrl;
+      pullFromSheet(true);
+    }
+
+    function setSyncBanner(state, title, detail) {
+      const pill = document.getElementById('syncPill');
+      const detailEl = document.getElementById('syncDetailText');
+      pill.textContent = title;
+      detailEl.textContent = detail;
+
+      if (state === 'ok') {
+        pill.className = 'px-3 py-1 rounded-full bg-[#ddf444] text-slate-950 text-xs font-extrabold';
+      } else if (state === 'sync') {
+        pill.className = 'px-3 py-1 rounded-full bg-[#4949ea] text-white text-xs font-bold';
+      } else {
+        pill.className = 'px-3 py-1 rounded-full bg-slate-950 text-[#ddf444] text-xs font-extrabold';
+      }
+    }
+
+    // JSONP Fallback Loader for Google Apps Script GET
+    function fetchViaJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const callbackName = `__ivJsonpCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        const script = document.createElement('script');
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error('JSONP request timed out'));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = data => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('JSONP script load failed'));
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}_t=${Date.now()}&callback=${callbackName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    // Parse Sheet Rows into Categorized Roster
+    function applySheetRows(rawRows) {
+      const parsed = [];
+      let currentRole = 'Attendee';
+
+      rawRows.forEach((row, idx) => {
+        const rawName = String(
+          typeof row === 'string' ? row : (row.name ?? row.Name ?? row[0] ?? '')
+        ).trim();
+
+        if (!rawName || (idx === 0 && rawName.toLowerCase() === 'name')) {
+          return;
+        }
+
+        // Check if this row is a section header (e.g., "Instructors:", "UGC & Influencers:")
+        const sectionRole = detectSectionHeader(rawName);
+        if (sectionRole) {
+          currentRole = sectionRole;
+          return;
+        }
+
+        const cleanName = stripNumberPrefix(rawName);
+        if (!cleanName) return;
+
+        const plusInfo = parsePlusOneEntry(cleanName);
+        const rawAtt = typeof row === 'object' ? (row.attended ?? row.Attended ?? row[1]) : false;
+        const attended = rawAtt === true || String(rawAtt).toUpperCase() === 'TRUE';
+
+        // Match previous local record to preserve exact check-in timestamps
+        const prev = roster.find(
+          item =>
+            item.name.toLowerCase() === cleanName.toLowerCase() ||
+            (item.sheetName && item.sheetName.toLowerCase() === rawName.toLowerCase())
+        );
+
+        let resolvedRole = currentRole;
+        if (plusInfo.isPlusOne && plusInfo.hostName) {
+          const hostMatch = parsed.find(
+            p => !p.isPlusOne && p.name.toLowerCase() === plusInfo.hostName.toLowerCase()
+          );
+          if (hostMatch) {
+            resolvedRole = hostMatch.role;
+          }
+        }
+
+        const nowTs = getFullTimestamp();
+        const checkInTime = attended
+          ? (prev && prev.checkInTime ? prev.checkInTime : nowTs)
+          : null;
+        const lastActivity = prev && prev.attended !== attended
+          ? nowTs
+          : (prev && prev.lastActivity ? prev.lastActivity : (attended ? checkInTime : null));
+
+        parsed.push({
+          id: prev ? prev.id : `sheet_${idx}_${Date.now()}`,
+          name: cleanName,
+          sheetName: rawName,
+          role: resolvedRole,
+          isPlusOne: plusInfo.isPlusOne,
+          hostName: plusInfo.hostName,
+          companionName: plusInfo.companionName,
+          attended: attended,
+          checkInTime: checkInTime,
+          lastActivity: lastActivity
+        });
+      });
+
+      if (parsed.length > 0) {
+        roster = parsed;
+        saveRoster();
+      }
+      renderAll();
+    }
+
+    // Pull Latest Rows from Google Apps Script (GET with JSONP fallback)
+    async function pullFromSheet(notify = false) {
+      const targetUrl = (scriptUrl || '').trim();
+      if (!targetUrl) {
+        setSyncBanner('err', 'No Web App URL Set', 'Open "Edit Web App URL" to connect your Google Sheet.');
+        return;
+      }
+
+      const icon = document.getElementById('syncSpinnerIcon');
+      if (icon) icon.classList.add('animate-spin');
+      setSyncBanner('sync', 'Syncing...', 'Pulling latest attendance & roles from Google Sheet...');
+
+      try {
+        let data = null;
+
+        try {
+          const sep = targetUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${targetUrl}${sep}_t=${Date.now()}`, {
+            method: 'GET',
+            redirect: 'follow'
+          });
+          const rawText = await res.text();
+          data = JSON.parse(rawText);
+        } catch (fetchErr) {
+          // Automatic JSONP fallback if browser/CORS blocks fetch response reading
+          data = await fetchViaJsonp(targetUrl);
+        }
+
+        if (data && data.ok === false) {
+          throw new Error(data.error || 'Apps Script returned ok: false');
+        }
+
+        const rows = Array.isArray(data)
+          ? data
+          : Array.isArray(data && data.rows)
+            ? data.rows
+            : Array.isArray(data && data.data)
+              ? data.data
+              : null;
+
+        if (!rows) {
+          throw new Error('Unexpected response format (no rows array found).');
+        }
+
+        applySheetRows(rows);
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setSyncBanner('ok', 'Connected & Synced', `Synced ${roster.length} entries from Google Sheet at ${timeStr}`);
+        if (notify) {
+          showToast(`Synced ${roster.length} entries from Google Sheet!`, 'success');
+        }
+      } catch (err) {
+        console.error('Pull error:', err);
+        setSyncBanner(
+          'err',
+          'Offline / Sync Issue',
+          `${err.message || 'Could not reach Apps Script'} — showing saved local roster.`
+        );
+        renderAll();
+        if (notify) {
+          showToast(`Sync error: ${err.message || 'Check Web App URL'}`, 'error');
+        }
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    // Push Action to Google Apps Script (no-cors + text/plain avoids OPTIONS preflight)
+    async function pushToSheet(payload) {
+      const targetUrl = (scriptUrl || '').trim();
+      if (!targetUrl) return;
+
+      setSyncBanner('sync', 'Syncing...', `Sending "${payload.action}" update to Google Sheet...`);
+      try {
+        await fetch(targetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        clearTimeout(postSyncTimer);
+        postSyncTimer = setTimeout(() => {
+          pullFromSheet(false);
+        }, 1200);
+      } catch (err) {
+        console.error('POST sync error:', err);
+        setSyncBanner('err', 'Offline / Sync Issue', 'Saved locally, but POST to Google Sheet failed.');
+      }
+    }
+
+    // Check-In Toggle
+    function toggleAttendance(personId) {
+      const person = roster.find(p => p.id === personId);
+      if (!person) return;
+
+      const nowTs = getFullTimestamp();
+      person.attended = !person.attended;
+      person.checkInTime = person.attended ? nowTs : null;
+      person.lastActivity = `${person.attended ? 'Checked In' : 'Marked Pending'} (${nowTs})`;
+
+      saveRoster();
+      renderAll();
+
+      showToast(
+        person.attended ? `${person.name} checked in!` : `${person.name} marked pending`,
+        person.attended ? 'success' : 'info'
+      );
+
+      pushToSheet({
+        action: 'toggle',
+        name: person.sheetName || person.name,
+        attended: person.attended
+      });
+    }
+
+    // +1 Companion Flow
+    function openPlusOneModal(event, hostId) {
+      if (event) event.stopPropagation();
+      const host = roster.find(p => p.id === hostId);
+      if (!host) return;
+
+      activePlusOneHostId = host.id;
+      document.getElementById('plusOneHostName').textContent = host.name;
+      document.getElementById('plusOneInput').value = '';
+      document.getElementById('plusOneImmediateCheckIn').checked = true;
+      updatePlusOnePreview();
+      openModal('plusOneModal');
+      setTimeout(() => document.getElementById('plusOneInput').focus(), 40);
+    }
+
+    function updatePlusOnePreview() {
+      const host = roster.find(p => p.id === activePlusOneHostId);
+      const comp = document.getElementById('plusOneInput').value.trim() || 'Companion Name';
+      const hostName = host ? host.name : 'Main Host';
+      document.getElementById('plusOnePreview').textContent = `+1 (${comp}) — ${hostName}`;
+    }
+
+    function submitPlusOne(event) {
+      event.preventDefault();
+      const host = roster.find(p => p.id === activePlusOneHostId);
+      if (!host) return;
+
+      const companionName = document.getElementById('plusOneInput').value.trim();
+      if (!companionName) return;
+
+      const attended = Boolean(document.getElementById('plusOneImmediateCheckIn').checked);
+      const formattedName = `+1 (${companionName}) — ${host.name}`;
+      const nowTs = getFullTimestamp();
+
+      if (attended && !host.attended) {
+        host.attended = true;
+        host.checkInTime = host.checkInTime || nowTs;
+        host.lastActivity = `Checked In with +1 (${nowTs})`;
+      }
+
+      const newPlusOne = {
+        id: `plus1_${Date.now()}`,
+        name: formattedName,
+        sheetName: formattedName,
+        role: host.role,
+        isPlusOne: true,
+        hostName: host.name,
+        companionName: companionName,
+        attended: attended,
+        checkInTime: attended ? nowTs : null,
+        lastActivity: `Added +1 (${nowTs})`
+      };
+
+      const hostIdx = roster.findIndex(p => p.id === host.id);
+      if (hostIdx !== -1) {
+        roster.splice(hostIdx + 1, 0, newPlusOne);
+      } else {
+        roster.push(newPlusOne);
+      }
+
+      saveRoster();
+      renderAll();
+      closeModal('plusOneModal');
+      showToast(`Added ${formattedName}`, 'success');
+
+      pushToSheet({
+        action: 'add_plus_one',
+        mainName: host.name,
+        plusOneName: companionName,
+        formattedName: formattedName,
+        attended: attended
+      });
+    }
+
+    // + Add Person Flow
+    function openAddPersonModal(prefillName = '') {
+      document.getElementById('addNameInput').value = prefillName || '';
+      document.getElementById('addRoleSelect').value = 'Attendee';
+      document.getElementById('addCheckedInInput').checked = true;
+      openModal('addPersonModal');
+      setTimeout(() => document.getElementById('addNameInput').focus(), 40);
+    }
+
+    function submitAddPerson(event) {
+      event.preventDefault();
+      const name = document.getElementById('addNameInput').value.trim();
+      const role = document.getElementById('addRoleSelect').value;
+      const attended = Boolean(document.getElementById('addCheckedInInput').checked);
+      if (!name) return;
+
+      const nowTs = getFullTimestamp();
+      const newEntry = {
+        id: `person_${Date.now()}`,
+        name: name,
+        sheetName: name,
+        role: role,
+        isPlusOne: false,
+        hostName: null,
+        companionName: null,
+        attended: attended,
+        checkInTime: attended ? nowTs : null,
+        lastActivity: `Added (${nowTs})`
+      };
+
+      roster.unshift(newEntry);
+      saveRoster();
+      renderAll();
+      closeModal('addPersonModal');
+      showToast(`Added ${name} (${role})`, 'success');
+
+      pushToSheet({
+        action: 'add',
+        name: name,
+        role: role,
+        attended: attended
+      });
+    }
+
+    // Remove Entry Flow
+    function openRemoveModal(event, personId) {
+      if (event) event.stopPropagation();
+      const person = roster.find(p => p.id === personId);
+      if (!person) return;
+      pendingRemoveId = person.id;
+      document.getElementById('removeNameLabel').textContent = person.name;
+      openModal('removeModal');
+    }
+
+    function confirmRemove() {
+      if (!pendingRemoveId) return;
+      const idx = roster.findIndex(p => p.id === pendingRemoveId);
+      if (idx !== -1) {
+        const removed = roster[idx];
+        roster.splice(idx, 1);
+        saveRoster();
+        renderAll();
+        showToast(`Removed ${removed.name}`, 'info');
+
+        pushToSheet({
+          action: 'remove',
+          name: removed.sheetName || removed.name
+        });
+      }
+      pendingRemoveId = null;
+      closeModal('removeModal');
+    }
+
+    // Search & Filter Controls
+    function onSearchChange() {
+      searchQuery = document.getElementById('searchInput').value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery.length === 0);
+      renderRosterGrid();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderRosterGrid();
+      input.focus();
+    }
+
+    function setFilter(filterKey) {
+      activeFilter = filterKey;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.remove('bg-[#ddf444]', 'text-slate-950', 'font-extrabold');
+        btn.classList.add('opacity-75', 'font-semibold');
+      });
+      const activeBtn = document.getElementById(`tab-${filterKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-[#ddf444]', 'text-slate-950', 'font-extrabold');
+        activeBtn.classList.remove('opacity-75', 'font-semibold');
+      }
+      renderRosterGrid();
+    }
+
+    // Render KPI Dashboard & Filter Tab Counts
+    function updateDashboardStats() {
+      const total = roster.length;
+      const primary = roster.filter(r => !r.isPlusOne);
+      const plusOnes = roster.filter(r => r.isPlusOne);
+      const attendeesCount = primary.filter(r => r.role === 'Attendee').length;
+      const instructorsCount = primary.filter(r => r.role === 'Instructor').length;
+      const ugcCount = primary.filter(r => r.role === 'UGC & Influencer').length;
+      const checkedInCount = roster.filter(r => r.attended).length;
+      const pendingCount = Math.max(0, total - checkedInCount);
+      const pct = total > 0 ? Math.round((checkedInCount / total) * 100) : 0;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiTotalSub').textContent = `${primary.length} Primary • ${plusOnes.length} +1s`;
+      document.getElementById('kpiCheckedIn').textContent = checkedInCount;
+      document.getElementById('kpiRatePercent').textContent = `${pct}%`;
+      document.getElementById('kpiProgressBar').style.width = `${pct}%`;
+      document.getElementById('kpiPending').textContent = pendingCount;
+      document.getElementById('kpiAttendees').textContent = attendeesCount;
+      document.getElementById('kpiInstructors').textContent = instructorsCount;
+      document.getElementById('kpiUgc').textContent = ugcCount;
+      document.getElementById('kpiPlusOnes').textContent = plusOnes.length;
+
+      document.getElementById('count-all').textContent = total;
+      document.getElementById('count-attendee').textContent = attendeesCount;
+      document.getElementById('count-instructor').textContent = instructorsCount;
+      document.getElementById('count-ugc').textContent = ugcCount;
+      document.getElementById('count-attended').textContent = checkedInCount;
+      document.getElementById('count-pending').textContent = pendingCount;
+      document.getElementById('count-plusone').textContent = plusOnes.length;
+    }
+
+    // Render Roster Cards Grid
+    function renderRosterGrid() {
+      const grid = document.getElementById('rosterGrid');
+      const emptyBox = document.getElementById('emptyStateBox');
+      const q = searchQuery.trim().toLowerCase();
+
+      const visible = roster.filter(person => {
+        const matchesQuery =
+          !q ||
+          person.name.toLowerCase().includes(q) ||
+          (person.hostName && person.hostName.toLowerCase().includes(q)) ||
+          (person.companionName && person.companionName.toLowerCase().includes(q));
+
+        const matchesTab =
+          activeFilter === 'all' ||
+          (activeFilter === 'attendee' && person.role === 'Attendee' && !person.isPlusOne) ||
+          (activeFilter === 'instructor' && person.role === 'Instructor') ||
+          (activeFilter === 'ugc' && person.role === 'UGC & Influencer') ||
+          (activeFilter === 'attended' && person.attended) ||
+          (activeFilter === 'pending' && !person.attended) ||
+          (activeFilter === 'plusone' && person.isPlusOne);
+
+        return matchesQuery && matchesTab;
+      });
+
+      if (visible.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      grid.innerHTML = visible.map(person => {
+        const linkedPlusOne = !person.isPlusOne
+          ? roster.find(r => r.isPlusOne && r.hostName && r.hostName.toLowerCase() === person.name.toLowerCase())
+          : null;
+
+        let roleClass = '';
+        if (person.role === 'Instructor') roleClass = 'role-instructor';
+        else if (person.role === 'UGC & Influencer') roleClass = 'role-ugc';
+
+        const plusOneClass = person.isPlusOne ? 'is-plus-one' : '';
+        const attendedClass = person.attended ? 'is-attended' : '';
+
+        // Role Badge
+        let badgeHtml = '';
+        if (person.isPlusOne) {
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-slate-950">+1 COMPANION</span>`;
+        } else if (person.role === 'Instructor') {
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-slate-950">INSTRUCTOR</span>`;
+        } else if (person.role === 'UGC & Influencer') {
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-slate-950 text-[#ddf444]">UGC / INFLUENCER</span>`;
+        } else {
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full ${
+            person.attended ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-800'
+          }">ATTENDEE</span>`;
+        }
+
+        // Subtitle Line
+        const shortTs = getShortTime(person.checkInTime);
+        let subtitle = '';
+        if (person.isPlusOne) {
+          subtitle = `Host: ${escapeHtml(person.hostName)} • ${person.attended ? `Arrived ${shortTs}` : 'Pending'}`;
+        } else if (linkedPlusOne) {
+          subtitle = `+1: ${escapeHtml(linkedPlusOne.companionName)} • ${person.attended ? `Arrived ${shortTs}` : 'Pending'}`;
+        } else {
+          subtitle = person.attended ? `Checked in • ${shortTs}` : 'Awaiting check-in';
+        }
+
+        const plusOneButtonHtml = !person.isPlusOne
+          ? `<button
+              type="button"
+              onclick="openPlusOneModal(event, '${person.id}')"
+              title="Link +1 Companion"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                linkedPlusOne
+                  ? 'bg-[#ddf444] text-slate-950'
+                  : person.attended
+                    ? 'bg-black/25 text-white hover:bg-[#ddf444] hover:text-slate-950'
+                    : 'bg-slate-200 text-slate-950 hover:bg-[#ddf444]'
+              }"
+            >
+              ${linkedPlusOne ? '+1 ✓' : '+1'}
+            </button>`
+          : '';
+
+        const checkBtnHtml = `<button
+          type="button"
+          onclick="event.stopPropagation(); toggleAttendance('${person.id}')"
+          class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+            person.attended
+              ? 'bg-[#ddf444] text-slate-950'
+              : 'bg-[#4949ea] hover:bg-[#3a3ad4] text-white'
+          }"
+        >
+          ${person.attended ? 'Checked In ✓' : 'Check In'}
+        </button>`;
+
+        return `
+          <div
+            onclick="toggleAttendance('${person.id}')"
+            class="iv-card ${roleClass} ${plusOneClass} ${attendedClass} p-4 flex items-center justify-between gap-3 cursor-pointer select-none min-w-0"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="font-extrabold text-sm sm:text-base truncate">${escapeHtml(person.name)}</h3>
+                ${badgeHtml}
+              </div>
+              <p class="sub-text text-xs font-medium mt-1 truncate opacity-75">
+                ${subtitle}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${plusOneButtonHtml}
+              ${checkBtnHtml}
+              <button
+                type="button"
+                onclick="openRemoveModal(event, '${person.id}')"
+                title="Remove entry"
+                class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black transition cursor-pointer ${
+                  person.attended
+                    ? 'bg-black/25 text-white hover:bg-black/45'
+                    : 'bg-slate-200/80 text-slate-600 hover:bg-slate-950 hover:text-[#ddf444]'
+                }"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      updateDashboardStats();
+      renderRosterGrid();
+    }
+
+    // ==================== EXTRACT EXCEL WORKBOOK (.XLS) ====================
+    function extractExcelWorkbook() {
+      try {
+        const generatedAt = getFullTimestamp();
         const totalEntries = roster.length;
-        const plusOnes = roster.filter(r => r.isPlusOne);
-        const primaryPeople = roster.filter(r => !r.isPlusOne);
-        const instructorsCount = primaryPeople.filter(r => r.role === 'instructor').length;
-        const attendeesCount = primaryPeople.filter(r => r.role === 'attendee').length;
+        const primaryList = roster.filter(r => !r.isPlusOne);
+        const plusOneList = roster.filter(r => r.isPlusOne);
+        const attendeesCount = primaryList.filter(r => r.role === 'Attendee').length;
+        const instructorsCount = primaryList.filter(r => r.role === 'Instructor').length;
+        const ugcCount = primaryList.filter(r => r.role === 'UGC & Influencer').length;
         const attendedCount = roster.filter(r => r.attended).length;
         const pendingCount = Math.max(0, totalEntries - attendedCount);
-        const hostsWithPlusOneCount = primaryPeople.filter(p =>
-          roster.some(r => r.isPlusOne && r.hostName && r.hostName.toLowerCase() === p.name.toLowerCase())
-        ).length;
+        const checkInRate = totalEntries > 0 ? `${Math.round((attendedCount / totalEntries) * 100)}%` : '0%';
 
         const headers = [
-          '#',
-          'Name / Attendance Entry',
-          'Category',
+          'Record #',
+          'Full Name',
+          'Role Category',
           'Entry Type',
-          'Attended',
-          'Check-In / Activity Time',
-          'Last Activity Time',
+          'Main Host Link',
           'Has +1 Companion?',
           '+1 Companion Name',
-          'Linked Main Attendee'
+          'Attendance Status',
+          'Arrival / Check-In Timestamp',
+          'Last Activity Time',
+          'Activity Notes'
         ];
 
-        const headerXml = headers.map(h =>
-          `<Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`
-        ).join('');
+        const headerRowXml = headers
+          .map(h => `<Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`)
+          .join('');
 
-        const dataRowsXml = roster.map((person, idx) => {
+        const activityRowsXml = roster.map((person, index) => {
           const linkedPlusOne = !person.isPlusOne
             ? roster.find(r => r.isPlusOne && r.hostName && r.hostName.toLowerCase() === person.name.toLowerCase())
             : null;
 
-          const hasPlusOneFlag = person.isPlusOne
-            ? 'Is +1 Companion'
-            : (linkedPlusOne ? 'Yes (+1)' : 'No');
-
-          const companionNameVal = person.isPlusOne
-            ? (person.companionName || '')
-            : (linkedPlusOne ? (linkedPlusOne.companionName || '') : '—');
-
-          const linkedMainAttendeeVal = person.isPlusOne
+          const entryType = person.isPlusOne ? '+1 Companion' : 'Primary';
+          const mainHostLink = person.isPlusOne
             ? (person.hostName || '—')
-            : (linkedPlusOne ? person.name : 'Self (Main)');
+            : (linkedPlusOne ? person.name : 'Self');
+          const hasPlusOne = person.isPlusOne
+            ? 'Linked +1'
+            : (linkedPlusOne ? 'Yes (+1)' : 'No');
+          const companionName = person.isPlusOne
+            ? (person.companionName || '—')
+            : (linkedPlusOne ? (linkedPlusOne.companionName || '—') : '—');
+          const statusLabel = person.attended ? 'Attended' : 'Pending';
+          const arrivalTs = person.attended ? (person.checkInTime || 'Synced') : '—';
+          const lastActivity = person.lastActivity || (person.attended ? (person.checkInTime || 'Synced') : 'No activity yet');
+          const notes = person.isPlusOne
+            ? `Companion of ${person.hostName || 'Primary Guest'} (${person.role})`
+            : linkedPlusOne
+              ? `Accompanied by +1: ${linkedPlusOne.companionName}`
+              : `${person.role} entry`;
 
-          const activityTimeVal = person.attended
-            ? formatFullActivityTimestamp(person.timestamp)
-            : 'Pending / No Activity';
-
-          const lastActivityVal = person.timestamp
-            ? `${person.attended ? 'Checked In' : 'Updated'} at ${person.timestamp}`
-            : 'No Activity Logged';
-
-          const rowStyle = person.attended ? 'AttendedRow' : 'DataRow';
-          const statusCellStyle = person.attended ? 'StatusYesStyle' : 'StatusNoStyle';
+          const rowStyle = person.attended ? 'AttendedRow' : 'DefaultRow';
+          const statusStyle = person.attended ? 'AttendedBadge' : 'PendingBadge';
 
           return `<Row ss:AutoFitHeight="1">
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="Number">${idx + 1}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="Number">${index + 1}</Data></Cell>
             <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(person.name)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(person.role === 'instructor' ? 'Instructor' : 'Attendee')}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(person.isPlusOne ? '+1 Companion' : 'Primary')}</Data></Cell>
-            <Cell ss:StyleID="${statusCellStyle}"><Data ss:Type="String">${escapeXml(person.attended ? 'YES (Attended)' : 'NO (Pending)')}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(activityTimeVal)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(lastActivityVal)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(hasPlusOneFlag)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(companionNameVal)}</Data></Cell>
-            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(linkedMainAttendeeVal)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(person.role)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(entryType)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(mainHostLink)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(hasPlusOne)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(companionName)}</Data></Cell>
+            <Cell ss:StyleID="${statusStyle}"><Data ss:Type="String">${escapeXml(statusLabel)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(arrivalTs)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(lastActivity)}</Data></Cell>
+            <Cell ss:StyleID="${rowStyle}"><Data ss:Type="String">${escapeXml(notes)}</Data></Cell>
           </Row>`;
         }).join('\n');
 
-        const summaryRows = [
-          ['Report Generated At', exportedAt],
-          ['Total Roster Headcount (Including +1)', totalEntries],
+        const summaryMetrics = [
+          ['Report Exported At', generatedAt],
+          ['Total Headcount (All Entries)', totalEntries],
           ['Primary Attendees', attendeesCount],
           ['Instructors', instructorsCount],
-          ['+1 Companions', plusOnes.length],
-          ['People With +1 Companion', hostsWithPlusOneCount],
+          ['UGC & Influencers', ugcCount],
+          ['+1 Companions', plusOneList.length],
           ['Total Attended / Checked In', attendedCount],
-          ['Total Pending', pendingCount]
-        ].map(([label, val]) => {
-          const isNum = typeof val === 'number';
+          ['Total Pending', pendingCount],
+          ['Overall Check-In Rate', checkInRate]
+        ];
+
+        const summaryRowsXml = summaryMetrics.map(([metric, value]) => {
+          const isNum = typeof value === 'number';
           return `<Row>
-            <Cell ss:StyleID="SummaryLabelStyle"><Data ss:Type="String">${escapeXml(label)}</Data></Cell>
-            <Cell ss:StyleID="SummaryValueStyle"><Data ss:Type="${isNum ? 'Number' : 'String'}">${escapeXml(val)}</Data></Cell>
+            <Cell ss:StyleID="SummaryLabel"><Data ss:Type="String">${escapeXml(metric)}</Data></Cell>
+            <Cell ss:StyleID="SummaryValue"><Data ss:Type="${isNum ? 'Number' : 'String'}">${escapeXml(value)}</Data></Cell>
           </Row>`;
         }).join('\n');
 
-        const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <?mso-application progid="Excel.Sheet"?>
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
   xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -1445,114 +1684,112 @@ function doPost(e) {
   <Styles>
     <Style ss:ID="Default" ss:Name="Normal">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#000000"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#0F172A"/>
     </Style>
-    <Style ss:ID="TitleStyle">
+    <Style ss:ID="BannerTitle">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="15" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Font ss:FontName="Poppins" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/>
       <Interior ss:Color="#4949EA" ss:Pattern="Solid"/>
     </Style>
-    <Style ss:ID="SubtitleStyle">
+    <Style ss:ID="BannerSub">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
       <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
     </Style>
     <Style ss:ID="HeaderStyle">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
       <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
       <Interior ss:Color="#4949EA" ss:Pattern="Solid"/>
-      <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#DDF444"/>
-      </Borders>
     </Style>
-    <Style ss:ID="DataRow">
+    <Style ss:ID="DefaultRow">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#000000"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#0F172A"/>
       <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
       <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E6E7E8"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
     <Style ss:ID="AttendedRow">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
-      <Interior ss:Color="#F4F8D8" ss:Pattern="Solid"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+      <Interior ss:Color="#F6FBE0" ss:Pattern="Solid"/>
       <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E6E7E8"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
-    <Style ss:ID="StatusYesStyle">
+    <Style ss:ID="AttendedBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
       <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
       <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E6E7E8"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
-    <Style ss:ID="StatusNoStyle">
+    <Style ss:ID="PendingBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#374151"/>
-      <Interior ss:Color="#E6E7E8" ss:Pattern="Solid"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#475569"/>
+      <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
       <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E6E7E8"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
-    <Style ss:ID="SummaryLabelStyle">
+    <Style ss:ID="SummaryLabel">
       <Alignment ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
-      <Interior ss:Color="#E6E7E8" ss:Pattern="Solid"/>
+      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+      <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
       <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
       </Borders>
     </Style>
-    <Style ss:ID="SummaryValueStyle">
+    <Style ss:ID="SummaryValue">
       <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
       <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#4949EA"/>
       <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
       <Borders>
-        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
       </Borders>
     </Style>
   </Styles>
-  <Worksheet ss:Name="Attendance Activity">
+  <Worksheet ss:Name="Attendance Activity Log">
     <Table ss:FullColumns="1" ss:FullRows="1">
-      <Column ss:Width="40"/>
-      <Column ss:Width="220"/>
+      <Column ss:Width="55"/>
+      <Column ss:Width="210"/>
+      <Column ss:Width="120"/>
       <Column ss:Width="105"/>
-      <Column ss:Width="110"/>
-      <Column ss:Width="125"/>
-      <Column ss:Width="185"/>
-      <Column ss:Width="150"/>
-      <Column ss:Width="130"/>
       <Column ss:Width="175"/>
-      <Column ss:Width="195"/>
+      <Column ss:Width="125"/>
+      <Column ss:Width="165"/>
+      <Column ss:Width="115"/>
+      <Column ss:Width="175"/>
+      <Column ss:Width="205"/>
+      <Column ss:Width="230"/>
       <Row ss:Height="28">
-        <Cell ss:MergeAcross="9" ss:StyleID="TitleStyle"><Data ss:Type="String">INFINITY VIBES — 2026 Attendance &amp; Activity Report</Data></Cell>
+        <Cell ss:MergeAcross="10" ss:StyleID="BannerTitle"><Data ss:Type="String">INFINITY VIBES 2026 — Attendance &amp; Activity Report</Data></Cell>
       </Row>
       <Row ss:Height="20">
-        <Cell ss:MergeAcross="9" ss:StyleID="SubtitleStyle"><Data ss:Type="String">${escapeXml(`Extracted: ${exportedAt}  |  Total: ${totalEntries}  |  Attended: ${attendedCount}  |  +1 Companions: ${plusOnes.length}`)}</Data></Cell>
+        <Cell ss:MergeAcross="10" ss:StyleID="BannerSub"><Data ss:Type="String">${escapeXml(`Exported: ${generatedAt}  |  Headcount: ${totalEntries}  |  Attended: ${attendedCount} (${checkInRate})  |  +1 Companions: ${plusOneList.length}`)}</Data></Cell>
       </Row>
-      <Row ss:Height="24">${headerXml}</Row>
-      ${dataRowsXml}
+      <Row ss:Height="24">${headerRowXml}</Row>
+      ${activityRowsXml}
     </Table>
   </Worksheet>
-  <Worksheet ss:Name="Summary Counts">
+  <Worksheet ss:Name="Event Summary">
     <Table ss:FullColumns="1" ss:FullRows="1">
-      <Column ss:Width="240"/>
-      <Column ss:Width="180"/>
+      <Column ss:Width="235"/>
+      <Column ss:Width="185"/>
       <Row ss:Height="26">
-        <Cell ss:MergeAcross="1" ss:StyleID="TitleStyle"><Data ss:Type="String">INFINITY VIBES 2026 — Summary Counts</Data></Cell>
+        <Cell ss:MergeAcross="1" ss:StyleID="BannerTitle"><Data ss:Type="String">INFINITY VIBES 2026 — Event Summary</Data></Cell>
       </Row>
       <Row ss:Height="22">
-        <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">Metric</Data></Cell>
-        <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">Count / Value</Data></Cell>
+        <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">Summary Metric</Data></Cell>
+        <Cell ss:StyleID="HeaderStyle"><Data ss:Type="String">Value</Data></Cell>
       </Row>
-      ${summaryRows}
+      ${summaryRowsXml}
     </Table>
   </Worksheet>
 </Workbook>`;
 
-        const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+        const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         const dateSlug = new Date().toISOString().slice(0, 10);
@@ -1562,33 +1799,63 @@ function doPost(e) {
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-        showToast('Excel activity report (.xls) downloaded!', 'success');
+        showToast('Excel report (.xls) downloaded!', 'success');
       } catch (err) {
         console.error('Excel export failed:', err);
-        showToast('Could not generate Excel report.', 'error');
+        showToast('Could not generate Excel file.', 'error');
       }
     }
 
-    function exportCSV() {
-      const header = ['Attendance Entry', 'Role', 'Companion Of', 'Attended', 'Check-In Time'];
-      const rows = roster.map(r => [
+    function exportCSVReport() {
+      const headers = ['Record #', 'Full Name', 'Role Category', 'Entry Type', 'Main Host Link', 'Status', 'Arrival Timestamp', 'Last Activity'];
+      const rows = roster.map((r, idx) => [
+        idx + 1,
         `"${String(r.name || '').replace(/"/g, '""')}"`,
-        r.isPlusOne ? '+1 Companion' : (r.role === 'instructor' ? 'Instructor' : 'Attendee'),
-        `"${String(r.hostName || '').replace(/"/g, '""')}"`,
-        r.attended ? 'TRUE' : 'FALSE',
-        r.timestamp || ''
+        `"${r.role}"`,
+        r.isPlusOne ? '+1 Companion' : 'Primary',
+        `"${String(r.hostName || 'Self').replace(/"/g, '""')}"`,
+        r.attended ? 'Attended' : 'Pending',
+        `"${r.checkInTime || ''}"`,
+        `"${r.lastActivity || ''}"`
       ]);
-      const csvContent = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'infinity_vibes_2026_attendance.csv';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Infinity_Vibes_2026_Attendance_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Attendance CSV exported!', 'success');
+      showToast('CSV report downloaded!', 'success');
+    }
+
+    // Clipboard & Modals
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    function copyStaffCheckInLink() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const shareLink = scriptUrl ? `${base}?scriptUrl=${encodeURIComponent(scriptUrl)}` : base;
+      copyTextFallback(shareLink);
+      showToast('Staff check-in link copied to clipboard!', 'success');
+    }
+
+    function openCodeGsModal() {
+      document.getElementById('codeGsDisplay').textContent = CODE_GS_REFERENCE;
+      openModal('codeGsModal');
+    }
+
+    function copyCodeGsToClipboard() {
+      copyTextFallback(CODE_GS_REFERENCE);
+      showToast('Code.gs copied to clipboard!', 'success');
     }
 
     function openModal(id) {
@@ -1599,32 +1866,28 @@ function doPost(e) {
       document.getElementById(id).classList.add('hidden');
     }
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const styleMap = {
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      const classes = {
         success: 'bg-[#4949ea] text-white border border-[#ddf444]',
-        error: 'bg-black text-[#ddf444] border border-[#ddf444]',
-        info: 'bg-black text-white border border-white/20'
+        error: 'bg-slate-950 text-[#ddf444] border border-[#ddf444]',
+        info: 'bg-slate-950 text-white border border-white/20'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl ${styleMap[type] || styleMap.info} text-xs sm:text-sm font-bold transition-opacity duration-200`;
-      toast.textContent = message;
-      container.appendChild(toast);
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-opacity duration-200 ${classes[type] || classes.info}`;
+      el.textContent = msg;
+      stack.appendChild(el);
       setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 220);
-      }, 2300);
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 220);
+      }, 2400);
     }
 
+    // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('appsScriptPreview').textContent = APPS_SCRIPT_TEMPLATE;
-      loadBlackMode();
-      loadRoster();
-      loadWebAppUrl();
+      loadSavedState();
       renderAll();
-      if (webAppUrl) {
-        syncSheetNow(false);
-      }
+      pullFromSheet(false);
     });
   </script>
 </body>
