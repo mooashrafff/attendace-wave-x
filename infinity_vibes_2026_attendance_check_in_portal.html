@@ -7,20 +7,19 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <script>
-    // Configure Tailwind theme tokens for Infinity Vibes 2026
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Galano Grotesque"', 'Poppins', 'sans-serif'],
-            display: ['"Galano Grotesque"', 'Poppins', 'sans-serif']
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            display: ['"Syne"', '"Space Grotesk"', 'sans-serif']
           },
           colors: {
-            ivBlue: '#4949ea',
-            ivLime: '#ddf444',
-            ivObsidian: '#090c16'
+            ivLime: '#D4FF00',
+            ivBlue: '#2034FE',
+            ivNavy: '#070A14'
           }
         }
       }
@@ -28,26 +27,26 @@
   </script>
   <style>
     :root {
-      --iv-blue: #4949ea;
-      --iv-lime: #ddf444;
-      --iv-obsidian: #090c16;
-      --bg-page: #f2f5fb;
-      --bg-card: #ffffff;
-      --border-card: #dce2f0;
-      --text-main: #090c16;
-      --text-muted: #475569;
-      --bg-input: #ffffff;
-      --bg-subtle: #eef2fa;
+      --iv-lime: #D4FF00;
+      --iv-blue: #2034FE;
+      --iv-navy: #070A14;
+      --bg-page: #EEF1FF;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #E2E7FD;
+      --bg-input: #FFFFFF;
+      --border-card: #070A14;
+      --text-main: #070A14;
+      --text-muted: #3A4266;
     }
 
     body.dark-mode {
-      --bg-page: #090c16;
-      --bg-card: #111627;
-      --border-card: #232b47;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --bg-input: #161c32;
-      --bg-subtle: #192038;
+      --bg-page: #070A14;
+      --bg-card: #0E1326;
+      --bg-subtle: #151C38;
+      --bg-input: #121830;
+      --border-card: #27315C;
+      --text-main: #F8FAFF;
+      --text-muted: #9AA6D1;
     }
 
     * {
@@ -57,45 +56,62 @@
     html, body {
       max-width: 100vw;
       overflow-x: hidden;
-      font-family: 'Galano Grotesque', 'Poppins', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       transition: background-color 0.18s ease, color 0.18s ease;
     }
 
+    .font-display-iv {
+      font-family: 'Syne', 'Space Grotesk', sans-serif;
+    }
+
+    /* Bold high-energy Infinity Vibes card styling */
     .iv-card {
       background-color: var(--bg-card);
-      border: 1.5px solid var(--border-card);
-      border-radius: 1.1rem;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      border: 2px solid var(--border-card);
+      border-radius: 1.15rem;
+      box-shadow: 4px 4px 0px #070A14;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+
+    body.dark-mode .iv-card {
+      box-shadow: 4px 4px 0px rgba(32, 52, 254, 0.35);
     }
 
     .iv-card:hover {
-      border-color: #4949ea;
+      border-color: #2034FE;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #2034FE;
     }
 
-    /* Highlighted Instructor Card in All & Instructors tabs */
+    body.dark-mode .iv-card:hover {
+      border-color: #D4FF00;
+      box-shadow: 5px 5px 0px rgba(212, 255, 0, 0.35);
+    }
+
+    /* Highlighted Instructor Card */
     .iv-card.role-instructor {
-      border-color: #4949ea;
-      border-left-width: 6px;
-      background-color: #f2f3ff;
+      border-color: #2034FE;
+      border-left-width: 7px;
+      background-color: #EEF1FF;
     }
 
     body.dark-mode .iv-card.role-instructor {
-      background-color: #141838;
-      border-color: #6b6bff;
+      background-color: #11193D;
+      border-color: #4D5EFF;
     }
 
-    /* Highlighted UGC & Influencer Card in All & UGC tabs */
+    /* Highlighted UGC & Influencer Card */
     .iv-card.role-ugc {
-      border-color: #090c16;
-      border-left-width: 6px;
-      background-color: #f8fccf;
+      border-color: #070A14;
+      border-left-width: 7px;
+      background-color: #F9FFE0;
     }
 
     body.dark-mode .iv-card.role-ugc {
-      background-color: #1b200e;
-      border-color: #ddf444;
+      background-color: #191F0C;
+      border-color: #D4FF00;
     }
 
     /* Linked +1 Companion Card */
@@ -103,32 +119,34 @@
       margin-left: 1rem;
       border-style: dashed;
       border-left-style: solid;
-      border-left-width: 5px;
-      border-left-color: #4949ea;
+      border-left-width: 6px;
+      border-left-color: #2034FE;
     }
 
-    /* Checked-In Card State */
+    /* Checked-In Active State */
     .iv-card.is-attended {
-      background-color: #4949ea !important;
-      border-color: #4949ea !important;
-      color: #ffffff !important;
+      background-color: #2034FE !important;
+      border-color: #070A14 !important;
+      color: #FFFFFF !important;
+      box-shadow: 4px 4px 0px #D4FF00 !important;
     }
 
     .iv-card.is-attended .sub-text {
-      color: #ddf444 !important;
+      color: #D4FF00 !important;
       opacity: 1 !important;
     }
 
     .iv-input {
       background-color: var(--bg-input);
       color: var(--text-main);
-      border: 1.5px solid var(--border-card);
-      border-radius: 0.75rem;
+      border: 2px solid var(--border-card);
+      border-radius: 0.8rem;
     }
 
     .iv-input:focus {
       outline: none;
-      border-color: #4949ea;
+      border-color: #2034FE;
+      box-shadow: 0 0 0 2px rgba(212, 255, 0, 0.45);
     }
   </style>
 </head>
@@ -137,26 +155,31 @@
   <div id="toastStack" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm pointer-events-none"></div>
 
   <!-- Top Brand Header Bar -->
-  <header class="sticky top-0 z-30 bg-[#4949ea] text-white border-b border-black/25">
+  <header class="sticky top-0 z-30 bg-[#070A14] text-white border-b-2 border-[#2034FE]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Logo & Title -->
+      <!-- Brand Circular Emblem + Title + Shooting Star Motif -->
       <div class="flex items-center gap-3 min-w-0">
-        <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 120" width="48" height="48" xmlns="http://www.w3.org/2000/svg" aria-label="INFINITY VIBES 2026 Logo">
-          <circle cx="60" cy="60" r="56" fill="#4949ea" stroke="#ffffff" stroke-width="2.5" />
+        <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 120" width="48" height="48" xmlns="http://www.w3.org/2000/svg" aria-label="INFINITY VIBES 2026 Emblem">
+          <circle cx="60" cy="60" r="56" fill="#2034FE" stroke="#D4FF00" stroke-width="3" />
+          <circle cx="60" cy="60" r="49" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 3" />
           <g transform="translate(60 60) rotate(-11)">
-            <path d="M 10 -24 Q 34 -28 38 -15 Q 40 -9 29 -5" fill="none" stroke="#ddf444" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M -28 19 Q -42 29 -32 34 Q -22 37 -4 31" fill="none" stroke="#ddf444" stroke-width="2.5" stroke-linecap="round" />
-            <text x="-38" y="-4" fill="#ddf444" font-family="Poppins, sans-serif" font-weight="900" font-style="italic" font-size="16.5">INFINITY</text>
-            <text x="-35" y="16.5" fill="#ffffff" font-family="Poppins, sans-serif" font-weight="900" font-style="italic" font-size="21.5">VIBES</text>
-            <path d="M 27 -31 C 27.6 -25.8 28.2 -25.2 33.4 -24.6 C 28.2 -24 27.6 -23.4 27 -18.2 C 26.4 -23.4 25.8 -24 20.6 -24.6 C 25.8 -25.2 26.4 -25.8 27 -31 Z" fill="#ddf444" />
+            <!-- Energetic orbital arc & shooting star -->
+            <path d="M 8 -26 Q 36 -30 40 -15 Q 42 -8 30 -4" fill="none" stroke="#D4FF00" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M -30 20 Q -44 31 -32 36 Q -20 39 -2 32" fill="none" stroke="#D4FF00" stroke-width="2.6" stroke-linecap="round" />
+            <text x="-39" y="-4" fill="#D4FF00" font-family="Syne, sans-serif" font-weight="800" font-style="italic" font-size="15.5">INFINITY</text>
+            <text x="-35" y="16.5" fill="#FFFFFF" font-family="Syne, sans-serif" font-weight="800" font-style="italic" font-size="21">VIBES</text>
+            <!-- 4-point shooting star sparkle -->
+            <path d="M 29 -33 C 29.7 -27.5 30.3 -26.8 35.8 -26.1 C 30.3 -25.4 29.7 -24.7 29 -19.2 C 28.3 -24.7 27.7 -25.4 22.2 -26.1 C 27.7 -26.8 28.3 -27.5 29 -33 Z" fill="#D4FF00" />
+            <circle cx="17" cy="-31" r="1.8" fill="#FFFFFF" />
           </g>
         </svg>
+
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-black italic text-lg sm:text-xl tracking-tight uppercase text-white">INFINITY VIBES</span>
-            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-[#ddf444] text-[#090c16]">2026</span>
+            <span class="font-display-iv font-extrabold italic text-lg sm:text-xl tracking-tight uppercase text-white">INFINITY VIBES</span>
+            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-[#D4FF00] text-[#070A14]">2026</span>
           </div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-white/90 truncate">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#D4FF00] truncate">
             Attendance &amp; Check-In Portal • Board on Water Edition
           </p>
         </div>
@@ -167,9 +190,9 @@
         <button
           type="button"
           onclick="pullFromSheet(true)"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#090c16]/45 hover:bg-[#090c16]/70 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#121830] hover:bg-[#2034FE] border border-[#27315C] text-xs font-bold text-white transition cursor-pointer"
         >
-          <svg id="syncSpinnerIcon" class="w-3.5 h-3.5 text-[#ddf444]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <svg id="syncSpinnerIcon" class="w-3.5 h-3.5 text-[#D4FF00]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span>Sync Sheet</span>
@@ -178,7 +201,7 @@
         <button
           type="button"
           onclick="extractExcelWorkbook()"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] font-extrabold text-xs border border-black/15 transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D4FF00] hover:bg-[#c5ec00] text-[#070A14] font-extrabold text-xs border border-[#070A14] transition cursor-pointer"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -189,9 +212,9 @@
         <button
           type="button"
           onclick="openAddPersonModal('')"
-          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-[#090c16] font-extrabold text-xs transition cursor-pointer"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2034FE] hover:bg-[#1627dc] text-white font-extrabold text-xs border border-[#D4FF00]/60 transition cursor-pointer"
         >
-          <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#D4FF00]" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
           <span>+ Add Person</span>
@@ -200,7 +223,7 @@
         <button
           type="button"
           onclick="toggleTheme()"
-          class="px-3 py-2 rounded-xl bg-[#090c16]/45 hover:bg-[#090c16]/70 border border-white/25 text-xs font-bold text-white transition cursor-pointer"
+          class="px-3 py-2 rounded-xl bg-[#121830] hover:bg-[#2034FE] border border-[#27315C] text-xs font-bold text-white transition cursor-pointer"
         >
           <span id="themeToggleLabel">Light</span>
         </button>
@@ -213,21 +236,21 @@
     <section class="iv-card rounded-2xl p-4 space-y-3">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 flex-wrap min-w-0">
-          <span id="syncPill" class="px-3 py-1 rounded-full bg-[#ddf444] text-[#090c16] text-xs font-extrabold">
+          <span id="syncPill" class="px-3 py-1 rounded-full bg-[#D4FF00] text-[#070A14] text-xs font-extrabold">
             Connecting to Google Sheet...
           </span>
           <span id="syncDetailText" class="text-xs opacity-80 truncate">
-            Auto-syncing live roster with Google Apps Script
+            Linked sheet: redbull (https://docs.google.com/spreadsheets/d/1Yo-l0zox5Pl3eW4C1CWpr_7lYZjJWqeZoAcljX88E-g/edit?usp=sharing)
           </span>
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#4949ea]/15 border border-[#4949ea]/40 text-xs font-bold cursor-pointer select-none">
+          <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#2034FE]/15 border border-[#2034FE]/50 text-xs font-bold cursor-pointer select-none">
             <input
               type="checkbox"
               id="autoSyncToggle"
               onchange="toggleAutoSync()"
-              class="w-3.5 h-3.5 accent-[#4949ea]"
+              class="w-3.5 h-3.5 accent-[#2034FE]"
             />
             <span>Auto-Sync (25s)</span>
           </label>
@@ -235,7 +258,7 @@
           <button
             type="button"
             onclick="copyStaffCheckInLink()"
-            class="px-3 py-1.5 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] text-xs font-extrabold transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-[#D4FF00] hover:bg-[#c5ec00] text-[#070A14] text-xs font-extrabold border border-[#070A14] transition cursor-pointer"
           >
             Copy Staff Link
           </button>
@@ -243,7 +266,7 @@
           <button
             type="button"
             onclick="openCodeGsModal()"
-            class="px-3 py-1.5 rounded-xl bg-[#4949ea] hover:bg-[#3b3bd6] text-white text-xs font-extrabold transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl bg-[#2034FE] hover:bg-[#1728d4] text-white text-xs font-extrabold transition cursor-pointer"
           >
             Code.gs
           </button>
@@ -251,7 +274,7 @@
           <button
             type="button"
             onclick="toggleSetupDrawer()"
-            class="px-3 py-1.5 rounded-xl border border-[#4949ea] text-[#4949ea] hover:bg-[#4949ea] hover:text-white text-xs font-bold transition cursor-pointer"
+            class="px-3 py-1.5 rounded-xl border-2 border-[#2034FE] text-[#2034FE] dark:text-[#D4FF00] dark:border-[#D4FF00] hover:bg-[#2034FE] hover:text-white text-xs font-bold transition cursor-pointer"
           >
             <span id="setupDrawerLabel">Web App URL</span>
           </button>
@@ -273,14 +296,14 @@
           <button
             type="button"
             onclick="saveAndSyncWebAppUrl()"
-            class="px-4 py-2.5 rounded-xl bg-[#4949ea] hover:bg-[#3a3ad4] text-white text-xs font-extrabold transition shrink-0 cursor-pointer"
+            class="px-4 py-2.5 rounded-xl bg-[#2034FE] hover:bg-[#1728d4] text-white text-xs font-extrabold transition shrink-0 cursor-pointer"
           >
             Save &amp; Sync
           </button>
           <button
             type="button"
             onclick="resetDefaultWebAppUrl()"
-            class="px-3.5 py-2.5 rounded-xl bg-[#ddf444] text-[#090c16] text-xs font-extrabold transition shrink-0 cursor-pointer"
+            class="px-3.5 py-2.5 rounded-xl bg-[#D4FF00] text-[#070A14] text-xs font-extrabold border border-[#070A14] transition shrink-0 cursor-pointer"
           >
             Reset Default
           </button>
@@ -288,83 +311,90 @@
       </div>
     </section>
 
-    <!-- Live KPI Dashboard Strip -->
-    <section class="bg-[#4949ea] text-white rounded-3xl p-5 sm:p-6 border border-black/20">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+    <!-- Hero KPI Dashboard Strip -->
+    <section class="relative overflow-hidden bg-[#2034FE] text-white rounded-3xl p-5 sm:p-6 border-2 border-[#070A14]" style="box-shadow: 6px 6px 0px #070A14;">
+      <!-- Subtle decorative shooting star accent -->
+      <svg class="hidden sm:block pointer-events-none absolute -top-2 right-6 w-28 h-28 opacity-20" viewBox="0 0 120 120" fill="none">
+        <path d="M 18 92 Q 56 66 96 24" stroke="#D4FF00" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5" />
+        <path d="M 96 10 C 97.4 20 98.6 21.4 108.6 22.8 C 98.6 24.2 97.4 25.6 96 35.6 C 94.6 25.6 93.4 24.2 83.4 22.8 C 93.4 21.4 94.6 20 96 10 Z" fill="#D4FF00" />
+      </svg>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
         <div>
-          <span class="inline-block px-3 py-0.5 rounded-full bg-[#ddf444] text-[#090c16] text-[10px] font-extrabold uppercase tracking-wider">
-            Live Door Check-In • Two-Way Google Sheet Sync • Board on Water Tracker
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#D4FF00] text-[#070A14] text-[10px] font-extrabold uppercase tracking-wider">
+            <span>✦</span>
+            <span>Live Door Check-In • Two-Way Google Sheet Sync • Board on Water Tracker</span>
           </span>
-          <h1 class="text-xl sm:text-3xl font-black tracking-tight mt-1.5">
-            INFINITY VIBES 2026 Guest Roster
+          <h1 class="font-display-iv text-xl sm:text-3xl font-extrabold tracking-tight mt-1.5">
+            INFINITY VIBES 2026 — Red Bull Sheet Roster
           </h1>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button
             type="button"
             onclick="exportCSVReport()"
-            class="px-3.5 py-2 rounded-xl bg-[#090c16]/45 hover:bg-[#090c16]/70 border border-white/20 text-xs font-bold text-white transition cursor-pointer"
+            class="px-3.5 py-2 rounded-xl bg-[#070A14] hover:bg-[#111830] border border-[#D4FF00]/50 text-xs font-bold text-[#D4FF00] transition cursor-pointer"
           >
             Download CSV
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <!-- Total Headcount -->
-        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-white/15">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/65">Total Headcount</div>
-          <div id="kpiTotal" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div id="kpiTotalSub" class="text-[11px] font-semibold text-[#ddf444] mt-0.5">Incl. +1 companions</div>
+        <div class="rounded-2xl bg-[#070A14] text-white p-3.5 border border-[#D4FF00]/25">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/70">Total Headcount</div>
+          <div id="kpiTotal" class="font-display-iv text-2xl sm:text-3xl font-extrabold mt-0.5">0</div>
+          <div id="kpiTotalSub" class="text-[11px] font-semibold text-[#D4FF00] mt-0.5">Incl. +1 companions</div>
         </div>
 
         <!-- Checked In + Progress -->
-        <div class="rounded-2xl bg-[#ddf444] text-[#090c16] p-3.5">
-          <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#090c16]">
+        <div class="rounded-2xl bg-[#D4FF00] text-[#070A14] p-3.5 border-2 border-[#070A14]">
+          <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#070A14]">
             <span>Checked In</span>
             <span id="kpiRatePercent">0%</span>
           </div>
-          <div id="kpiCheckedIn" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="w-full bg-black/15 rounded-full h-1.5 mt-1.5 overflow-hidden">
-            <div id="kpiProgressBar" class="bg-[#4949ea] h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="kpiCheckedIn" class="font-display-iv text-2xl sm:text-3xl font-extrabold mt-0.5">0</div>
+          <div class="w-full bg-[#070A14]/15 rounded-full h-1.5 mt-1.5 overflow-hidden">
+            <div id="kpiProgressBar" class="bg-[#2034FE] h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
         <!-- Pending -->
-        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-white/15">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/65">Pending</div>
-          <div id="kpiPending" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="text-[11px] font-medium text-white/65 mt-0.5">Awaiting arrival</div>
+        <div class="rounded-2xl bg-[#070A14] text-white p-3.5 border border-white/15">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-white/70">Pending</div>
+          <div id="kpiPending" class="font-display-iv text-2xl sm:text-3xl font-extrabold mt-0.5">0</div>
+          <div class="text-[11px] font-medium text-white/70 mt-0.5">Awaiting arrival</div>
         </div>
 
         <!-- Board on Water: Yes -->
-        <div class="rounded-2xl bg-[#ddf444] text-[#090c16] p-3.5">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#090c16]">Board: Yes</div>
-          <div id="kpiBoardYes" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="text-[11px] font-bold text-[#090c16]/80 mt-0.5">Playing on water</div>
+        <div class="rounded-2xl bg-[#D4FF00] text-[#070A14] p-3.5 border-2 border-[#070A14]">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#070A14]">Board: Yes</div>
+          <div id="kpiBoardYes" class="font-display-iv text-2xl sm:text-3xl font-extrabold mt-0.5">0</div>
+          <div class="text-[11px] font-bold text-[#070A14]/85 mt-0.5">Playing on water</div>
         </div>
 
         <!-- Board on Water: No -->
-        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-[#ddf444]/35">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">Board: No</div>
-          <div id="kpiBoardNo" class="text-2xl sm:text-3xl font-black mt-0.5">0</div>
-          <div class="text-[11px] font-medium text-white/70 mt-0.5">Not playing board</div>
+        <div class="rounded-2xl bg-[#070A14] text-white p-3.5 border border-[#D4FF00]/45">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#D4FF00]">Board: No</div>
+          <div id="kpiBoardNo" class="font-display-iv text-2xl sm:text-3xl font-extrabold mt-0.5">0</div>
+          <div class="text-[11px] font-medium text-white/75 mt-0.5">Not playing board</div>
         </div>
 
         <!-- Roles Breakdown (Inst / UGC / +1) -->
-        <div class="rounded-2xl bg-[#090c16] text-white p-3.5 border border-white/15">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ddf444]">Inst • UGC • +1</div>
+        <div class="rounded-2xl bg-[#070A14] text-white p-3.5 border border-white/15">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#D4FF00]">Inst • UGC • +1</div>
           <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
-            <span id="kpiInstructors" class="text-xl font-black text-white">0</span>
-            <span class="text-[10px] font-bold text-white/60">Inst</span>
+            <span id="kpiInstructors" class="font-display-iv text-xl font-extrabold text-white">0</span>
+            <span class="text-[10px] font-bold text-white/65">Inst</span>
             <span class="text-white/35">•</span>
-            <span id="kpiUgc" class="text-xl font-black text-[#ddf444]">0</span>
-            <span class="text-[10px] font-bold text-[#ddf444]">UGC</span>
+            <span id="kpiUgc" class="font-display-iv text-xl font-extrabold text-[#D4FF00]">0</span>
+            <span class="text-[10px] font-bold text-[#D4FF00]">UGC</span>
             <span class="text-white/35">•</span>
-            <span id="kpiPlusOnes" class="text-xl font-black text-white">0</span>
-            <span class="text-[10px] font-bold text-white/60">+1</span>
+            <span id="kpiPlusOnes" class="font-display-iv text-xl font-extrabold text-white">0</span>
+            <span class="text-[10px] font-bold text-white/65">+1</span>
           </div>
-          <div id="kpiAttendeesSub" class="text-[11px] font-medium text-white/70 mt-0.5">0 Attendees</div>
+          <div id="kpiAttendeesSub" class="text-[11px] font-medium text-white/75 mt-0.5">0 Attendees</div>
         </div>
       </div>
     </section>
@@ -374,7 +404,7 @@
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div class="relative flex-1 min-w-0">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-            <svg class="w-4 h-4 text-[#4949ea]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-[#2034FE] dark:text-[#D4FF00]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -389,7 +419,7 @@
             type="button"
             id="clearSearchBtn"
             onclick="clearSearch()"
-            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#4949ea] cursor-pointer"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#2034FE] cursor-pointer"
             title="Clear search"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -398,37 +428,37 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-2 text-xs font-semibold opacity-80 shrink-0">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#4949ea]"></span>
+        <div class="flex items-center gap-2 text-xs font-semibold opacity-85 shrink-0">
+          <span class="inline-block w-3 h-3 rounded-full bg-[#2034FE] border border-[#070A14]"></span>
           <span>Instructor Highlight</span>
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#ddf444] border border-black/30"></span>
+          <span class="inline-block w-3 h-3 rounded-full bg-[#D4FF00] border border-[#070A14]"></span>
           <span>UGC Highlight</span>
         </div>
       </div>
 
       <div class="flex items-center p-1.5 rounded-2xl iv-card overflow-x-auto gap-1">
-        <button type="button" id="tab-all" onclick="setFilter('all')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#ddf444] text-[#090c16] whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-all" onclick="setFilter('all')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#D4FF00] text-[#070A14] whitespace-nowrap cursor-pointer">
           All (<span id="count-all">0</span>)
         </button>
-        <button type="button" id="tab-attendee" onclick="setFilter('attendee')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-attendee" onclick="setFilter('attendee')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Attendees (<span id="count-attendee">0</span>)
         </button>
-        <button type="button" id="tab-instructor" onclick="setFilter('instructor')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-instructor" onclick="setFilter('instructor')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Instructors (<span id="count-instructor">0</span>)
         </button>
-        <button type="button" id="tab-ugc" onclick="setFilter('ugc')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-ugc" onclick="setFilter('ugc')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           UGC &amp; Influencers (<span id="count-ugc">0</span>)
         </button>
-        <button type="button" id="tab-attended" onclick="setFilter('attended')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-attended" onclick="setFilter('attended')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Checked In (<span id="count-attended">0</span>)
         </button>
-        <button type="button" id="tab-pending" onclick="setFilter('pending')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-pending" onclick="setFilter('pending')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Pending (<span id="count-pending">0</span>)
         </button>
-        <button type="button" id="tab-board-yes" onclick="setFilter('board-yes')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-board-yes" onclick="setFilter('board-yes')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Board: Yes (<span id="count-board-yes">0</span>)
         </button>
-        <button type="button" id="tab-board-no" onclick="setFilter('board-no')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-75 hover:opacity-100 whitespace-nowrap cursor-pointer">
+        <button type="button" id="tab-board-no" onclick="setFilter('board-no')" class="filter-tab px-3 py-1.5 rounded-xl text-xs font-semibold opacity-80 hover:opacity-100 whitespace-nowrap cursor-pointer">
           Board: No (<span id="count-board-no">0</span>)
         </button>
       </div>
@@ -436,16 +466,16 @@
 
     <!-- Guest & Role Cards Grid -->
     <section>
-      <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
       <div id="emptyStateBox" class="hidden iv-card rounded-3xl p-10 text-center my-4">
-        <h3 class="text-lg font-extrabold">No matching person found</h3>
+        <h3 class="font-display-iv text-lg font-extrabold">No matching person found</h3>
         <p class="text-xs opacity-75 mt-1 mb-4">Clear your search filter or add this person directly to the event sheet.</p>
         <div class="flex items-center justify-center gap-2 flex-wrap">
-          <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
+          <button type="button" onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-slate-200 text-[#070A14] text-xs font-bold cursor-pointer">
             Clear Search
           </button>
-          <button type="button" onclick="openAddPersonModal(searchQuery)" class="px-4 py-2 rounded-xl bg-[#ddf444] text-[#090c16] text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="openAddPersonModal(searchQuery)" class="px-4 py-2 rounded-xl bg-[#D4FF00] text-[#070A14] text-xs font-extrabold border border-[#070A14] cursor-pointer">
             + Add Person
           </button>
         </div>
@@ -454,13 +484,13 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-[#090c16] text-white py-4 px-4 border-t border-white/10 mt-8">
+  <footer class="bg-[#070A14] text-white py-4 px-4 border-t-2 border-[#2034FE] mt-8">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2">
-        <span class="font-black italic text-[#ddf444] uppercase">INFINITY VIBES</span>
-        <span class="text-white/75">2026 Attendance &amp; Check-In Portal</span>
+        <span class="font-display-iv font-extrabold italic text-[#D4FF00] uppercase">✦ INFINITY VIBES</span>
+        <span class="text-white/80">2026 Attendance &amp; Check-In Portal</span>
       </div>
-      <div class="text-white/70">
+      <div class="text-white/75">
         Ushers: Tap <strong>Check In</strong> • Ask &amp; tap <strong>Board Yes / No</strong> • Link <strong>+1</strong> • Export <strong>Extract Excel</strong>
       </div>
     </div>
@@ -473,15 +503,15 @@
     <div class="iv-card rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">
+          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#D4FF00] text-[#070A14]">
             +1 Companion
           </span>
-          <h2 class="text-xl font-black mt-1">Add +1 Companion</h2>
+          <h2 class="font-display-iv text-xl font-extrabold mt-1">Add +1 Companion</h2>
           <p class="text-xs opacity-75 mt-0.5">
-            Host: <strong id="plusOneHostName" class="text-[#4949ea]"></strong>
+            Host: <strong id="plusOneHostName" class="text-[#2034FE] dark:text-[#D4FF00]"></strong>
           </p>
         </div>
-        <button type="button" onclick="closeModal('plusOneModal')" class="p-2 rounded-xl bg-slate-200 text-[#090c16] hover:bg-[#ddf444] cursor-pointer">
+        <button type="button" onclick="closeModal('plusOneModal')" class="p-2 rounded-xl bg-slate-200 text-[#070A14] hover:bg-[#D4FF00] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -510,8 +540,8 @@
           </select>
         </div>
 
-        <div class="rounded-2xl bg-slate-100 text-[#090c16] p-3 space-y-1">
-          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#4949ea]">
+        <div class="rounded-2xl bg-[#EEF1FF] text-[#070A14] border border-[#2034FE]/30 p-3 space-y-1">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#2034FE]">
             Sheet Row Preview (Inserted Right Below Host)
           </div>
           <div id="plusOnePreview" class="text-xs font-extrabold break-words">
@@ -520,15 +550,15 @@
         </div>
 
         <label class="flex items-center gap-2.5 text-xs font-semibold cursor-pointer select-none">
-          <input type="checkbox" id="plusOneImmediateCheckIn" checked class="w-4 h-4 accent-[#4949ea]" />
+          <input type="checkbox" id="plusOneImmediateCheckIn" checked class="w-4 h-4 accent-[#2034FE]" />
           <span>Mark +1 as <strong>Checked In</strong> right now</span>
         </label>
 
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('plusOneModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
+          <button type="button" onclick="closeModal('plusOneModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#070A14] text-xs font-bold cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#D4FF00] hover:bg-[#c5ec00] text-[#070A14] text-xs font-extrabold border border-[#070A14] cursor-pointer">
             Save +1
           </button>
         </div>
@@ -541,10 +571,10 @@
     <div class="iv-card rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 class="text-xl font-black">Add Person</h2>
+          <h2 class="font-display-iv text-xl font-extrabold">Add Person</h2>
           <p class="text-xs opacity-75">Add an Attendee, Instructor, or UGC &amp; Influencer and sync to Google Sheets.</p>
         </div>
-        <button type="button" onclick="closeModal('addPersonModal')" class="p-2 rounded-xl bg-slate-200 text-[#090c16] hover:bg-[#ddf444] cursor-pointer">
+        <button type="button" onclick="closeModal('addPersonModal')" class="p-2 rounded-xl bg-slate-200 text-[#070A14] hover:bg-[#D4FF00] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -584,15 +614,15 @@
         </div>
 
         <label class="flex items-center gap-2.5 text-xs font-semibold cursor-pointer select-none">
-          <input type="checkbox" id="addCheckedInInput" checked class="w-4 h-4 accent-[#4949ea]" />
+          <input type="checkbox" id="addCheckedInInput" checked class="w-4 h-4 accent-[#2034FE]" />
           <span>Mark as <strong>Checked In</strong> on arrival</span>
         </label>
 
         <div class="flex justify-end gap-2">
-          <button type="button" onclick="closeModal('addPersonModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
+          <button type="button" onclick="closeModal('addPersonModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#070A14] text-xs font-bold cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ddf444] hover:bg-[#d2ea30] text-[#090c16] text-xs font-extrabold cursor-pointer">
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#D4FF00] hover:bg-[#c5ec00] text-[#070A14] text-xs font-extrabold border border-[#070A14] cursor-pointer">
             Add &amp; Sync
           </button>
         </div>
@@ -604,19 +634,19 @@
   <div id="removeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
     <div class="iv-card rounded-3xl max-w-sm w-full p-6 space-y-4">
       <div>
-        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#090c16] text-[#ddf444]">
+        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#070A14] text-[#D4FF00]">
           Remove Entry
         </span>
-        <h3 class="text-lg font-black mt-2">Remove From Roster &amp; Sheet?</h3>
+        <h3 class="font-display-iv text-lg font-extrabold mt-2">Remove From Roster &amp; Sheet?</h3>
         <p class="text-xs opacity-75 mt-1">
           This will remove <strong id="removeNameLabel" class="underline"></strong> from the portal and your Google Sheet.
         </p>
       </div>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeModal('removeModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
+        <button type="button" onclick="closeModal('removeModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#070A14] text-xs font-bold cursor-pointer">
           Cancel
         </button>
-        <button type="button" onclick="confirmRemove()" class="px-4 py-2 rounded-xl bg-[#090c16] text-[#ddf444] hover:bg-[#4949ea] hover:text-white text-xs font-extrabold cursor-pointer">
+        <button type="button" onclick="confirmRemove()" class="px-4 py-2 rounded-xl bg-[#070A14] text-[#D4FF00] hover:bg-[#2034FE] hover:text-white text-xs font-extrabold cursor-pointer">
           Remove
         </button>
       </div>
@@ -628,21 +658,21 @@
     <div class="iv-card rounded-3xl max-w-2xl w-full p-6 space-y-4">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-lg font-black">Google Apps Script (Code.gs) Reference</h3>
+          <h3 class="font-display-iv text-lg font-extrabold">Google Apps Script (Code.gs) Reference</h3>
           <p class="text-xs opacity-75">Supports GET (JSON + JSONP) and POST (`toggle`, `set_board`, `add`, `add_plus_one`, `remove`).</p>
         </div>
-        <button type="button" onclick="closeModal('codeGsModal')" class="p-2 rounded-xl bg-slate-200 text-[#090c16] hover:bg-[#ddf444] cursor-pointer">
+        <button type="button" onclick="closeModal('codeGsModal')" class="p-2 rounded-xl bg-slate-200 text-[#070A14] hover:bg-[#D4FF00] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <pre id="codeGsDisplay" class="p-4 rounded-2xl bg-[#090c16] text-[#ddf444] text-[11px] overflow-auto max-h-80 leading-relaxed"></pre>
+      <pre id="codeGsDisplay" class="p-4 rounded-2xl bg-[#070A14] text-[#D4FF00] text-[11px] overflow-auto max-h-80 leading-relaxed"></pre>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="copyCodeGsToClipboard()" class="px-4 py-2 rounded-xl bg-[#ddf444] text-[#090c16] text-xs font-extrabold cursor-pointer">
+        <button type="button" onclick="copyCodeGsToClipboard()" class="px-4 py-2 rounded-xl bg-[#D4FF00] text-[#070A14] text-xs font-extrabold border border-[#070A14] cursor-pointer">
           Copy Code.gs
         </button>
-        <button type="button" onclick="closeModal('codeGsModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#090c16] text-xs font-bold cursor-pointer">
+        <button type="button" onclick="closeModal('codeGsModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-[#070A14] text-xs font-bold cursor-pointer">
           Close
         </button>
       </div>
@@ -651,16 +681,18 @@
 
   <script>
     // Pre-wired Google Apps Script Web App URL (/exec)
-    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwXOBbNg_d_uv5ENaTf4qpCalIMLIN_Cg5wdt-KsCMfnUuTv4WJYAsA5aNqLLM565H7IQ/exec';
+    const TARGET_SHEET_ID = '1Yo-l0zox5Pl3eW4C1CWpr_7lYZjJWqeZoAcljX88E-g';
+    const TARGET_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1Yo-l0zox5Pl3eW4C1CWpr_7lYZjJWqeZoAcljX88E-g/edit?usp=sharing';
+    const DEFAULT_WEB_APP_URL = '';
+    const REDBULL_SHEET_ROWS = [["Abdel Karim Fathy", "Yes"], ["Sarah Abdel Moneim", "Yes"], ["Ezzat", "Yes"], ["Ali Ahmed", "Yes"], ["Salma Ghazzawy", "Yes"], ["Nadine Sawiris", "Yes"], ["Taymour Rosy", "Yes"], ["Mazen Yassin", "Yes"], ["Marwan Gallad", "Yes"], ["Lara Riad", "Yes"], ["Tarek Ezz El Din", "Yes"], ["Abassy", "Yes"], ["Schady Wasfy", "Yes"], ["George Kamal", "Yes"], ["Farah Hannah", "Yes"], ["Miran Abdel Wareth", "Yes"], ["Sarah Atabani", "Yes"], ["Sarah El Gohary", "Yes"], ["Dina El Baz", "Yes"], ["Nadine Selaawy", "Yes"], ["Nouran Gohar", "Yes"], ["Sarah Boulos", "Yes"], ["Sabrina", "Yes"], ["Finan Fikry", "Yes"], ["Nadine Gabriel", "Yes"], ["Sherine Karam", "Yes"], ["Nadine Salama", "Yes"], ["Norane Khaled", "Yes"], ["Ozo", "Yes"], ["Farah Sedky", "Yes"], ["Nada Nader", "Yes"], ["Aly Tawfik", "Yes"], ["Nicolas Hamawy", "Yes"], ["Elias (Regional Team)", "Yes"], ["Antonis (Regional Team)", "Yes"], ["Omar Gawdat", "Yes"], ["Ali Gawdat", "Yes"], ["Abdelrahman Gawday", "Yes"], ["Omar Abo Shakra", "Yes"], ["Hoda Khaled", "Yes"], ["Karim Sedky", "Yes"], ["Hassan Mohsen", "Yes"], ["Karim Hamza", "Yes"], ["Tamima Hafez", "Yes"], ["Tamima Zaki", "Yes"], ["Ismail Hamawy", "Yes"], ["Youssef Khouly", "Yes"], ["Omar El Layeh", "Yes"], ["Hind Mourad", "Yes"], ["Mahmoud Abo El Abbas", "Yes"], ["Nour Fahmy", "Yes"], ["Jelly Cola", "Yes"], ["Hamara", "Yes"], ["Joseph Samir", "Yes"], ["Ragui", "Yes"], ["Kais Rustom", "Yes"], ["Halawa", "Yes"], ["Sara Dawoud", "Yes"], ["Ahmed El Sallab", "Yes"], ["Rania Awad", "Yes"], ["Lucienne Abadir", "Yes"], ["Tamara Hagras", "Yes"], ["Peter Magdy", "Yes"], ["Nourhanne Eissa", "Yes"], ["Seif Tamimi", "Yes"], ["Mazroua", "Yes"], ["Marc Wahba", "Yes"], ["Amr Sweilam", "Yes"], ["Asser Yassin", "Yes"], ["Tito Nacelle", "Yes"], ["Adham Taweela Nacelle", "Yes"], ["Ali Gode", "Yes"], ["Oufa", "Yes"], ["Nosohy", "Yes"], ["Marwan Pablo", "Yes"], ["Taher", "Yes"], ["Mo4", "Yes"], ["Hisham El Khatib", "Yes"], ["Tamer Bashir", "Yes"], ["Mohamed Abdelaty", "Yes"], ["Nancy (Nova)", "Yes"], ["Norshek", "Yes"], ["Hisham Nabil", "Yes"], ["Nour El Hayani", "Yes"], ["Zeini (Orascom)", "Yes"], ["Hassan Khalifa", "Yes"], ["Seif Dooby", "Yes"], ["Hadeer Shalaby", "Yes"], ["Nicole Lambrecht", "Yes"], ["Salma Ghazawy", "Yes"], ["Farah Nofal", "Yes"], ["Ramez Youssef", "Yes"], ["Nour Bayadi", "Yes"], ["Dina El Sherbini", "Yes"], ["Amina Khalil", "Yes"], ["Ramy Haider", "Yes"], ["Arwa Gouda", "Yes"], ["Peace Cake", "Yes"], ["Shahd El Shater", "Yes"], ["Ahmed Bassyoni", "Yes"], ["Amr Mansi", "Yes"], ["Hagar El Sarrag", "Yes"], ["Ganzoury", "Yes"], ["Moataz Ibrahim", "Yes"], ["Ehab Amin", "Yes"], ["Nadine Selaawi", "Yes"], ["Yehia El Deraa", "Yes"], ["Aly Mazhar", "Yes"], ["Hamzary", "Yes"], ["Scoop Empire", "Yes"], ["Sherif Samra", "Yes"], ["Talabat", "Yes"], ["EG Bank", "Yes"], ["Sherif and Jenny (Soul)", "Yes"], ["Rami Heikal", "Yes"], ["Ehab Basta", "Yes"], ["Gamers Lounge", "Yes"], ["Rootz", "Yes"], ["Nour Baghdady (Rootz)", "Yes"], ["Kareem Demian (Zenith)", "Yes"], ["Amal Ishak (Zenith)", "Yes"], ["Seif Fawzy", "Yes"], ["Ayman Hakky", "Yes"], ["Moe", "Yes"], ["Ahmed Bahaa", "Yes"], ["Rami Atallah", "Yes"], ["Maher Mallakh", "Yes"], ["Ahmed Medhat Cairokee", "Yes"], ["Hawary Cairokee", "Yes"], ["Tamer Hashem", "Yes"], ["Hany Adel", "Yes"], ["Afroto", "Yes"], ["Marwan Moussa", "Yes"], ["Wegz", "Yes"], ["Pablo", "Yes"], ["Malek Tag", "Yes"], ["Assem Tag", "Yes"], ["Sherif Harb", "Yes"], ["Tul8te", "Yes"], ["Nora Tul8te", "Yes"], ["Abu", "Yes"], ["Aziz Maraka", "Yes"], ["Jadal", "Yes"], ["Autostrad", "Yes"], ["Nayer Nagui", "Yes"], ["Karim Osman", "Yes"], ["Safi Senior", "Yes"], ["Safi Junior", "Yes"], ["Amr Mostafa", "Yes"], ["Sara Moullablad", "Yes"], ["Marwan Pablo", "Yes"], ["Amr Youssef + Kinda", "Yes"], ["Enji Kiwan", "Yes"], ["Farrag + Passant", "Yes"], ["Ola Roshdy + Bantakh", "Yes"], ["Amr Mansi", "Yes"], ["Ahmed Malek", "Yes"], ["Wegz", "Yes"], ["Omar Emad", "Yes"], ["Adawy", "Yes"], ["Maz", "Yes"], ["Hady Labib", "Yes"], ["Ehab Basta", "Yes"], ["Michael Magdy", "Yes"], ["Tito Nacelle", "Yes"], ["Massar Egbary", "5 Artists"], ["Jadal", "2 Artists"], ["Wust El Balad", "5 Artists"], ["Jazzy Yacoub", "Yes"], ["Sherry Kilani", "Yes"], ["Amr Haider", "Yes"], ["Ramy Haider", "Yes"], ["Disco Misr", "3 Artists"], ["CJC Owners", "2 Artists"], ["Roula Soussa", "Yes"], ["Nour Fahmy", "Yes"], ["Hazem Mira", "Yes"], ["Hashem Sabry", "Yes"], ["Seif Sayyad", "Yes"], ["Koshary", "Yes"], ["Edward Albert", "Yes"], ["Peter Magdy", "Yes"], ["Abaza", "Yes"], ["Taymour Hosny", "Yes"], ["Ali El Sabe3", "Yes"], ["Abdel Rahman Gawdat", "Yes"], ["Aroussy", "Yes"], ["Fara (Disco Misr)", "Yes"], ["Adham Taweela", "Yes"], ["Alex", "Yes"], ["Ahmed Mohie El Din", "Yes"], ["Abdullah Abdel Hamid", "Yes"], ["Ahmed Abdel Fattah", "Yes"], ["Mai Atabani", "Yes"], ["Ahmed Ashrag", "Yes"], ["Abdelrahman Essam", "Yes"], ["Abdelrahman Noury", "Yes"], ["Adham Abdelhamid", "Yes"], ["Gawad", "Yes"], ["Ahmed Abou Zaid", "Yes"], ["Ahmed Ayman", "Yes"], ["Ahmed Youssef", "Yes"], ["Amr Emara", "Yes"], ["Amr Shehab El Din", "Yes"], ["Esraa Alaa", "Yes"], ["Farah Abdel Kader", "Yes"], ["Lina Azmy", "Yes"], ["Mahmoud Abdel Razek", "Yes"], ["Menna Attia", "yes"], ["Nour Abdel Bary", "Yes"], ["Ziad Abdel Aal", "Yes"], ["Ziad Ahmed", "Yes"], ["Madona Bebawy", "Yes"], ["Bassiouni", "Yes"], ["Cloud", "Yes"], ["Diana Raafat", "Yes"], ["Kareem El Sayed", "Yes"], ["Ahmed El Sayed", "Yes"], ["Ahmed EL Khayat", "Yes"], ["Eman Hosny", "Yes"], ["Mohamed El Guindy", "Yes"], ["Nermeen Emad", "Yes"], ["Omar Eita", "Yes"], ["Omar El Saied", "Yes"], ["Sarah Essam", "Yes"], ["Zeinab El Medany", "Yes"], ["Farah Kandil", "Yes"], ["Farida Ahmed", "Yes"], ["Habeebah Gamal", "YEs"], ["Shady Gamal", "Yes"], ["Ali Ghamrawy", "Yes"], ["Noor Gevara", "YEs"], ["Ramy Gamal", "Yes"], ["Hesham Sweilam", "Yes"], ["Hassan Hafez", "Yes"], ["Hassan Mohsen", "Yes"], ["Hend Zahran", "Yes"], ["Ismail hisham", "Yes"], ["Omar Hafez", "Yes"], ["Jahenda", "Yes"], ["Jana El Hebry", "Yes"], ["Kenzy Refaie", "Yes"], ["Khaled Mohamed", "Yes"], ["Khaled Walid", "Yes"], ["Mahmoud Khaled", "Yes"], ["Mohamed Khatib", "Yes"], ["Loaai Mady", "Yes"], ["Mahmoud Ahmed", "Yes"], ["Mariam Tarek", "Yes"], ["Maha Mansour", "Yes"], ["Mahmoud Nasser", "Yes"], ["Mahmoud Roushy", "Yes"], ["Malak Farid", "Yes"], ["Malak Embaby", "Yes"], ["Malek El Bahabety", "Yes"], ["Maram Raafat", "Yes"], ["Mariam Rahmy", "Yes"], ["Mario Hany", "Yes"], ["Mohamed Assy", "Yes"], ["Mohamed Morsy", "Yes"], ["Mohamed Shalaby", "Yes"], ["Mohamed Walid", "Yes"], ["Mohaned Morsy", "Yes"], ["Mourad Mazen", "Yes"], ["Omar Mastafa", "Yes"], ["Salma Mohamed", "Yes"], ["Youssef Moamen", "yes"], ["Nuran Wael", "Yes"], ["Maiar Negm", "Yes"], ["Nairouz Adel", "Yes"], ["Haneen Magdy", "Yes"], ["Nour Ashraf", "Yes"], ["Sara Nassef", "Yes"], ["Omar Hariri", "Yes"], ["Omnia El Sayed", "Yes"], ["Ramez Mofid", "Yes"], ["Abdallah Reyad", "Yes"], ["Ayman Rasmy", "Yes"], ["Mohamed Radwan", "Yes"], ["Mina Shenouda", "Yes"], ["Sara Shams El Din", "Yes"], ["Ahmed EL Shal", "Yes"], ["Sherif El dAmaty", "Yes"], ["Hoda Khaled", "Yes"], ["Habiba Shaker", "Yes"], ["Hassan Seoudi", "Yes"], ["Passant Shaarawy", "Yes"], ["Aly Sokar", "Yes"], ["Moemen", "Yes"], ["Mohamed Samir", "Yes"], ["Sara Khaled", "Yes"], ["Sara Gad", "Yes"], ["Youssef Sherif", "Yes"], ["Youssef El Masry", "Yes"], ["Youssef Tarek", "Yes"], ["Basmala El Gendy", "Yes"], ["Basmala Khaled", "Yes"], ["Farida Hany", "Yes"], ["Jana Ashraf", "Yes"], ["Habiba Tamer", "Yes"], ["Habiba Wael", "Yes"], ["Salma Sherif", "Yes"], ["Salma Tamer", "Yes"], ["Shahd Sherif", "Yes"], ["Malak Sherif", "Yes"], ["Malak Tarek", "Yes"], ["Nourhan Sherif", "Yes"], ["Nourhan Tarek", "Yes"], ["Yasmine Sherif", "Yes"], ["Yasmine Tarek", "Yes"], ["Farah Sherif", "Yes"], ["Farah Tarek", "Yes"], ["Omar Sherif", "Yes"], ["Omar Tarek", "Yes"], ["Karim Sherif", "Yes"], ["Karim Tarek", "Yes"], ["Ali Sherif", "Yes"], ["Ali Tarek", "Yes"], ["Mohamed Sherif", "Yes"], ["Mohamed Tarek", "Yes"], ["Mostafa Sherif", "Yes"], ["Mostafa Tarek", "Yes"], ["Ahmed Sherif", "Yes"], ["Ahmed Tarek", "Yes"], ["Ziad Sherif", "Yes"], ["Ziad Tarek", "Yes"], ["Hana Sherif", "Yes"], ["Hana Tarek", "Yes"], ["Layla Sherif", "Yes"], ["Layla Tarek", "Yes"], ["Dina Sherif", "Yes"], ["Dina Tarek", "Yes"], ["Rana Sherif", "Yes"], ["Rana Tarek", "Yes"], ["Nada Sherif", "Yes"], ["Nada Tarek", "Yes"], ["Menna Sherif", "Yes"], ["Menna Tarek", "Yes"], ["Talia Sherif", "Yes"], ["Talia Tarek", "Yes"], ["Aya Sherif", "Yes"], ["Aya Tarek", "Yes"], ["Mariam Sherif", "Yes"], ["Mariam Tarek", "Yes"], ["Yara Sherif", "Yes"], ["Yara Tarek", "Yes"], ["Salma Ashraf", "Yes"], ["Salma Hassan", "Yes"], ["Nour Ashraf", "Yes"], ["Nour Hassan", "Yes"], ["Mona Ashraf", "Yes"], ["Mona Hassan", "Yes"], ["Mai Ashraf", "Yes"], ["Mai Hassan", "Yes"], ["Amira Ashraf", "Yes"], ["Amira Hassan", "Yes"], ["Rania Ashraf", "Yes"], ["Rania Hassan", "Yes"], ["Sara Ashraf", "Yes"], ["Sara Hassan", "Yes"], ["Heba Ashraf", "Yes"], ["Heba Hassan", "Yes"], ["Doha Ashraf", "Yes"], ["Doha Hassan", "Yes"], ["Esraa Ashraf", "Yes"], ["Esraa Hassan", "Yes"], ["Fatma Ashraf", "Yes"], ["Fatma Hassan", "Yes"], ["Abeer Ashraf", "Yes"], ["Abeer Hassan", "Yes"], ["Marwa Ashraf", "Yes"], ["Marwa Hassan", "Yes"], ["Ghada Ashraf", "Yes"], ["Ghada Hassan", "Yes"], ["Naglaa Ashraf", "Yes"], ["Naglaa Hassan", "Yes"], ["Reham Ashraf", "Yes"], ["Reham Hassan", "Yes"], ["Samar Ashraf", "Yes"], ["Samar Hassan", "Yes"], ["Wafaa Ashraf", "Yes"], ["Wafaa Hassan", "Yes"], ["Zeinab Ashraf", "Yes"], ["Zeinab Hassan", "Yes"]];
 
     const STORAGE_KEYS = {
-      ROSTER: 'iv2026_roster_v3',
-      SCRIPT_URL: 'iv2026_script_url_v3',
-      DARK_MODE: 'iv2026_dark_mode_v3',
-      AUTO_SYNC: 'iv2026_auto_sync_v3'
+      ROSTER: 'iv2026_redbull_roster_v1',
+      SCRIPT_URL: 'iv2026_redbull_script_url_v1',
+      DARK_MODE: 'iv2026_redbull_dark_mode_v1',
+      AUTO_SYNC: 'iv2026_redbull_auto_sync_v1'
     };
 
-    // Pre-loaded sample event data used when offline or prior to live Google Sheet sync
     const SAMPLE_ATTENDEES = [
       'Reem Ayman', 'Safia Youssef', 'Somaya Ali', 'Alaa Yasser', 'Hala Yasser',
       'Menatallah Hamid', 'Ahmed Suliman', 'Zeina Serry', 'Aya Abulazm', 'Sara Ghoneim',
@@ -712,9 +744,10 @@ function readRows_(sheet) {
       const name = String(values[i][0] || '').trim();
       if (!name) continue;
       const att = values[i][1] === true || String(values[i][1]).toUpperCase() === 'TRUE';
+      const plusOneElig = String(values[i][1] || '').trim();
       const boardRaw = String(values[i][2] || '').trim().toLowerCase();
       const board = boardRaw === 'yes' ? 'Yes' : (boardRaw === 'no' ? 'No' : '');
-      rows.push({ row: i + 2, name: name, attended: att, board: board });
+      rows.push({ row: i + 2, name: name, plusOne: plusOneElig, attended: att, board: board });
     }
   }
   return rows;
@@ -728,7 +761,7 @@ function findRowByName_(sheet, target) {
   const names = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
   for (let i = 0; i < names.length; i++) {
     const raw = String(names[i][0] || '').trim();
-    const cleaned = raw.replace(/^\\d+\\s*[-.)]\\s*/, '').trim().toLowerCase();
+    const cleaned = raw.replace(/^\d+\s*[-.)]\s*/, '').trim().toLowerCase();
     if (raw.toLowerCase() === needle || cleaned === needle) {
       return i + 2;
     }
@@ -814,7 +847,7 @@ function doPost(e) {
             let count = 0;
             while (insertRow <= sheet.getLastRow()) {
               const txt = String(sheet.getRange(insertRow, 1).getValue() || '').trim();
-              if (!txt || /^(instructors|ugc|influencers)\\b/i.test(txt)) break;
+              if (!txt || /^(instructors|ugc|influencers)\b/i.test(txt)) break;
               if (!txt.startsWith('+1')) count++;
               insertRow++;
             }
@@ -863,7 +896,6 @@ function doPost(e) {
   }
 }`;
 
-    // Application State
     let roster = [];
     let activeFilter = 'all';
     let searchQuery = '';
@@ -873,7 +905,6 @@ function doPost(e) {
     let postSyncTimer = null;
     let autoSyncInterval = null;
 
-    // Timestamp Helpers (YYYY-MM-DD HH:mm:ss)
     function getFullTimestamp() {
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
@@ -887,7 +918,6 @@ function doPost(e) {
       return parts.length > 1 ? parts[1].slice(0, 5) : fullTs;
     }
 
-    // String & Role Helpers
     function escapeHtml(val) {
       return String(val ?? '').replace(/[&<>"']/g, ch => ({
         '&': '&amp;',
@@ -912,7 +942,6 @@ function doPost(e) {
       return String(raw || '').trim().replace(/^\d+\s*[-.)]\s*/, '').trim();
     }
 
-    // Detects section header rows such as "Instructors:" or "UGC & Influencers:"
     function detectSectionHeader(rawName) {
       const clean = String(rawName || '').trim().toLowerCase().replace(/:+$/, '').trim();
       if (!clean) return null;
@@ -972,8 +1001,8 @@ function doPost(e) {
           companionName: null,
           attended: idx < 4,
           board: idx % 3 === 0 ? 'Yes' : (idx % 3 === 1 ? 'No' : ''),
-          checkInTime: idx < 4 ? '2026-12-03 17:05:00' : null,
-          lastActivity: idx < 4 ? 'Checked In (2026-12-03 17:05:00)' : null
+          checkInTime: idx < 4 ? '2026-12-12 17:05:00' : null,
+          lastActivity: idx < 4 ? 'Checked In (2026-12-12 17:05:00)' : null
         });
       });
 
@@ -989,7 +1018,7 @@ function doPost(e) {
           companionName: null,
           attended: idx < 2,
           board: 'Yes',
-          checkInTime: idx < 2 ? '2026-12-03 16:50:00' : null,
+          checkInTime: idx < 2 ? '2026-12-12 16:50:00' : null,
           lastActivity: 'Instructor roster'
         });
       });
@@ -1006,7 +1035,7 @@ function doPost(e) {
           companionName: null,
           attended: idx === 0,
           board: idx === 1 ? 'No' : 'Yes',
-          checkInTime: idx === 0 ? '2026-12-03 17:02:00' : null,
+          checkInTime: idx === 0 ? '2026-12-12 17:02:00' : null,
           lastActivity: 'UGC creator roster'
         });
       });
@@ -1014,7 +1043,48 @@ function doPost(e) {
       return items;
     }
 
-    // Persistence & State Loading
+
+    function parsePlusOneEligibility(rawVal) {
+      const s = String(rawVal ?? '').trim();
+      if (!s) return { hasPlusOne: false, note: '' };
+      const lower = s.toLowerCase();
+      if (lower === 'yes' || lower === 'y' || lower === 'true' || lower === '1') {
+        return { hasPlusOne: true, note: 'Yes (+1 allowed)' };
+      }
+      if (lower === 'no' || lower === 'n' || lower === 'false' || lower === '0') {
+        return { hasPlusOne: false, note: 'No +1' };
+      }
+      return { hasPlusOne: true, note: s };
+    }
+
+    function buildRedbullRoster() {
+      const items = [];
+      REDBULL_SHEET_ROWS.forEach((row, idx) => {
+        const rawName = String(row[0] ?? '').trim();
+        if (!rawName) return;
+        const plusOneRaw = String(row[1] ?? '').trim();
+        const elig = parsePlusOneEligibility(plusOneRaw);
+        const plusInfo = parsePlusOneEntry(rawName);
+        const cleanName = stripNumberPrefix(rawName);
+        items.push({
+          id: `rb_${idx + 1}`,
+          name: cleanName,
+          sheetName: rawName,
+          role: 'Attendee',
+          isPlusOne: plusInfo.isPlusOne,
+          hostName: plusInfo.hostName,
+          companionName: plusInfo.companionName,
+          plusOneAllowed: elig.hasPlusOne,
+          plusOneSheetNote: elig.note,
+          attended: false,
+          board: '',
+          checkInTime: null,
+          lastActivity: plusOneRaw ? `Sheet (+1): ${plusOneRaw}` : 'Loaded from redbull sheet'
+        });
+      });
+      return items;
+    }
+
     function loadSavedState() {
       const savedTheme = localStorage.getItem(STORAGE_KEYS.DARK_MODE);
       const isDark = savedTheme === null ? true : savedTheme === 'true';
@@ -1034,7 +1104,7 @@ function doPost(e) {
       } else if (storedUrl.startsWith('https://script.google.com/')) {
         scriptUrl = storedUrl;
       } else {
-        scriptUrl = DEFAULT_WEB_APP_URL;
+        scriptUrl = '';
       }
       document.getElementById('webAppUrlInput').value = scriptUrl;
 
@@ -1054,7 +1124,7 @@ function doPost(e) {
         console.warn('Local roster parse fallback:', err);
       }
 
-      roster = buildSampleRoster();
+      roster = buildRedbullRoster();
       saveRoster();
     }
 
@@ -1124,15 +1194,14 @@ function doPost(e) {
       detailEl.textContent = detail;
 
       if (state === 'ok') {
-        pill.className = 'px-3 py-1 rounded-full bg-[#ddf444] text-[#090c16] text-xs font-extrabold';
+        pill.className = 'px-3 py-1 rounded-full bg-[#D4FF00] text-[#070A14] text-xs font-extrabold';
       } else if (state === 'sync') {
-        pill.className = 'px-3 py-1 rounded-full bg-[#4949ea] text-white text-xs font-bold';
+        pill.className = 'px-3 py-1 rounded-full bg-[#2034FE] text-white text-xs font-bold';
       } else {
-        pill.className = 'px-3 py-1 rounded-full bg-[#090c16] text-[#ddf444] border border-[#ddf444]/40 text-xs font-extrabold';
+        pill.className = 'px-3 py-1 rounded-full bg-[#070A14] text-[#D4FF00] border border-[#D4FF00]/50 text-xs font-extrabold';
       }
     }
 
-    // JSONP Fallback Loader for Google Apps Script GET
     function fetchViaJsonp(url) {
       return new Promise((resolve, reject) => {
         const callbackName = `__ivJsonpCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
@@ -1164,7 +1233,6 @@ function doPost(e) {
       });
     }
 
-    // Parse Sheet Rows into Categorized Roster
     function applySheetRows(rawRows) {
       const parsed = [];
       let currentRole = 'Attendee';
@@ -1178,7 +1246,6 @@ function doPost(e) {
           return;
         }
 
-        // Skip section headers as cards and switch active role for subsequent rows
         const sectionRole = detectSectionHeader(rawName);
         if (sectionRole) {
           currentRole = sectionRole;
@@ -1219,6 +1286,11 @@ function doPost(e) {
           ? nowTs
           : (prev && prev.lastActivity ? prev.lastActivity : (attended ? checkInTime : null));
 
+        const rawPlusOneElig = typeof row === 'object' ? (row.plusOne ?? row['(+1) (Y/N)'] ?? row[1] ?? '') : '';
+        const eligFromSheet = parsePlusOneEligibility(rawPlusOneElig);
+        const fallbackSeed = REDBULL_SHEET_ROWS.find(r => String(r[0] || '').trim().toLowerCase() === rawName.toLowerCase());
+        const fallbackElig = fallbackSeed ? parsePlusOneEligibility(fallbackSeed[1]) : { hasPlusOne: false, note: '' };
+
         parsed.push({
           id: prev ? prev.id : `sheet_${idx}_${Date.now()}`,
           name: cleanName,
@@ -1227,6 +1299,8 @@ function doPost(e) {
           isPlusOne: plusInfo.isPlusOne,
           hostName: plusInfo.hostName,
           companionName: plusInfo.companionName,
+          plusOneAllowed: prev && typeof prev.plusOneAllowed === 'boolean' ? prev.plusOneAllowed : (rawPlusOneElig ? eligFromSheet.hasPlusOne : fallbackElig.hasPlusOne),
+          plusOneSheetNote: rawPlusOneElig ? eligFromSheet.note : (prev && prev.plusOneSheetNote ? prev.plusOneSheetNote : fallbackElig.note),
           attended: attended,
           board: board,
           checkInTime: checkInTime,
@@ -1241,11 +1315,17 @@ function doPost(e) {
       renderAll();
     }
 
-    // Pull Latest Rows from Google Apps Script (fetch GET with automatic JSONP fallback)
     async function pullFromSheet(notify = false) {
       const targetUrl = (scriptUrl || '').trim();
       if (!targetUrl) {
-        setSyncBanner('err', 'No Web App URL Set', 'Open "Web App URL" to connect your Google Sheet.');
+        setSyncBanner(
+          'ok',
+          'Linked: redbull Sheet',
+          `Loaded ${roster.length} guests from redbull (Sheet1). Add a Google Apps Script /exec URL under "Web App URL" to enable live two-way sheet sync.`
+        );
+        if (notify) {
+          showToast(`Loaded ${roster.length} entries from redbull sheet. Add an Apps Script URL for live sync.`, 'info');
+        }
         return;
       }
 
@@ -1265,7 +1345,6 @@ function doPost(e) {
           const rawText = await res.text();
           data = JSON.parse(rawText);
         } catch (fetchErr) {
-          // Automatic JSONP fallback if fetch response reading is blocked
           data = await fetchViaJsonp(targetUrl);
         }
 
@@ -1307,7 +1386,6 @@ function doPost(e) {
       }
     }
 
-    // Push Action to Google Apps Script (no-cors + text/plain avoids OPTIONS preflight)
     async function pushAction(payload) {
       const targetUrl = (scriptUrl || '').trim();
       if (!targetUrl) return;
@@ -1331,7 +1409,6 @@ function doPost(e) {
       }
     }
 
-    // Attendance Check-In Toggle
     function toggleAttendance(personId) {
       const person = roster.find(p => p.id === personId);
       if (!person) return;
@@ -1356,13 +1433,11 @@ function doPost(e) {
       });
     }
 
-    // Usher Board on Water (Yes / No) Toggle
     function setBoardChoice(event, personId, choice) {
       if (event) event.stopPropagation();
       const person = roster.find(p => p.id === personId);
       if (!person) return;
 
-      // Clicking the already-selected choice clears it back to undecided ('')
       const nextChoice = person.board === choice ? '' : choice;
       const nowTs = getFullTimestamp();
       person.board = nextChoice;
@@ -1388,7 +1463,6 @@ function doPost(e) {
       });
     }
 
-    // +1 Companion Flow
     function openPlusOneModal(event, hostId) {
       if (event) event.stopPropagation();
       const host = roster.find(p => p.id === hostId);
@@ -1466,7 +1540,6 @@ function doPost(e) {
       });
     }
 
-    // + Add Person Flow
     function openAddPersonModal(prefillName = '') {
       document.getElementById('addNameInput').value = prefillName || '';
       document.getElementById('addRoleSelect').value = 'Attendee';
@@ -1514,7 +1587,6 @@ function doPost(e) {
       });
     }
 
-    // Remove Entry Flow
     function openRemoveModal(event, personId) {
       if (event) event.stopPropagation();
       const person = roster.find(p => p.id === personId);
@@ -1543,7 +1615,6 @@ function doPost(e) {
       closeModal('removeModal');
     }
 
-    // Search & Filter Controls
     function onSearchChange() {
       searchQuery = document.getElementById('searchInput').value;
       document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery.length === 0);
@@ -1562,18 +1633,17 @@ function doPost(e) {
     function setFilter(filterKey) {
       activeFilter = filterKey;
       document.querySelectorAll('.filter-tab').forEach(btn => {
-        btn.classList.remove('bg-[#ddf444]', 'text-[#090c16]', 'font-extrabold');
-        btn.classList.add('opacity-75', 'font-semibold');
+        btn.classList.remove('bg-[#D4FF00]', 'text-[#070A14]', 'font-extrabold');
+        btn.classList.add('opacity-80', 'font-semibold');
       });
       const activeBtn = document.getElementById(`tab-${filterKey}`);
       if (activeBtn) {
-        activeBtn.classList.add('bg-[#ddf444]', 'text-[#090c16]', 'font-extrabold');
-        activeBtn.classList.remove('opacity-75', 'font-semibold');
+        activeBtn.classList.add('bg-[#D4FF00]', 'text-[#070A14]', 'font-extrabold');
+        activeBtn.classList.remove('opacity-80', 'font-semibold');
       }
       renderRosterGrid();
     }
 
-    // Render KPI Dashboard & Filter Tab Counts
     function updateDashboardStats() {
       const total = roster.length;
       const primary = roster.filter(r => !r.isPlusOne);
@@ -1610,7 +1680,6 @@ function doPost(e) {
       document.getElementById('count-board-no').textContent = boardNoCount;
     }
 
-    // Render Roster Cards Grid
     function renderRosterGrid() {
       const grid = document.getElementById('rosterGrid');
       const emptyBox = document.getElementById('emptyStateBox');
@@ -1656,27 +1725,33 @@ function doPost(e) {
         const plusOneClass = person.isPlusOne ? 'is-plus-one' : '';
         const attendedClass = person.attended ? 'is-attended' : '';
 
-        // Role Badge
         let badgeHtml = '';
         if (person.isPlusOne) {
-          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">+1 COMPANION</span>`;
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#D4FF00] text-[#070A14]">+1 COMPANION</span>`;
         } else if (person.role === 'Instructor') {
-          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">INSTRUCTOR</span>`;
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#D4FF00] text-[#070A14]">INSTRUCTOR</span>`;
         } else if (person.role === 'UGC & Influencer') {
-          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#090c16] text-[#ddf444] border border-[#ddf444]/40">UGC / INFLUENCER</span>`;
+          badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#070A14] text-[#D4FF00] border border-[#D4FF00]/50">UGC / INFLUENCER</span>`;
         } else {
           badgeHtml = `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full ${
             person.attended ? 'bg-white/20 text-white' : 'bg-slate-500/15 text-current opacity-80'
           }">ATTENDEE</span>`;
         }
+        if (!person.isPlusOne && person.plusOneAllowed) {
+          const eligText = person.plusOneSheetNote && person.plusOneSheetNote !== 'Yes (+1 allowed)'
+            ? `+1: ${escapeHtml(person.plusOneSheetNote)}`
+            : '+1 Eligible';
+          badgeHtml += ` <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full ${
+            person.attended ? 'bg-[#D4FF00] text-[#070A14]' : 'bg-[#2034FE] text-white'
+          }">${eligText}</span>`;
+        }
 
-        // Board Status Pill on Card
         let boardStatusPill = '';
         if (person.board === 'Yes') {
-          boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#ddf444] text-[#090c16]">Board: Yes</span>`;
+          boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full bg-[#D4FF00] text-[#070A14]">Board: Yes</span>`;
         } else if (person.board === 'No') {
           boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded-full ${
-            person.attended ? 'bg-[#090c16] text-white' : 'bg-slate-600 text-white'
+            person.attended ? 'bg-[#070A14] text-white' : 'bg-slate-700 text-white'
           }">Board: No</span>`;
         } else {
           boardStatusPill = `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full ${
@@ -1684,7 +1759,6 @@ function doPost(e) {
           }">Board: ?</span>`;
         }
 
-        // Subtitle Line
         const shortTs = getShortTime(person.checkInTime);
         let subtitle = '';
         if (person.isPlusOne) {
@@ -1695,21 +1769,20 @@ function doPost(e) {
           subtitle = person.attended ? `Checked in • ${shortTs}` : 'Awaiting check-in';
         }
 
-        // Usher Board Yes / No Buttons
         const yesActive = person.board === 'Yes';
         const noActive = person.board === 'No';
 
         const yesBtnClass = yesActive
-          ? 'bg-[#ddf444] text-[#090c16] ring-2 ring-[#090c16]/30'
+          ? 'bg-[#D4FF00] text-[#070A14] ring-2 ring-[#070A14]/35'
           : person.attended
-            ? 'bg-black/25 text-white hover:bg-[#ddf444] hover:text-[#090c16]'
-            : 'bg-slate-500/15 hover:bg-[#ddf444] hover:text-[#090c16]';
+            ? 'bg-black/25 text-white hover:bg-[#D4FF00] hover:text-[#070A14]'
+            : 'bg-slate-500/15 hover:bg-[#D4FF00] hover:text-[#070A14]';
 
         const noBtnClass = noActive
-          ? 'bg-[#090c16] text-[#ddf444] ring-2 ring-[#ddf444]/60'
+          ? 'bg-[#070A14] text-[#D4FF00] ring-2 ring-[#D4FF00]/70'
           : person.attended
-            ? 'bg-black/25 text-white/85 hover:bg-[#090c16] hover:text-[#ddf444]'
-            : 'bg-slate-500/15 hover:bg-[#090c16] hover:text-[#ddf444]';
+            ? 'bg-black/25 text-white/85 hover:bg-[#070A14] hover:text-[#D4FF00]'
+            : 'bg-slate-500/15 hover:bg-[#070A14] hover:text-[#D4FF00]';
 
         const plusOneButtonHtml = !person.isPlusOne
           ? `<button
@@ -1718,10 +1791,10 @@ function doPost(e) {
               title="Link +1 Companion"
               class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
                 linkedPlusOne
-                  ? 'bg-[#ddf444] text-[#090c16]'
+                  ? 'bg-[#D4FF00] text-[#070A14]'
                   : person.attended
-                    ? 'bg-black/25 text-white hover:bg-[#ddf444] hover:text-[#090c16]'
-                    : 'bg-slate-500/15 hover:bg-[#ddf444] hover:text-[#090c16]'
+                    ? 'bg-black/25 text-white hover:bg-[#D4FF00] hover:text-[#070A14]'
+                    : 'bg-slate-500/15 hover:bg-[#D4FF00] hover:text-[#070A14]'
               }"
             >
               ${linkedPlusOne ? '+1 ✓' : '+1'}
@@ -1733,8 +1806,8 @@ function doPost(e) {
           onclick="event.stopPropagation(); toggleAttendance('${person.id}')"
           class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
             person.attended
-              ? 'bg-[#ddf444] text-[#090c16]'
-              : 'bg-[#4949ea] hover:bg-[#3a3ad4] text-white'
+              ? 'bg-[#D4FF00] text-[#070A14]'
+              : 'bg-[#2034FE] hover:bg-[#1728d4] text-white'
           }"
         >
           ${person.attended ? 'Checked In ✓' : 'Check In'}
@@ -1763,14 +1836,13 @@ function doPost(e) {
                 class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black shrink-0 transition cursor-pointer ${
                   person.attended
                     ? 'bg-black/25 text-white hover:bg-black/45'
-                    : 'bg-slate-500/15 hover:bg-[#090c16] hover:text-[#ddf444]'
+                    : 'bg-slate-500/15 hover:bg-[#070A14] hover:text-[#D4FF00]'
                 }"
               >
                 ×
               </button>
             </div>
 
-            <!-- Usher Controls Row: Board on Water (Yes / No) + +1 + Check In -->
             <div class="pt-2.5 border-t ${person.attended ? 'border-white/20' : 'border-slate-500/15'} flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${boardStatusPill}
@@ -1807,7 +1879,6 @@ function doPost(e) {
       renderRosterGrid();
     }
 
-    // ==================== EXTRACT EXCEL WORKBOOK (.XLS) ====================
     function extractExcelWorkbook() {
       try {
         const generatedAt = getFullTimestamp();
@@ -1911,26 +1982,26 @@ function doPost(e) {
   <Styles>
     <Style ss:ID="Default" ss:Name="Normal">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#090C16"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Color="#070A14"/>
     </Style>
     <Style ss:ID="BannerTitle">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#4949EA" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="14" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#2034FE" ss:Pattern="Solid"/>
     </Style>
     <Style ss:ID="BannerSub">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
-      <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#070A14"/>
+      <Interior ss:Color="#D4FF00" ss:Pattern="Solid"/>
     </Style>
     <Style ss:ID="HeaderStyle">
       <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#4949EA" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#2034FE" ss:Pattern="Solid"/>
     </Style>
     <Style ss:ID="DefaultRow">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#090C16"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Color="#070A14"/>
       <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
@@ -1938,55 +2009,55 @@ function doPost(e) {
     </Style>
     <Style ss:ID="AttendedRow">
       <Alignment ss:Vertical="Center" ss:WrapText="1"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
-      <Interior ss:Color="#F6FBE0" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#070A14"/>
+      <Interior ss:Color="#F6FFE0" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
     <Style ss:ID="AttendedBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
-      <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#070A14"/>
+      <Interior ss:Color="#D4FF00" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
     <Style ss:ID="PendingBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Color="#475569"/>
-      <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Color="#3A4266"/>
+      <Interior ss:Color="#EEF1FF" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
     <Style ss:ID="BoardYesBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
-      <Interior ss:Color="#DDF444" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#070A14"/>
+      <Interior ss:Color="#D4FF00" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
     <Style ss:ID="BoardNoBadge">
       <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
-      <Interior ss:Color="#090C16" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#070A14" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
       </Borders>
     </Style>
     <Style ss:ID="SummaryLabel">
       <Alignment ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#090C16"/>
-      <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#070A14"/>
+      <Interior ss:Color="#EEF1FF" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
       </Borders>
     </Style>
     <Style ss:ID="SummaryValue">
       <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
-      <Font ss:FontName="Poppins" ss:Size="10" ss:Bold="1" ss:Color="#4949EA"/>
+      <Font ss:FontName="Space Grotesk" ss:Size="10" ss:Bold="1" ss:Color="#2034FE"/>
       <Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/>
       <Borders>
         <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
@@ -2084,7 +2155,6 @@ function doPost(e) {
       showToast('CSV report downloaded!', 'success');
     }
 
-    // Clipboard & Modals
     function copyTextFallback(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -2123,9 +2193,9 @@ function doPost(e) {
       const stack = document.getElementById('toastStack');
       const el = document.createElement('div');
       const classes = {
-        success: 'bg-[#4949ea] text-white border border-[#ddf444]',
-        error: 'bg-[#090c16] text-[#ddf444] border border-[#ddf444]',
-        info: 'bg-[#090c16] text-white border border-white/20'
+        success: 'bg-[#2034FE] text-white border-2 border-[#D4FF00]',
+        error: 'bg-[#070A14] text-[#D4FF00] border-2 border-[#D4FF00]',
+        info: 'bg-[#070A14] text-white border border-[#D4FF00]/40'
       };
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-opacity duration-200 ${classes[type] || classes.info}`;
       el.textContent = msg;
@@ -2136,7 +2206,6 @@ function doPost(e) {
       }, 2400);
     }
 
-    // Boot Application
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedState();
       renderAll();
